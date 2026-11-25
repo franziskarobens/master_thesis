@@ -5,10 +5,10 @@
 
 \begin{enumerate}
 	\item 
-	In Sundberg Section 3: Hier wird eine Methode vorgestellt, wie man ohne Simulation die non coverage Wahrscheinlichkeit berechnen kann.
-	Das ist die Grundlage für die Figures 2-5. Wenn man das Konfidenzintervall $CI = [c_l \hat \theta, c_u \hat \theta]$ betrachtet (C1, C2, C3, C4, C6, C7), dann ist die non coverage W'keit gegeben durch.
+	In Sundberg Section 3: Hier wird eine Methode vorgestellt, wie man ohne Simulation die non-coverage Wahrscheinlichkeit berechnen kann.
+	Das ist die Grundlage für die Figures 2-5. Wenn man das Konfidenzintervall $CI = [c_l \hat \theta, c_u \hat \theta]$ betrachtet (C1, C2, C3, C4, C6, C7), dann ist die non-coverage W'keit gegeben durch.
 	\[
-		\mathbb{P} \left( \text{non coverage} \right)
+		\mathbb{P} \left( \text{non-coverage} \right)
 		=
 		1 - \mathbb{P} \left( \text{coverage} \right)
 		=
@@ -43,7 +43,7 @@
 	doch in unserem Fall, hängt $t$ auch von $N$ ab.
 	%\textcolor{red}{($\star$) Idee: einfach beim Erwartungswert die Summe nehmen und dann auch $t$ in Abhängigkeit von $N$ darstellen.}
 	
-	\item Wie kann ich die Idee von Section 3 in Sundberg auf C5 anwenden? C5 hat keine Form wie $CI = [c_l \hat \theta, c_u \hat \theta]$. Wie kann ich dann trotzdem die non coverage W'keit ohne Simulation bestimmen?
+	\item Wie kann ich die Idee von Section 3 in Sundberg auf C5 anwenden? C5 hat keine Form wie $CI = [c_l \hat \theta, c_u \hat \theta]$. Wie kann ich dann trotzdem die non-coverage W'keit ohne Simulation bestimmen?
 	
 	\item 
 	Welcher wahre Parameter für $\theta$ wird in Sundberg Figures 2-5 verwendet? Ist das überhaupt notwendig zu wissen, um die Plots zu erstellen.
@@ -89,16 +89,16 @@
 	I(\theta) = \frac{n (1 - \exp(- \theta c))}{\theta ^2}
 	\]
 	und damit weiß ich 
-	\begin{equation} \label{fragen:distn type I}
+	\begin{equation} \label{fragen:distn Type-I}
 		\sqrt{\frac{n (1 - \exp(- \theta c))}{\theta ^2}} (\hat \theta - \theta) \sim \mathcal N (0, 1)
 	\end{equation}
 	das führt jedoch nicht zu dem gewünschten Interval C2 $= \left[ \frac{\hat \theta}{\frac{z_{1 - \frac{\alpha}{2}}}{\sqrt{n}} + 1}, 
 	\frac{\hat \theta}{\frac{z_{\frac{\alpha}{2}}}{\sqrt{n}} + 1}
 	\right]$
-	darauf komme ich nämlich nur, wenn ich type II censoring anwende, weil dann die Fisher info gegeben ist durch $I(\theta) = - \frac{N}{\theta^2}$. 
-	Wie kann ich \eqref{fragen:distn type I} benutzen, um ein CI für type I censored data zu erstellen?
+	darauf komme ich nämlich nur, wenn ich Type-II censoring anwende, weil dann die Fisher info gegeben ist durch $I(\theta) = - \frac{N}{\theta^2}$. 
+	Wie kann ich \eqref{fragen:distn Type-I} benutzen, um ein CI für Type-I censored data zu erstellen?
 		\item 
-	Wenn ich die CI von Sundberg für hybrid type I censored data erstellen möchte, dann muss ich die Fallunterscheidung $R < r$ und $R \geq r$ machen und erhalte
+	Wenn ich die CI von Sundberg für hybrid Type-I censored data erstellen möchte, dann muss ich die Fallunterscheidung $R < r$ und $R \geq r$ machen und erhalte
 	\[
 	l''(\theta) = \begin{cases}
 		- \frac{R}{\theta^2} &\text{ for } R \in \{ 0, \ldots , r-1 \} \\
@@ -121,7 +121,7 @@
 	(siehe C2 von Sundberg aber diesmal für Type I censoring).
 	
 	\item 
-	In Sundberg werden C1, ..., C7 vorgestellt, welche für uncensored oder type-II censoring sind. In Section 3 heißt es dann, dass die Figures 2-5 für type-I censored data ist. 
+	In Sundberg werden C1, ..., C7 vorgestellt, welche für uncensored oder Type-II censoring sind. In Section 3 heißt es dann, dass die Figures 2-5 für Type-I censored data ist. 
 \end{enumerate}
 
 
@@ -207,7 +207,7 @@
 		\end{cases}
 		\]
 		Ich dachte $c$ wird extra in Abhängigkeit von $\theta$ gewählt, damit für höhere Werte von $\theta$, die Stop-Zeit $c$ damit wächst. 
-		D. h. es kann garnicht die non coverage prob von $\alpha$ erreicht werden, weil die effektive Stichprobengröße schon viel zu klein ist. 
+		D. h. es kann garnicht die non-coverage prob von $\alpha$ erreicht werden, weil die effektive Stichprobengröße schon viel zu klein ist. 
 		Wie passt es damit zusammen, dass die Figures 2 - 5 von SUndberg nur von $\mu$ und und nicht von $\theta$ direkt abhängig sind? \\
 		$\implies$ Lösung: Setze $c = \nu / \theta$ sodass
 		\[
@@ -231,9 +231,9 @@
 	Alle ca 3 n erhöht sich n um eine ganze zahl. vielleicht liegt es daran.
 	Wir können statt $r = \mathbb E [R]$ zu nehmen auch
 	\[
-	\mathbb{P} \left( \text{non coverage} \right)
+	\mathbb{P} \left( \text{non-coverage} \right)
 	=
-	\sum_{i = 0}^n \mathbb{P} \left( R = i \right) \mathbb{P} \left( \text{non coverage} | R = i \right)
+	\sum_{i = 0}^n \mathbb{P} \left( R = i \right) \mathbb{P} \left( \text{non-coverage} | R = i \right)
 	\]
 	benutzen. Deutlich mehr Rechenaufwand, aber überprüfe das. 
 	Für $\alpha = 0.1, \theta = 1, \nu = 0.5, Digits = 100$ kriege ich:
@@ -269,7 +269,7 @@
 In den Abbildungen 6.2 und 6.3 sieht man besonders für starkes Zensieren ($\nu$ klein) Oszillationen. Genauer gesagt plotten wir in diesen Abb. 
 \[
 	n \quad \text{vs.} \quad 
-	\mathbb{P}(\text{non coverage}) = 
+	\mathbb{P}(\text{non-coverage}) = 
 	1 - F^{\hat \theta}\left(\frac{\theta}{c_l}\right) + F^{\hat \theta}\left(\frac{\theta}{c_u}\right).
 \]
 

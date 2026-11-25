@@ -38,8 +38,8 @@
 			\mathbb{P}(\theta(u,v)\leq t)
 			\)
 			\begin{itemize}[nosep]
-				\item[$\rightarrow$] right-continuous in $t$
-				\item[$\rightarrow$] monotonically decreasing in $\theta$
+				\item[$\longrightarrow$] right-continuous in $t$
+				\item[$\longrightarrow$] monotonically decreasing in $\theta$
 			\end{itemize}
 			&
 			Define
@@ -48,8 +48,8 @@
 			\mathbb{P}(\theta(u,v)\geq t)
 			\)
 			\begin{itemize}[nosep]
-				\item[$\rightarrow$] left-continuous in $t$
-				\item[$\rightarrow$] monotonically increasing in $\theta$
+				\item[$\longrightarrow$] left-continuous in $t$
+				\item[$\longrightarrow$] monotonically increasing in $\theta$
 			\end{itemize}
 			\\
 			\hline
@@ -185,15 +185,15 @@
 			Show: $t>q_2\implies t\notin S$
 			
 			\begin{itemize}[nosep]
-				\item[$\rightarrow$] $S_3\subseteq\{q_2\}$
-				\item[$\rightarrow$] $\mathbb{P}(T\in S_3)=0$
+				\item[$\longrightarrow$] $S_3\subseteq\{q_2\}$
+				\item[$\longrightarrow$] $\mathbb{P}(T\in S_3)=0$
 			\end{itemize}
 			&
 			Show: $t<q_2'\implies t\notin S'$
 			
 			\begin{itemize}[nosep]
-				\item[$\rightarrow$] $S_3'\subseteq\{q_2'\}$
-				\item[$\rightarrow$] $\mathbb{P}(T\in S_3')=0$
+				\item[$\longrightarrow$] $S_3'\subseteq\{q_2'\}$
+				\item[$\longrightarrow$] $\mathbb{P}(T\in S_3')=0$
 			\end{itemize}
 			\\
 			\hline
@@ -356,6 +356,56 @@ f_{\bar{\theta}_{\text{full}}(\mathbf{U},2/3)}(x)
 
 \newpage
 
+\subsection{
+	$\bar \theta^\ast_{\text{hybrid I}}$ and $\bar \theta^\ast_{\text{hybrid II}}$
+}
+
+
+For hybrid Type-II censoring:
+{\small
+\begin{align*}
+	\bar \theta^\ast_{\text{hybrid II}} (\mathbf u, t) =
+	\begin{cases}
+		\dfrac{t \left( \sum_{k=1}^{r} u_{k:n} + (n-r)\, u_{r:n} \right)}{r}
+		& \text{for } t \leq \dfrac{r \, u_{r:n}}{c \left( \sum_{k=1}^{r} u_{k:n} + (n-r)\, u_{r:n} \right)} \\[5ex]
+		\dfrac{u_{i:n}}{c}
+		& \begin{aligned}[t]
+			&\text{for } \dfrac{(i-1)\,u_{i:n}}{c \left( \sum_{k=1}^{i} u_{k:n} + (n-i)\, u_{i:n} \right)} < t \\
+			&\qquad \leq \dfrac{i \, u_{i:n}}{c \left( \sum_{k=1}^{i} u_{k:n} + (n-i)\, u_{i:n} \right)},\ i \in \{r+1, \ldots, n\}
+		\end{aligned} \\[5ex]
+		\dfrac{t \sum_{k=1}^{i} u_{k:n}}{i - (n-i)\,c\,t}
+		& \begin{aligned}[t]
+			&\text{for } \dfrac{i \, u_{i:n}}{c \left( \sum_{k=1}^{i} u_{k:n} + (n-i)\, u_{i:n} \right)} < t \\
+			&\qquad \leq \dfrac{i \, u_{i+1:n}}{c \left( \sum_{k=1}^{i+1} u_{k:n} + (n-i-1)\, u_{i+1:n} \right)},\ i \in \{r, \ldots, n-1\}
+		\end{aligned} \\[5ex]
+		\dfrac{t \sum_{k=1}^{n} u_{k:n}}{n}
+		& \text{for } t > \dfrac{n \, u_{n:n}}{c \sum_{k=1}^{n} u_{k:n}}
+	\end{cases}
+\end{align*}
+}
+
+For hybrid Type-I censoring:
+{\small
+\begin{align*}
+	\bar \theta^\ast_{\text{hybrid I}} (\mathbf u, t) =
+	\begin{cases}
+		\dfrac{u_{1:n}}{c}
+		& \text{for } 0 \leq t \leq \dfrac{1}{n c} \\[3ex]
+		\dfrac{u_{i:n}}{c}
+		& \begin{aligned}[t]
+			&\text{for } \dfrac{(i-1)\,u_{i:n}}{c \left( \sum_{k=1}^{i} u_{k:n} + (n-i)\, u_{i:n} \right)} < t \\
+			&\qquad \leq \dfrac{i \, u_{i:n}}{c \left( \sum_{k=1}^{i} u_{k:n} + (n-i)\, u_{i:n} \right)},\ i \in \{2, \ldots, r\}
+		\end{aligned} \\[5ex]
+		\dfrac{t \sum_{k=1}^{i} u_{k:n}}{i - (n-i)\,c\,t}
+		& \begin{aligned}[t]
+			&\text{for } \dfrac{i \, u_{i:n}}{c \left( \sum_{k=1}^{i} u_{k:n} + (n-i)\, u_{i:n} \right)} < t \\
+			&\qquad \leq \dfrac{i \, u_{i+1:n}}{c \left( \sum_{k=1}^{i+1} u_{k:n} + (n-i-1)\, u_{i+1:n} \right)},\ i \in \{1, \ldots, r-1\}
+		\end{aligned} \\[5ex]
+		\dfrac{t \left( \sum_{k=1}^{r} u_{k:n} + (n-r)\, u_{r:n} \right)}{r}
+		& \text{for } t > \dfrac{r \, u_{r:n}}{c \left( \sum_{k=1}^{r} u_{k:n} + (n-r)\, u_{r:n} \right)}
+	\end{cases}
+\end{align*}
+}
 
 \section*{Code}
 \addcontentsline{toc}{section}{Code}

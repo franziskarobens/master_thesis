@@ -1,4 +1,4 @@
-\chapter{Data Generating Function}
+\chapter{Data Generating Function} 
 
 The idea of a data generating function comes from \cite{Lindqvist2025simulated}.
 
@@ -238,14 +238,14 @@ To illustrate the construction of the mapping $a$, we consider the following exa
 	\end{align}
 	We can solve \eqref{theorem 1 finding 1 in example} for $a(t)$ and get
 	\[
-		a(t) = \frac{- t}{\ln(1- \alpha)}.
+		a(t) = \frac{- t}{\log(1- \alpha)}.
 	\]
 	This is a left-continuous function because it is a linear function of \(t\). Therefore, the preconditions for Theorem~\ref{theorem:dgf-upper bound} are satisfied and we can apply it.
 	After observing $T$, one can say that 
 	\[
-		\left( 0, a(T) \right] = \left( 0,  \frac{-T}{\ln(1- \alpha)} \right]
+		\left( 0, a(T) \right] = \left( 0,  \frac{-T}{\log(1- \alpha)} \right]
 	\]
-	is a one-sided $(1-\alpha)$-CI for $\theta$. For example for $\alpha = 0.1$ the upper $(1-\alpha)$-confidence bound is given by $\frac{-T}{\ln(1 - 0.1)} \approx 9.49 T$.
+	is a one-sided $(1-\alpha)$-CI for $\theta$. For example for $\alpha = 0.1$ the upper $(1-\alpha)$-confidence bound is given by $\frac{-T}{\log(1 - 0.1)} \approx 9.49 T$.
 \end{example}
 
 
@@ -834,16 +834,15 @@ To construct $a(t)$, we consider all possible values of $t$ and choose $a(t)$ ac
 \end{align}
 The order statistics of independent standard uniformly distributed random variables follow Beta distributions, i.e.,
 \[
-U_{k:n}\sim\operatorname{Beta}(k,n-k+1),
+U_{k:n}\sim\mathrm{Beta}(k,n-k+1),
 \]
 for all $k \in \{1, \ldots, n\}$. This is proven in Example 2.3. in \cite{david2004order}.
 We can use the quantiles of the Beta distribution to determine $a(t)$ for all $t \in \{0, \ldots, n\}$.
-Let $\beta_q (v, w)$ denote the $q$-quantile of the $\text{Beta}(v, w)$ distribution. 
 If we define
 \[
 a(t)=\beta_{1-\alpha}(t+1,n-t),
 \]
-this choice of $a(t)$ satisfies the criterion in~\eqref{criteria clopper pearson} for all $t \in \{0, \ldots , n-1\}$.
+the choice of $a(t)$ satisfies the criterion in~\eqref{criteria clopper pearson} for all $t \in \{0, \ldots , n-1\}$.
 
 For $t = n$ we have $\bar\theta(\mathbf U, n) = 1$, which is deterministic, so
 $\mathbb P(\bar\theta(\mathbf U,n) \geq a(n)) \in \{0,1\}$ and equality with $\alpha$ is impossible.
@@ -971,7 +970,7 @@ By Corollary~\ref{corollary:dgf-lower bound}, for an observed value \(T=t\), the
 The following example is discussed in Section 5 in~\cite{Lindqvist2025simulated}.
 
 Let $X_1 , \ldots , X_n$ be independent exponentially distributed random variables with unknown rate $\theta>0$. 
-%Let $Y_1, \ldots , Y_n$ be the zugehörigen type I censored data with fixed censoring time $c>0$, i. e. $Y_i = \min(X_i, c)$ for all $i \in \{1, \ldots , n\}$. Define the number of uncensored obervations as
+%Let $Y_1, \ldots , Y_n$ be the zugehörigen Type-I censored data with fixed censoring time $c>0$, i. e. $Y_i = \min(X_i, c)$ for all $i \in \{1, \ldots , n\}$. Define the number of uncensored obervations as
 %\[
 %	R = \sum_{i = 1}^n \mathds{1} \left( Y_i = X_i \right) = \sum_{i = 1}^n \mathds{1} _{(0, c]} (X_i).
 %\] 
@@ -1002,7 +1001,7 @@ Let $X_1 , \ldots , X_n$ be independent exponentially distributed random variabl
 %\]
 %Then log likelihood is given by 
 %\begin{align*}
-%	l(\theta) = \ln L(\theta) = R \log(\theta) - \theta S
+%	l(\theta) = \log L(\theta) = R \log(\theta) - \theta S
 %\end{align*}
 %and we can determine the MLE if we set the derivate of $l$ equal to zero
 %\begin{align}
@@ -1013,13 +1012,13 @@ We can define
 	T 
 	:= 
 	%\hat \theta 
-	%\overset{\eqref{MLE for type I}}{=}
+	%\overset{\eqref{MLE for Type-I}}{=}
 	\frac{R}{TTT} = \frac{
 	\sum_{i = 1}^n \mathds{1}(X_i \leq c)
 	}{
 	\sum_{i = 1}^n \min(X_i, c)}
 \end{align}
-which matches the MLE of $\theta$ as we derived in~\eqref{MLE for type I}.
+which matches the MLE of $\theta$ as we derived in~\eqref{MLE for Type-I}.
 To seperate the randomness and the parameter $\theta$ which is now not seperated since $X_i$ is a random variable dependent on the parameter $\theta$, we can use a trick. Define $U_1, \ldots , U_n $ as independent standard exponentially distributed random variables. 
 We already saw in \eqref{exp distn rescale}, that $U_i / \theta$ is exponentially distributed with parameter $\theta$. So $X_i \overset{d}{=} U_i / \theta$ and we can substitute this into \eqref{T for exp distn}. 
 So if we define 
@@ -1245,7 +1244,7 @@ For a fixed $\mathbf U = (U_1, U_2)$, we can plot $\tau (\mathbf U, \theta)$ as 
 \begin{figure}[htbp]
 	\centering
 	\includegraphics[width=\textwidth]{figures/lindqvist/figure1auslindqvist.pdf}
-	\caption{DGF as a function of \(\theta\) for fixed \(\mathbf U\), based on the MLE for type-I-censored exponential data with sample size \(n=2\); see \eqref{dgf for exp with cases}.}
+	\caption{DGF as a function of \(\theta\) for fixed \(\mathbf U\), based on the MLE for Type-I censored exponential data with sample size \(n=2\); see \eqref{dgf for exp with cases}.}
 	\label{fig:Figure 1 from Lindqvist}
 \end{figure}
 
@@ -1452,7 +1451,7 @@ These discarded draws tend to produce larger values of $\theta$, because in this
 
 
 
-\begin{theorem}
+\begin{theorem} \label{theorem:lindqvist_monte_carlo}
 	Let the.... \textcolor{red}{($\star$) preconditions}.
 	Let $\mathbf U_1, \ldots , \mathbf U_m$ be independent with the same distirbution as $\mathbf U$. 
 	
@@ -1599,24 +1598,29 @@ These discarded draws tend to produce larger values of $\theta$, because in this
 
 \section{DGF for Hybrid censoring}
 % see Section 7 in Lindqvist
-\textcolor{red}{($\star$) Motivation with no failures}
 
-\subsection{Example: Hybrid Type-I-censored Exponentially Distributed Lifetimes}
+In Sections~\ref{section:sundberg} and \ref{section:Type I Censored Exponentially Distributed Lifetimes}, we consider Type-I censored exponential lifetimes and construct CIs for the MLE of the rate parameter \(\theta\in\Theta=(0,\infty)\).
 
-In Sections~\ref{section:sundberg} and \ref{section:Type I Censored Exponentially Distributed Lifetimes}, we consider type-I-censored exponential lifetimes and construct CIs for the MLE of the rate parameter \(\theta\in\Theta=(0,\infty)\).
-
-In this section, we will use a hybrid censoring scheme instead. Just as in Section~\ref{section:Type I Censored Exponentially Distributed Lifetimes}, we will construct the DGF for the MLE $\hat \theta$.
+In this section, we will use a hybrid censoring scheme instead. Just as in Section~\ref{section:Type I Censored Exponentially Distributed Lifetimes}, we will construct the DGF for the MLE $\hat \theta$ and use it with Theorem~\ref{theorem:dgf-upper bound} and~\ref{theorem:lindqvist_monte_carlo} to obtain CIs.
 
 
-Assume $X_1, \ldots, X_n \overset{\text{iid}}{\sim} \text{Exp}(\theta)$. We want to find the MLE of the parameter $\theta \in \Theta = (0, \infty)$ based on the censored data $Y_1, \ldots, Y_n$. 
+\subsection{Example: Hybrid Type-I censored Exponentially Distributed Lifetimes}
+\label{section:hybrid Type-I}
+
+
+Assume $X_1, \ldots, X_n \overset{\text{iid}}{\sim} \text{Exp}(\theta)$ and $Y_1, \ldots, Y_n$ is the hybrid Type-I censored data with parameters $c> 0$ and $r \in \{1, \ldots , n\}$. We want to find the MLE of the parameter $\theta \in \Theta = (0, \infty)$ based on the censored data. 
 
 
 The experiment stops at the time
 \[
 C_{\text{stop}} = \min \left( X_{r:n}, c \right),
 \]
-that is, as soon as either the $r$-th failure has occurred or the time $c$ has been reached, whichever happens first. 
-This gives two cases, depending on whether $R \geq r$ or $R < r$.
+that is as soon as either the $r$-th failure has occurred or the time $c$ has been reached. Recall the notation
+\[
+	R_c := \sum_{i = 1}^n \mathds{1}(X_i \leq c)
+\]
+from Section~\ref{section:censored-data}. 
+This gives two cases depending on whether $R_c \geq r$ or $R_c < r$.
 
 Recall that each observation contributes to the likelihood as follows
 \[
@@ -1626,11 +1630,12 @@ f_{Y_i} (x) =
 	\exp(- \theta C_{\text{stop}}) & \text{ if } x > C_{\text{stop}}.
 \end{cases}
 \]
-For hybrid type-I-censoring we have $C_{\text{stop}} \in \{X_{r:n}, c\}$.
+For hybrid Type-I censoring we have $C_{\text{stop}} \in \{X_{r:n}, c\}$.
 
-\textbf{Case 1:} $\mathbf{R \geq r}$
+\textbf{Case 1:} $\mathbf{R_c \geq r}$
 
-If at least $r$ observations occur before time $c$, then $X_{r:n} \leq c$ and therefore
+
+The condition $R_c \geq r$ means, that at least $r$ observations occur before time $c$. Then $X_{r:n} \leq c$ and therefore
 \[
 \min \left( X_{r:n}, c \right) = X_{r:n}.
 \]
@@ -1644,54 +1649,65 @@ In this case, the likelihood function is
 	&=
 	\theta^r \exp \left( - \theta \left(  \sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n} \right) \right).
 \end{align*}
-Hence the MLE is
+Hence if $R_c \geq r$, the MLE is
 \begin{align*}
 	\theta^\ast_{\text{hybrid I}} = \frac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}}.
 \end{align*}
 
-\textbf{Case 2:} $\mathbf{R < r}$
+\textbf{Case 2:} $\mathbf{R_c < r}$
 
-If fewer than $r$ observations occur before time $c$, then $X_{r:n} > c$ and therefore
+In this case fewer than $r$ observations occur before time $c$, what implies $X_{r:n} > c$ and therefore
 \[
 \min \left( X_{r:n}, c \right) = c.
 \]
 So we stop the experiment at time $c$. 
-Then $R$ observations are uncensored and the remaining $n - R$ observations are censored at time $c$. 
+Then $R_c$ observations are uncensored and the remaining $n - R_c$ observations are censored at time $c$. 
 In this case, the likelihood function is
 \begin{align*}
 	L(\theta) 
 	&=
-	\underbrace{ \prod_{i=1}^R \theta \exp \left( - \theta x_{i:n} \right)}_{\text{uncensored}} \cdot \underbrace{\exp(- \theta c)^{n-R}}_{\text{censored}} \\
-	&=
-	\theta^R \exp \left( - \theta \left( \sum_{i = 1}^R x_{i:n} + (n-R) c \right) \right).
+	\theta^{R_c} \exp \left( - \theta \left( \sum_{i = 1}^{R_c} x_{i:n} + (n-R_c) c \right) \right).
 \end{align*}
 
-For $R \geq 1$, the same calculation as in Case 1 gives the MLE
+For $1 \leq R_c < r$, the same calculation as in Case 1 gives the MLE
 \begin{align*}
-	\theta^\ast_{\text{hybrid I}} = \frac{R}{\sum_{i = 1}^R x_{i:n} + (n-R) c}.
+	\theta^\ast_{\text{hybrid I}} = \frac{R_c}{\sum_{i = 1}^{R_c} x_{i:n} + (n-R_c) c}.
 \end{align*}
-For $R = 0$, we have $L(\theta) = \exp(-\theta n c)$. This function is strictly decreasing in $\theta$, so it has no maximum on $(0, \infty)$. 
+For $R_c = 0$, we have $L(\theta) = \exp(-\theta n c)$. This function is strictly decreasing in $\theta$, so it has no maximum on $(0, \infty)$. 
 In this case the MLE does not exist.
 
-All in all, for hybrid type I censoring the MLE is given by
+All in all, for hybrid Type-I censoring the MLE is given by
 \begin{align} \label{MLE hybrid I}
 	\theta^\ast_{\text{hybrid I}} = 
 	\begin{cases}
-		\dfrac{R}{\sum_{i = 1}^R x_{i:n} + (n-R) c} & \text{for } R \in \{1, \ldots , r-1\}, \\[3ex]
-		\dfrac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}} & \text{for } R \in \{r, \ldots , n\},
+		\dfrac{R_c}{\sum_{i = 1}^{R_c} x_{i:n} + (n-{R_c}) c} & \text{for } {R_c} \in \{1, \ldots , r-1\}, \\[3ex]
+		\dfrac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}} & \text{for } {R_c} \in \{r, \ldots , n\},
 	\end{cases}
 \end{align}
-and it does not exist for $R = 0$. The problem that the MLE does not exist in the case $R = 0$ is solved by hybrid type II censoring.
+and it does not exist for $R_c = 0$. The problem that the MLE does not exist in the case $R_c = 0$ is solved by hybrid Type-II censoring.
 
-\subsection{Example: Hybrid Type-II-censored Exponentially Distributed Lifetimes}
 
-For a hybrid type-II censoring scheme, we set 
+Similarly to Section~\ref{section:Type I Censored Exponentially Distributed Lifetimes}, we can substitute $X_i$ with $U_i / \theta$ where $U_i \sim \text{Exp}(1)$ to define the DGF of the MLE for the hybrid Type-I case as
+
+
+\begin{align*}
+	\tau^\ast_{\text{hybrid I}} (\mathbf u, \theta) = 
+	\begin{cases}
+		\dfrac{R_c}{\sum_{i = 1}^{R_c} \frac{u_{i:n}}{\theta} + (n-R_c) c} & \text{for } R_c \in \{1, \ldots , r-1\}, \\[3ex]
+		\dfrac{r}{\sum_{i = 1}^r \frac{u_{i:n}}{\theta} + (n-r) \frac{u_{r:n}}{\theta}} & \text{for } R_c \in \{r, \ldots , n\}.
+	\end{cases}
+\end{align*}
+
+
+\subsection{Example: Hybrid Type-II censored Exponentially Distributed Lifetimes}
+
+For a hybrid Type-II censoring scheme, we set 
 \[
 C_{\text{stop}} = \max \left( X_{r:n}, c \right),
 \]
-which means, that in the case of $R = 0$, we still need to continue observing $r$ observations. So the MLE exists in every case. 
+which means, that in the case of $R_c = 0$, we still need to continue observing $r$ observations. So the MLE exists in every case. 
 
-\textbf{Case 1:} $\mathbf{R \geq r}$ \\
+\textbf{Case 1:} $\mathbf{R_c \geq r}$ \\
 
 As seen in the previous section, in this case at least $r$ observations occur before time $c$, so $X_{r:n} \leq c$.
 Hence
@@ -1703,10 +1719,10 @@ Then $R$ observations are uncensored and the remaining $n - R$ observations are 
 
 Analogously as before, we can conclude that the MLE is given by 
 \begin{align*}
-	\theta^\ast_{\text{hybrid II}} = \frac{R}{\sum_{i = 1}^R x_{i:n} + (n-R) c}.
+	\theta^\ast_{\text{hybrid II}} = \frac{R_c}{\sum_{i = 1}^{R_c} x_{i:n} + (n-{R_c}) c}.
 \end{align*}
 
-\textbf{Case 2:} $\mathbf{R < r}$ \\
+\textbf{Case 2:} $\mathbf{R_c < r}$ \\
 In this case it holds $X_{r:n} > c$, meaning
 \[
 C_{\text{stop}} = \max \left( X_{r:n}, c \right) = X_{r:n}.
@@ -1716,52 +1732,41 @@ resulting in the MLE
 	\theta^\ast_{\text{hybrid II}} = \frac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}}.
 \end{align*}
 
-All in all, for hybrid type-II censoring the MLE is given by
+All in all, for hybrid Type-II censoring the MLE is given by
 \begin{align} \label{MLE hybrid II}
 	\theta^\ast_{\text{hybrid II}} = 
 	\begin{cases}
-		\dfrac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}} & \text{for } R \in \{0, \ldots , r-1\}, \\[3ex]
-		\dfrac{R}{\sum_{i = 1}^R x_{i:n} + (n-R) c} & \text{for } R \in \{r, \ldots , n\}.
+		\dfrac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}} & \text{for } R_c \in \{0, \ldots , r-1\}, \\[3ex]
+		\dfrac{R_c}{\sum_{i = 1}^{R_c} x_{i:n} + (n-R_c) c} & \text{for } R_c \in \{r, \ldots , n\}.
 	\end{cases}
 \end{align}
 
+Just as for the hybrid Type-I case in Section~\ref{section:hybrid Type-I}, we construct the DGF for the MLE $\hat \theta$ as
 
-\subsection{DGF for hybrid schemes}
-Similarly to ... we can substitute $X_i$ with $U_i / \theta$ where $U_i \sim \text{Exp}(1)$ and use the derivation of the MLE in \eqref and \eqref to define a DGF for the MLE. 
-
-
-\begin{align*}
-	\tau^\ast_{\text{hybrid I}} (\mathbf u, \theta) = 
-	\begin{cases}
-		\dfrac{R}{\sum_{i = 1}^R \frac{u_{i:n}}{\theta} + (n-R) c} & \text{for } R \in \{1, \ldots , r-1\}, \\[3ex]
-		\dfrac{r}{\sum_{i = 1}^r \frac{u_{i:n}}{\theta} + (n-r) \frac{u_{r:n}}{\theta}} & \text{for } R \in \{r, \ldots , n\},
-	\end{cases}
-\end{align*}
-
-
-\begin{align} \
+\begin{align*} 
 	\tau^\ast_{\text{hybrid II}} (\mathbf u, \theta) = 
 	\begin{cases}
 		\dfrac{r}{\sum_{i = 1}^r \frac{u_{i:n}}{\theta} + (n-r) \frac{u_{r:n}}{\theta}} & \text{for } R \in \{0, \ldots , r-1\}, \\[3ex]
 		\dfrac{R}{\sum_{i = 1}^R \frac{u_{i:n}}{\theta} + (n-R) c} & \text{for } R \in \{r, \ldots , n\}.
 	\end{cases}
-\end{align}
+\end{align*}
 
-
+In Figure~\ref{fig:DGF for hybrid}, we can see DGF $\tau^\ast_{\text{hybrid I}}$ and $\tau^\ast_{\text{hybrid II}}$ for a fixed $\mathbf U$ as a function of $\theta$. The sample size is set to $n=6$ and the parameters used for censoring are $r = 3$ and $c= 1$. One can see that the DGFs are piecewise linear functions just as the DGF derived for the Type-I and Type-II case (see Section~\ref{section:Type I Censored Exponentially Distributed Lifetimes}). Just for hybrid Type-I censoring, the case $R_c = 0$ is pathologic because then the DGF equals zero in the interval $(0, U_{1:n} / c)$ and is not strictly monotone. 
+Note that in Figures~\ref{fig:DGF for hybrid I} and~\ref{fig:DGF for hybrid II}, the realisations of $U_1 / c , \ldots , U_n / c$ are marked with a vertical line. These are exactly the points where the DGF makes jumps. Since $\tau^\ast_{\text{hybrid I}}$ and $\tau^\ast_{\text{hybrid II}}$ are strictly increasing, we can use Corollary~\ref{corollary:Corollary 2 Lindqvist} and Theorem~\ref{theorem:lindqvist_monte_carlo} \ref{theorem_monte_carlo_c} so obtain CIs.
 
 \begin{figure}[H] 
 	\centering
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
 		\includegraphics[page=3, width=\textwidth]{figures/lindqvist/hybrid_DGF_of_MLE/hybrid1_n6_theta1_r3_c1}
-		\caption{Hybrid Type-I-censoring}
+		\caption{Hybrid Type-I censoring $\tau^\ast_{\text{hybrid I}}(\mathbf u, \cdot)$}
 		\label{fig:DGF for hybrid I}
 	\end{subfigure}
 	\hfill
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
 		\includegraphics[page=2, width=\textwidth]{figures/lindqvist/hybrid_DGF_of_MLE/hybrid2_n6_theta1_r3_c1}
-		\caption{Hybrid Type-II-censoring}
+		\caption{Hybrid Type-II censoring}
 		\label{fig:DGF for hybrid II}
 	\end{subfigure}
 	\caption{DGF of hybrid censored $X_1, \ldots , X_6 \sim \mathrm{Exp}(\theta)$ with $r = 3$ and $c = 1$ (used \texttt{Sundberg/hybrid\_censoring.py} to generate plots)}
@@ -1769,29 +1774,105 @@ Similarly to ... we can substitute $X_i$ with $U_i / \theta$ where $U_i \sim \te
 \end{figure}
 
 
-\begin{figure}[H] 
-	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[page=3, width=\textwidth]{figures/lindqvist/hybrid_mle.pdf}
-		\caption{}
-		\label{fig:}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[page=2, width=\textwidth]{figures/lindqvist/hybrid_mle.pdf}
-		\caption{T}
-		\label{fig:}
-	\end{subfigure}
-	\caption{\textcolor{red}{($\star$)}}
-\end{figure}
 
-The functions $\tau^\ast_{\text{hybrid I}}$ and $\tau^\ast_{\text{hybrid II}}$ are strictly monotonically rising, meaning we can apply Corollary~\ref{corollary:Corollary 2 Lindqvist} on these functions. 
+Since we have the DGFs $\tau^\ast_{\text{hybrid I}}$ and $\tau^\ast_{\text{hybrid II}}$ explicitly, we can calculate $\bar \theta^\ast_{\text{hybrid I}}$ and $\bar \theta^\ast_{\text{hybrid II}}$, which can be found in the appendix. Indeed, the DGFs of the hybrid censoring schemes are a mixture of the DGFs of Type-I and Type-II censoring, where the DGF in effect changes at the point $\theta = U_{r:n} / c$.
 
-\textcolor{red}{($\star$) Apply the Monte Carlo on hybrid censoring schemes}
+$\tau^\ast_{\text{hybrid II}}$ is always strictly monotone increasing and $\tau^\ast_{\text{hybrid I}}$ if we condition on the event $R_c > 0$. Therefore, we can derive a both-sided CI with Theorem~\ref{theorem:lindqvist_monte_carlo}~\ref{theorem_monte_carlo_c}.
 
-\section{Confidence Intervals for the Binomial Distribution: Binomial Inversion}
+In the file \texttt{Lindqvist/lindqvist\_monte\_carlo.py}, the function
+ 
+\texttt{dgf\_mc\_CI(T, n, scheme, k, m, c, r, seed)} 
+
+computes a CI based on Theorem~\ref{theorem:lindqvist_monte_carlo}~\ref{theorem_monte_carlo_c}, where
+\begin{itemize}
+	\item \texttt{T}: observed value $t > 0$ of the statistic $T = R / TTT$ (number of observed failures $R$ divided by the total time on test $TTT$),
+	\item \texttt{n}: sample size, i.e.\ the length of each simulated vector $\mathbf U$,
+	\item \texttt{scheme}: censoring scheme, one of \texttt{"type1"}, \texttt{"type2"}, \texttt{"hybrid1"} and \texttt{"hybrid2"},
+	\item \texttt{k}: position of the order statistics used as bounds. The lower and upper limits are the $k$-th smallest and the $k$-th largest of the simulated values $\bar\theta$. Each limit alone is a confidence bound with level $1 - k/(m+1)$, and together they form a CI with level $1 - 2k/(m+1)$,
+	\item \texttt{m}: number of Monte Carlo replications, i.e.\ the number of simulated vectors $\mathbf U$,
+	\item \texttt{c}: censoring time (required for \texttt{"type1"}, \texttt{"hybrid1"} and \texttt{"hybrid2"}),
+	\item \texttt{r}: number of failures at which the experiment stops (required for \texttt{"type2"}, \texttt{"hybrid1"} and \texttt{"hybrid2"}),
+	\item \texttt{seed}: seed of the random number generator, which makes the simulation reproducible.
+\end{itemize}
+
+Table~\ref{tab:coverage-hybrid} shows the empirical coverage, Table~\ref{tab:width-hybrid} the mean width of the CIs, and Table~\ref{tab:runtime-hybrid} the mean time needed to compute one CI, each based on 10\,000 Monte Carlo simulation runs. The code in the file \texttt{Lindqvist/coverage\_study\_hybrid.py} was used to create these values. We use $m = 99$, $k = 5$ and $r = n/2$, and the true parameter is $\theta = 1$.
+
+In Table~\ref{tab:coverage-hybrid}, one can see that the desired confidence level of $90\%$ is approximately reached in all cases because all empirical coverages lie between $0.898$ and $0.906$. This is what we expect, since the CI has exact coverage by Theorem~\ref{theorem:lindqvist_monte_carlo}~\ref{theorem_monte_carlo_c}.
+
+In Table~\ref{tab:width-hybrid}, we can see that the width of the CIs decreases with less censoring, i.e.\ with larger $\nu$. A larger censoring time $c$ leads to more observed failures, and more observed failures carry more information about $\theta$. For hybrid Type-I censoring, the width does not changes much between $\nu = 1$ and $\nu = 2$. The reason is that $r = n/2$, so the $r$-th failure occurs at about the median of the exponential distribution, which is $\log (2) \approx 0.69$ for $\theta = 1$. For $\nu \geq 1$ we have $c \geq 1 > 0.69$, so the experiment almost always stops at $X_{r:n}$ and $c$ has almost no influence. For $\nu = 0.5$ we have $c = 0.5 < 0.69$, so the experiment often stops at $c$ with fewer than $r$ failures, which leads to wider CIs.
+
+Also, the CIs of the hybrid Type-II censored data have a smaller width than those of the hybrid Type-I censored data. The reason is that hybrid Type-II censoring stops at $\max(X_{r:n}, c)$, while hybrid Type-I censoring stops at $\min(X_{r:n}, c)$. For the same sample, hybrid Type-II therefore observes at least $r$ failures and every failure observed under hybrid Type-I, so it uses more of the data. For $\nu = 2$, the experiment under hybrid Type-II stops at $c$ in most cases, which is why the widths keep decreasing with $\nu$.
+
+In Table~\ref{tab:runtime-hybrid}, one can see that the running time is much smaller for a smaller censoring time. For example, for $\nu = 0.5$ the running times are much smaller than for $\nu = 2$. The running time also grows with $n$, since every CI requires $m$ solutions of $\tau(\mathbf U, \theta) = t$, each of which sorts a vector of length $n$ and loops over up to $n$ indices. Hybrid Type-II censoring is faster than hybrid Type-I censoring in most cases. 
+
+
+
+\newpage
+
+\begin{center}
+	\small
+	\begin{tabular}{@{}llrrr@{}}
+		\toprule
+		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
+		\midrule
+		Hybrid Type-I  & 0.5 & 0.9043 & 0.9039 & 0.9005 \\
+		& 1   & 0.9055 & 0.9004 & 0.9006 \\
+		& 2   & 0.9061 & 0.9001 & 0.9006 \\
+		\addlinespace
+		Hybrid Type-II & 0.5 & 0.9038 & 0.8999 & 0.9007 \\
+		& 1   & 0.9052 & 0.9016 & 0.8981 \\
+		& 2   & 0.9001 & 0.9032 & 0.9012 \\
+		\bottomrule
+	\end{tabular}
+	\captionof{table}{Empirical coverage of the CI (nominal level $0.9$), $m = 99$, $k = 5$, $r = n/2$, 10\,000 simulation runs.}
+	\label{tab:coverage-hybrid}
+\end{center}
+
+\vspace{1.5em}
+
+\begin{center}
+	\small
+	\begin{tabular}{@{}llrrr@{}}
+		\toprule
+		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
+		\midrule
+		Hybrid Type-I  & 0.5 & 1.270 & 0.770 & 0.540 \\
+		& 1   & 1.177 & 0.700 & 0.486 \\
+		& 2   & 1.176 & 0.700 & 0.486 \\
+		\addlinespace
+		Hybrid Type-II & 0.5 & 1.137 & 0.696 & 0.485 \\
+		& 1   & 0.974 & 0.605 & 0.426 \\
+		& 2   & 0.839 & 0.519 & 0.364 \\
+		\bottomrule
+	\end{tabular}
+	\captionof{table}{Mean width of the CI, $m = 99$, $k = 5$, $r = n/2$, 10\,000 simulation runs.}
+	\label{tab:width-hybrid}
+\end{center}
+
+\vspace{1.5em}
+
+\begin{center}
+	\small
+	\begin{tabular}{@{}llrrr@{}}
+		\toprule
+		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
+		\midrule
+		Hybrid Type-I  & 0.5 & 1.58 & 3.11 & 5.64  \\
+		& 1   & 2.26 & 5.30 & 11.70 \\
+		& 2   & 2.38 & 5.38 & 14.58 \\
+		\addlinespace
+		Hybrid Type-II & 0.5 & 1.00 & 0.93 & 0.72 \\
+		& 1   & 1.79 & 2.87 & 4.40 \\
+		& 2   & 2.98 & 4.16 & 9.77 \\
+		\bottomrule
+	\end{tabular}
+	\captionof{table}{Running time per CI (in ms), $m = 99$, $k = 5$, $r = n/2$, 10\,000 simulation runs.}
+	\label{tab:runtime-hybrid}
+\end{center}
+
+\newpage
+
+\section{CIs for the Binomial Distribution: Binomial Inversion}
 \textcolor{red}{($\star$) was mit diesem Section machen? passt nicht ganz in die DGF Section}
 
 Let $N \sim \text{Bin}(n, p)$ with known $n \in \mathbb{N}$ and unknown $p \in [0, 1]$.
@@ -1818,7 +1899,7 @@ For an observed value $N = k$, define the lower bound $p_L(k)$ and the upper bou
 	\mathbb{P}_{p_U}(N \leq k) = \sum_{j=0}^{k} \binom{n}{j} p_U^{\,j} (1-p_U)^{n-j} &= \frac{\alpha}{2},
 \end{align*}
 with the conventions $p_L(0) = 0$ and $p_U(n) = 1$.
-The $(1-\alpha)$ confidence interval is
+The $(1-\alpha)$ CI is
 \[
 \text{CI}_{1-\alpha}(k) = \big[\, p_L(k),\; p_U(k) \,\big].
 \]

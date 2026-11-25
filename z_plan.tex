@@ -6,11 +6,10 @@
 
 \begin{itemize}
 	\item Binomial Inversion (Sundberg p. 396), erklären warum Binomial inversion nur gut bei Heavy censoring und Beispiel gebens
-	\item Mehr Bootstrapping
 	\item CI miteinander vergleichen (coverage prob, Laufzeit)
 	\item C7 von Sundberg, Text verbessern
 	\item 
-	Bei Sundberg die CI nur type I type II nennen wenn es unterschiede gibt
+	Bei Sundberg die CI nur Type-I Type-II nennen wenn es unterschiede gibt
 	\item 
 	die Notation aus Cramer $\Upsilon$ benutzen, wo $\Upsilon(\mathbf D) = \max(D)$ z. b. 
 	\item 
@@ -31,30 +30,27 @@
 	F^{\hat \vartheta}_{\vartheta}(\hat \vartheta_{\text{obs}}) = 1 - \alpha
 	\]
 	\item 
-	Notation TTT verwenden, nicht $S$
-	\item 
 	Kritik an Sundberg, z. B. dass er den Fisher Info Term für Type I einfach weglässt oder das Integral was mega dumm approximiert ist
 	\item 
-	die fisher info für uncensored type I and type II vergleichen und sagen, dass diese mit $c$ größer zunimmt und mit $m$ größer zunimmt, wie man an den Formeln sehen kann
+	die fisher info für uncensored Type-I and Type-II vergleichen und sagen, dass diese mit $c$ größer zunimmt und mit $m$ größer zunimmt, wie man an den Formeln sehen kann
 	\item 
-	Laufzeiten messen (auch von neuen C1 und C2 exaktes für type I)
+	Laufzeiten messen (auch von neuen C1 und C2 exaktes für Type-I)
 	\item 
 	In der compare.py in Sundberg auch das dritte CI einbinden wo R immer eingegebn wird und in plots als grüne linie hinzufügen
 	\item 
 	vor dem replizieren von Sundberg sagen, dass ich parametrisierung $1 / \theta$ wähle um konsistent mit Sundberg zu bleiben
 	\item 
-	Sagen warum die non coverage prob herstellung aus sundberg weird ist, mit dem T Integral
-	\item 
-	Definiere TTT und R irgendwo relativ am Anfang bei Censoring für verschiedene CS.
-	\item 
-	für hybrid zensierte daten beispiel angeben, irgendwas ausrechnen
+	Sagen warum die non-coverage prob herstellung aus sundberg weird ist, mit dem T Integral
 	\item
 	nochmal audio von EC hören
 	\item 
 	Vermerk dass non cov prob von sundberg leicht anders als meine 
 	\item erklären dass oszillationen auch schon von $F^{MLE}$ kommen
+	Oszillation erklären (plot $F^{MLE}(1)$ zeigen)
 	\item 
 	sample.bib besser machen z. B. Jahr bei David \& Naga hinmachen
+	\item 
+	Simulationen machen
 \end{itemize}
 
 
@@ -70,7 +66,7 @@
 		Sundberg      & I               & Exponential                      \\
 		Wright        & I               & Two Parameter Exponential        \\
 		Cramer2014a   & alle            & Pivoting CDF for Exponential     \\
-		Lindqvist     & I, hybrid type II & Simulation Exponential        \\
+		Lindqvist     & I, hybrid Type-II & Simulation Exponential        \\
 		Cramer2024    & alle            &                                  \\
 		\bottomrule
 	\end{tabular}

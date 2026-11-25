@@ -1,154 +1,217 @@
-\section{Censored Data}
+\section{Censored Data} \label{section:censored-data}
 
 
-For the following definitions we use Chapter 6.5 in the script~\cite{Cramer2026Script}.
-
-\textcolor{red}{($\star$) Kann ich das unveröffentliche skript einfach so zitieren? Und es funktioniert noch nicht. wie öffne ich die .bib?}
+The following definitions are based on \cite{cramer2025structure}.
 
 \begin{definition}[Type-I Censored Data] \label{def:type_1}
-	Let $X_1, \dots, X_n$ be random variables with CDF $F_X$, and let $C > 0$ be a fixed, deterministic censoring time. Define the observed random variables as
+	Let $X_1, \dots, X_n$ be independent identically distributed random variables with CDF $F_X$, and let $c > 0$ be a fixed censoring time. Define the observed random variables as
 	\[
-	Y_i = \min(X_i, C), \quad i = 1, \dots, n.
+	Y_i = \min(X_i, c), \quad i = 1, \dots, n.
 	\]
-	The data $Y_1, \ldots, Y_n$ is called \textbf{Type-I censored data} with censoring time $C$. An observation is called \textbf{uncensored} if $X_i \leq C$ (equivalently $Y_i = X_i$), and \textbf{censored} if $X_i > C$ and the exact value of $X_i$ remains unknown.
-	The cumulative distribution function of $Y_i$ is given by
-	\[
-	F_Y(t) =
-	\begin{cases}
-		F_X(t), & t \leq C, \\[2pt]
-		1, & t > C.
-	\end{cases}
-	\]
+	The data $Y_1, \ldots, Y_n$ is called \textbf{Type-I censored data} with censoring time $c$. An observation is called \textbf{uncensored} if $X_i \leq c$ (equivalently $Y_i = X_i$), and \textbf{censored} if $X_i > c$ and the exact value of $X_i$ remains unknown.
 \end{definition}
 
 
-The censoring indicators
+The CDF of $Y_i$ is given by
 \[
-\delta_i = \mathds{1}(X_i \le C)
+F_Y(t) =
+\begin{cases}
+	F_X(t), & t \leq C, \\[2pt]
+	1, & t > C.
+\end{cases}
 \]
-for $i \in \{1, \ldots, n\}$ determine if an observation $X_i$ is censored ($\delta_i = 0$) or uncensored ($\delta_i = 1$).
 
 The number of uncensored observations
 \[
-R
-= \sum_{i=1}^{n} \delta_i
+R_{\text{Type-I}}
+= \sum_{i=1}^{n} \mathds{1}(X_i \le c)
 \]
-is random, since it depends on the realizations of $X_1, \dots, X_n$, whereas the censoring time $C$ is fixed in advance. This is what distinguishes Type-I censoring from Type-II censoring, where instead the number of observed failures is fixed and the censoring time is random.
+is random, since it depends on the realizations of $X_1, \dots, X_n$, whereas the censoring time $c$ is fixed in advance. 
+
+Note that we can express the observed values with the help of order statistics as
+\[
+	X_{1:n}, \ldots , X_{R_{\text{Type-I}}:n} , \underbrace{c, \ldots , c}_{n-R_{\text{Type-I}} \text{ times}}.
+\]
+
 
 	\begin{figure}[htbp]
 	\centering
 	\includegraphics[width=0.6\textwidth]{figures/cdf\_of\_type\_I\_censoring.pdf}
-	\caption{\textcolor{red}{($\star$) }}
-	\label{fig:cdf of type I censoring}
+	\caption{Schematic representation of the CDF of the Type-I censored random variable $Y = \min(X, c)$}
+	\label{fig:cdf of Type-I censoring}
 \end{figure}
 
 
 \begin{definition}[Type-II Censored Data] \label{def:type_2}
-	Let $X_1, \dots, X_n$ be random variables with CDF $F_X$, and let $r \in \{1, \dots, n\}$ be a fixed number of observed failures. Let
+	Let $X_1, \dots, X_n$ be independent identically distributed random variables, and let $r \in \{1, \dots, n\}$ be a fixed number of observations. 
+	The data
 	\[
-	X_{(1:n)} \leq X_{(2:n)} \leq \cdots \leq X_{(n:n)}
+		X_{1:n}, \ldots , X_{r:n}
 	\]
-	denote the ordered observations. The data are called \textbf{Type-II censored data} if observation stops when the $r$-th failure occurs, that is, at the random censoring time
+	are called \textbf{Type-II censored data}, i.e. we only observe the first $r$ realisations. The random censoring time is
+	\(
+	X_{r:n}.
+	\)
+	The remaining observations
 	\[
-	C = X_{(r:n)}.
-	\]
-	
-	The first $r$ observations
-	\[
-	X_{(1:n)}, \dots, X_{(r:n)}
-	\]
-	are observed exactly and are therefore uncensored. The remaining observations
-	\[
-	X_{((r+1):n)}, \dots, X_{(n:n)}
+	X_{(r+1):n}, \dots, X_{n:n}
 	\]
 	are censored, since their exact values are unknown and only the information
 	\[
-	X_i \geq X_{(r:n)}
+	X_i \geq X_{r:n}
 	\]
 	is available if $i > r$.
 \end{definition}
 
-Thus, the number of uncensored observations is fixed and equal to $r$, while the censoring time $X_{r:n}$ is random. This distinguishes Type-II censoring from Type-I censoring, where the censoring time is fixed and the number of uncensored observations is random.
-
-
-
-
-\textcolor{red}{($\star$) problem erklären}
+Thus, the number of uncensored observations is fixed and equal to $r$, while the censoring time $X_{r:n}$ is random. 
+This is what distinguishes Type-II censoring from Type-I censoring, where instead the censoring time $c$ is fixed and the number of observed failures $R_{\text{Type-I}}$ is random.
 
 There are some limitations of Type-I and Type-II censored data schemes.
-Type-I censored data guarantees a fixed duration of an experiment, but failes to guarantee a minimum number of observations since all observations could be larger than $C$. In this case $N = 0$. Or $N$ could be very small which results in unstable inference. 
+Type-I censored data guarantees a fixed duration of an experiment because it stops at the fixed censoring time $c$.
 
-On the other side type-II censored data guarantees a fixed number of observations $m$, but does not restrict the duration of the experiment.
+But Type-I censoring failes to guarantee a minimum number of observations since all observations could be larger than $c$. In this case it holds $R_{\text{Type-I}} = 0$. Also $R_{\text{Type-I}}$ could be very small which results in unstable results.
 
-The following censoring schemes from Definition~\ref{def:type_1_hybrid} and~\ref{def:type_2_hybrid} combine the classic type-I and type-II censoring schemes from Definitions~\ref{def:type_1} and~\ref{def:type_2}.
+On the other side Type-II censored data guarantees a fixed number of observations $r$, but does not limit the duration of the experiment.
+
+The following censoring schemes from Definition~\ref{def:type_1_hybrid} and~\ref{def:type_2_hybrid} combine the classic Type-I and Type-II censoring schemes from Definitions~\ref{def:type_1} and~\ref{def:type_2}.
 
 \begin{definition}[Type-I-hybrid Censored Data] \label{def:type_1_hybrid}
-	Let $X_1, \ldots , X_n$ be random variables and let $m \in \{1, \dots, n\}$ and $C > 0$ be fixed.
-	The experiment is stopped after \textbf{one} of the conditions is fulfilled:
-	\begin{enumerate}
-		\item $X_{m:n}$ is observed
-		\item $C$ is reached
-	\end{enumerate}
+	Let $X_1, \ldots , X_n$ be independent identically distributed random variables and let $r \in \{1, \dots, n\}$ and $c > 0$ be fixed.
+	The experiment is stopped after \textbf{one} of the following conditions is fulfilled.
+	\begin{itemize}
+		\item $X_{r:n}$ is observed
+		\item $c$ is reached
+	\end{itemize}
 \end{definition} 
 
 This means that the test duration is given by
 \[
-	\min \left( X_{m:n}, C \right)
+	\min \left( X_{r:n}, c \right)
 \]
 and the number of observations by
 \[
-	R = \min \left( m, d_C \right)
+	R_{\text{HCS I}} = \min \left( r, R_c \right)
 \]
-whereas $d_C = \sum_{i=1}^n (X_i \leq C)$.
+whereas $D_c$ is the number of realisations before $c$, i.e. $R_c = \sum_{i=1}^n \mathds{1}(X_i \leq c)$.
 
 \begin{definition}[Type-II-hybrid Censored Data] \label{def:type_2_hybrid}
-	Let $X_1, \ldots , X_n$ be random variables and let $m \in \{1, \dots, n\}$ and $C > 0$ be fixed.
-	The experiment is stopped when \textbf{both} of the following conditions are fulfilled:
+	Let $X_1, \ldots , X_n$ be random variables and let $r \in \{1, \dots, n\}$ and $c > 0$ be fixed.
+	The experiment is stopped when \textbf{both} of the following conditions are fulfilled.
 	\begin{enumerate}
-		\item $X_{m:n}$ is observed
-		\item $C$ is reached
+		\item $X_{r:n}$ is observed
+		\item $c$ is reached
 	\end{enumerate}
 \end{definition}
 
 
 This means that the test duration is given by
 \[
-\max \left( X_{m:n}, \min \left( C, X_{n:n} \right) \right)
+\max \left( X_{r:n}, \min \left( c, X_{n:n} \right) \right)
 \]
 and the number of observations by
 \[
-\max \left( m, d_C \right)
+R_{\text{HCS II}} = \max \left( r, R_c \right).
 \]
-whereas $d_C = \sum_{i=1}^n (X_i \leq C)$.
 
-\textcolor{red}{($\star$) problem vorstellen von hybrid, add examples!!!}
+Again we have the problem, that for hybrid Type-I censored data, there is no guaranteed minimum number of observations. In contrast to normal Type-I censoring, hybrid Type-I censoring only ensures a maximal duration of the test instead of a fixed one. The experiment ends earlier than $c$, if there are $r$ observations with $X_i < c$.
 
-Again we have the problem, that for type-I censored data, there is no guaranteed minimum number of observations. In contrast to normal type-I censoring, hybrid-type-I censoring only ensures a maximal duration of the test instead of a fixed one. The experiment ends earlier than $C$, if there are $m$ observations with $X_i < C$.
-
-For hybrid-type-II censoring, there is a guaranteed minimum number of observations but no maximal test duration. In contrast to type-II censoring. hybrid-type-II censoring ensures than minimum $m$ observations occur instead of a fixed number of obervations.
+For hybrid Type-II censoring, there is a guaranteed minimum number of observations but no maximal test duration. In contrast to Type-II censoring, hybrid Type-II censoring ensures that a minimum of $r$ observations occur instead of a fixed number of obervations.
 
 
-\textcolor{red}{($\star$) add examples}
+\begin{definition}[Total Time on Test]
+	Let $X_1, \ldots, X_n$ be the lifetimes of $n$ units and let $c$ be the
+	time at which the experiment is stopped. The \emph{total time on test} is the sum of the observed lifetimes of all units, where the units still
+	running at the stopping time still contribute.
+	\begin{itemize}
+		\item No censoring: $TTT = \sum_{i = 1}^n X_i$,
+		\item Type-I censoring: $TTT = \sum_{i = 1}^{R_c} X_{i:n} + (n-R_c) c$,
+		\item Type-II censoring: $TTT = \sum_{i = 1}^r X_{i:n} + (n-r) X_{r:n}$.
+	\end{itemize}
+	Note that the $TTT$ is a random variable dependent on the data $X_1, \ldots , X_n$ and if a Type-I censoring is used also dependent on $R_c$.
+\end{definition}
 
 
-\begin{table}[h]
+%In the following chapters, we use the notation
+%\begin{itemize}
+%	\item \(R\): number of observed failures
+%	\item \(TTT\): total time on test
+%\end{itemize}
+
+We omit the subscript indicating the censoring scheme when it is clear from the context which scheme is being used.
+
+\begin{example}
+	With the statistic software R we can construct random draws of a standard exponential distribution
+	
+	\begin{verbatim}
+		> set.seed(1234)
+		> rexp(n=10) |> round(2) |> sort()
+		0.01 0.09 0.20 0.25 0.39 0.76 0.82 0.84 1.74 2.50.
+	\end{verbatim}
+	In Table~\ref{tab:censoring-example}, the results of applying the discussed censoring schemes to this dataset are summarized.
+\begin{table}[ht]
 	\centering
-	\begin{tabular}{l|cccccccc}
-		& \multicolumn{8}{c}{Observations} \\
-		\hline
-		without censoring & 4 & 1 & 8 & 3 & 6 & 2 & 9 & 5 \\
-		Type-I           & 4 & 1 &   & 3 & 6 & 2 &   & 5 \\
-		Type-II          & 4 & 1 &   & 3 &   & 2 &   & 5 \\
+	\small
+	\begin{tabular}{@{}llcl@{}}
+		\textbf{Censoring scheme} & \textbf{Parameters} & \textbf{R} & \textbf{Resulting data} \\
+		\midrule
+		Complete sample   & --                & 10 & \texttt{0.01 0.09 0.20 0.25 0.39 0.76 0.82 0.84 1.74 2.50} \\
+		\addlinespace
+		Type-I            & $c = 1$           & 8  & \texttt{0.01 0.09 0.20 0.25 0.39 0.76 0.82 0.84 1.00 1.00} \\
+		Type-II           & $r = 5$           & 5  & \texttt{0.01 0.09 0.20 0.25 0.39} \\
+		\addlinespace
+		Hybrid Type-I     & $c = 1,\ r = 5$   & 5  & \texttt{0.01 0.09 0.20 0.25 0.39} \\
+		& $c = 0.8,\ r = 9$ & 6  & \texttt{0.01 0.09 0.20 0.25 0.39 0.76 0.80 0.80 0.80 0.80} \\
+		\addlinespace
+		Hybrid Type-II    & $c = 1,\ r = 5$   & 8  & \texttt{0.01 0.09 0.20 0.25 0.39 0.76 0.82 0.84 1.00 1.00} \\
+		& $c = 0.8,\ r = 9$ & 9  & \texttt{0.01 0.09 0.20 0.25 0.39 0.76 0.82 0.84 1.74}
 	\end{tabular}
-	\caption{Vergleich von unzensierten und zensierten Daten ($C = 6$, $n = 8$, $m = 5$)}
-	\label{tab:zensierung}
+	\caption{Censored versions of the sample \texttt{rexp(n=10)} with \texttt{set.seed(1234)} rounded to two decimals. $R$ denotes the number of uncensored observations.}
+	\label{tab:censoring-example}
 \end{table}
 
 
-\textcolor{red}{($\star$) Decision trees einfügen, mehr konkrete examples}
+\end{example}
 
 
-\textcolor{red}{($\star$) Einführen: R als number of uncensored observations, und für alle Censoring Schemes berechnen, TTT einführen. Notation für später}
+
+In Table~\ref{tab:censoring-schemes} some quantities of the discussed censoring schemes are summarized.
 
 
-\textcolor{red}{($\star$)  denke daran, die Notation für order statistics anzupassen}
+\begin{table}[htbp]
+	\centering
+	\renewcommand{\arraystretch}{1.3}
+	\setlength{\tabcolsep}{8pt}
+	\begin{tabular}{@{}l|c|c|c@{}}
+		\textbf{Censoring scheme}
+		& \textbf{Number of observations $R$}
+		& \textbf{Censoring time}
+		& \textbf{Total time on test $TTT$} \\
+		\hline
+		Uncensored
+		& $n$
+		& ---
+		& $\displaystyle\sum_{i=1}^{n} X_{i:n}$ \\
+		
+		Type-I
+		& $\displaystyle R_c = \sum_{i=1}^{n}\mathds{1}(X_i \leq c)$
+		& $c$
+		& $\displaystyle\sum_{i=1}^{R_c} X_{i:n} + (n-R_c)c$ \\
+		
+		Type-II
+		& $r$
+		& $X_{r:n}$
+		& $\displaystyle\sum_{i=1}^{r} X_{i:n} + (n-r)X_{r:n}$ \\
+		
+		Hybrid Type-I
+		& $\min(R_c, r)$
+		& $\min(c, X_{r:n})$
+		& $\cdots$ \\
+		
+		Hybrid Type-II
+		& $\max(R_c, r)$
+		& $\max(c, X_{r:n})$
+		& $\cdots$ 
+	\end{tabular}
+	\caption{Number of observed failures, censoring times, and total time on test under different censoring schemes (define $R_c := \sum_{i = 1}^n \mathds{1}(X_i \leq c)$)}
+	\label{tab:censoring-schemes}
+\end{table}

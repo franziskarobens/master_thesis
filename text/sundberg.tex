@@ -2,51 +2,44 @@
 \chapter{CI for Exponentially Distributed (Censored) Data - Pivoting} \label{section:sundberg}
 
 
-\cite{Sundberg2001} discusses several confidence intervals for the rate $\theta$
-of an exponential distribution under type-I-censoring. All of them are
-\emph{pivot-based}: a function of the data and $\theta$ with a known
-(approximate) distribution is inverted to obtain an interval for $\theta$.
-They differ in the pivot and in whether its distribution is known exactly or not.
+\cite{Sundberg2001} discusses several methods for deriving CIs for the rate \(\theta\) of an exponential distribution under Type-I censoring. These methods are called C1, \ldots, C7. They are all \emph{pivot-based}, which means that a function of the data and \(\theta\) with a known, possibly approximate, distribution is inverted to obtain an interval for \(\theta\). The methods differ in the pivot they use and in whether its distribution is known exactly. They can be divided into three categories.
 \begin{itemize}
 	\item \textbf{Wald-type intervals} ($C1$, $C2$, $C3$, $C4$) use the asymptotic normality
 	of the MLE
 	\item \textbf{Likelihood ratio interval} ($C5$) inverts Wilks' statistic
 	$2r \left( \ell (\hat \theta) - \ell ( \theta) \right)\overset{d}{\longrightarrow}\chi^2_1$.
 	\item \textbf{$\chi^2$-based intervals} ($C6$, $C7$) use
-	$2\theta\,TTT\sim\chi^2_{2r}$.
+	$2\theta\, TTT\sim\chi^2_{2r}$.
 \end{itemize}
 
-\textcolor{red}{($\star$) Hier Kritik einbringen! Sundberg redet die ganze zeit von typ i censoring aber nimmt typ II intervalle}
-\cite{Sundberg2001} mainly discusses CIs based on type II censored data. In the following we will further observe the case of type I censored data and in the end discuss consequences for hybrid censored data.
-
+%\cite{Sundberg2001} discusses CIs based on Type-II censored data, but claims that these are CIs for Type-I censored data.
+%In the following we will further observe the cases of Type-I and Type-II censored data and explain why \cite{Sundberg2001} uses the CI for Type-II data on Type-I censored data. Additionally, we will see a simulation study where we compare the methods C1 -- C7 on Type-I censored data.
 
 Throughout this section, let $X_1, \ldots , X_n$ be independent identically distributed random variables with rate $\theta \in (0, \infty)$, and $c>0$ be a censoring time and $r \in \{1, \ldots , n\}$ fix.
-
-\begin{table}[htbp]
-	\centering
-	\begin{tabular}{c|l|c|c|l}
-		\hline
-		Name & Used assumption & $c_l$ & $c_u$ & Notes \\
-		\hline
-		$C1$ & $\sqrt{n} \frac{\hat \theta - \theta}{\hat \theta} \sim \mathcal N (0, 1)$ & $1 - \frac{z_{1 - \alpha / 2}}{\sqrt{n}}$ &  $1 + \frac{z_{1 - \alpha / 2}}{\sqrt{n}}$ & \\
-		$C2$ & $\sqrt{n} \frac{\hat \theta - \theta}{\theta} \sim \mathcal N (0, 1)$ &  $\frac{1}{1 + \frac{z_{1 - \alpha / 2}}{\sqrt{n}}}$ &  $\frac{1}{1 - \frac{z_{1 - \alpha / 2}}{\sqrt{n}}}$ & \\
-		$C3$ & Delta method with $g(x) = \log(x)$ &  $\exp \left( - \frac{z_{1 - \alpha / 2}}{\sqrt{n}} \right)$ &  $\exp \left( \frac{z_{1 - \alpha / 2}}{\sqrt{n}} \right)$ & \\
-		$C4$ & Delta method with $g(x) = x^{- \frac{1}{3}}$ & $\frac{1}{\left( 1 + \frac{z_{1 - \alpha / 2}}{3 \sqrt{n}} \right)^3}$ & $\frac{1}{\left( 1 - \frac{z_{1 - \alpha / 2}}{3 \sqrt{n}} \right)^3}$ & \\
-		$C5$ & Likelihood function & & & $c_l$ and $c_u$ are the solutions of $2n \left( \frac{\hat \theta}{\theta} - 1 - \log \left( \frac{\hat \theta}{\theta}  \right) \right) \leq z_{1 - \alpha / 2}^2$ \\
-		$C6$ & & $\frac{2n}{\chi^2_{2n, 1 - \alpha / 2}}$ &$\frac{2n}{\chi^2_{2n, \alpha / 2}}$ & \\
-		$C7$ & & $\frac{2n}{\chi^2_{2n+1, 1 - \alpha / 2}}$ & $\frac{2n}{\chi^2_{2n+1, \alpha / 2}}$ & \\
-		\hline
-	\end{tabular}
-	\caption{Overview of the confidence intervals presented by \cite{Sundberg2001}.}
-	\label{tab:confidence_intervals}
-\end{table}
-
-\textcolor{red}{($\star$) SUndberg CI methoden erst nach Zensierung einführen, dann zuerst ohne zensierung und dann mit zensierung}
-
-\textcolor{red}{($\star$) This table should better be in the end of this section such that i can also include important information i discussed before, like when to use C7 instead of C6, ...}
+%
+%\begin{table}[htbp]
+%	\centering
+%	\begin{tabular}{c|l|c|c|l}
+%		\hline
+%		Name & Used assumption & $c_l$ & $c_u$ & Notes \\
+%		\hline
+%		$C1$ & $\sqrt{n} \frac{\hat \theta - \theta}{\hat \theta} \sim \mathcal N (0, 1)$ & $1 - \frac{z_{1 - \alpha / 2}}{\sqrt{n}}$ &  $1 + \frac{z_{1 - \alpha / 2}}{\sqrt{n}}$ & \\
+%		$C2$ & $\sqrt{n} \frac{\hat \theta - \theta}{\theta} \sim \mathcal N (0, 1)$ &  $\frac{1}{1 + \frac{z_{1 - \alpha / 2}}{\sqrt{n}}}$ &  $\frac{1}{1 - \frac{z_{1 - \alpha / 2}}{\sqrt{n}}}$ & \\
+%		$C3$ & Delta method with $g(x) = \log(x)$ &  $\exp \left( - \frac{z_{1 - \alpha / 2}}{\sqrt{n}} \right)$ &  $\exp \left( \frac{z_{1 - \alpha / 2}}{\sqrt{n}} \right)$ & \\
+%		$C4$ & Delta method with $g(x) = x^{- \frac{1}{3}}$ & $\frac{1}{\left( 1 + \frac{z_{1 - \alpha / 2}}{3 \sqrt{n}} \right)^3}$ & $\frac{1}{\left( 1 - \frac{z_{1 - \alpha / 2}}{3 \sqrt{n}} \right)^3}$ & \\
+%		$C5$ & Likelihood function & & & $c_l$ and $c_u$ are the solutions of $2n \left( \frac{\hat \theta}{\theta} - 1 - \log \left( \frac{\hat \theta}{\theta}  \right) \right) \leq z_{1 - \alpha / 2}^2$ \\
+%		$C6$ & & $\frac{2n}{\chi^2_{2n, 1 - \alpha / 2}}$ &$\frac{2n}{\chi^2_{2n, \alpha / 2}}$ & \\
+%		$C7$ & & $\frac{2n}{\chi^2_{2n+1, 1 - \alpha / 2}}$ & $\frac{2n}{\chi^2_{2n+1, \alpha / 2}}$ & \\
+%		\hline
+%	\end{tabular}
+%	\caption{Overview of the CIs presented by \cite{Sundberg2001}.}
+%	\label{tab:confidence_intervals}
+%\end{table}
 
 
-First, calculate the MLE of the parameter $\theta$ and the Fisher information since we will need those values to construct a CI for $\theta$. For this we distinguish between the different censoring schemes. 
+
+
+First, calculate the MLE of the parameter $\theta$ and the Fisher information since we will need those values to construct the CIs C1 -- C7. For this we distinguish between the different censoring schemes. 
 
 \paragraph{Uncensored:}
 
@@ -57,7 +50,7 @@ L(\theta) = \prod_{i=1}^n \theta \exp(- \theta x_i)
 \]
 and the log-likelihood function is
 \begin{equation} \label{log likelihood function uncensored}
-	\ell(\theta) = n \ln (\theta) - \theta \sum_{i = 1}^n x_i .
+	\ell(\theta) = n \, \log (\theta) - \theta \sum_{i = 1}^n x_i .
 \end{equation}
 Taking the first and second derivative with respect to $\theta$ gives
 \[
@@ -86,12 +79,10 @@ Hence it is not random, and its expected value is the constant itself
 	\frac{n}{\theta^2}.
 \end{equation}
 
-We will use $\hat\theta$ and $\mathcal{I}(\theta)$ later to construct confidence intervals.
+%We will use $\hat\theta$ and $\mathcal{I}(\theta)$ later to construct CIs.
 
 \paragraph{Type-II censored data}
-Surprisingly, type-II censored data leads to results that are similar to those for uncensored data.
-Let $r \in \{1, \ldots, n\}$ be fixed and let $Y_1, \ldots, Y_n$ be the type-II censored data corresponding to $X_1, \ldots, X_n$.
-
+Surprisingly, Type-II censored data leads to results that are similar to those for uncensored data.
 The likelihood function is
 \begin{align*}
 	L(\theta) 
@@ -102,117 +93,130 @@ The likelihood function is
 \end{align*}
 and the log-likelihood function and its derivatives are
 \begin{align}
-	\ell(\theta) &= r \log (\theta) - \theta \cdot TTT, \label{log likelihood function type II censored} \\
-	\ell'(\theta) &= \frac{r}{\theta} - TTT, \notag \\
-	\ell''(\theta) &= - \frac{r}{\theta^2}. \notag
+	&\ell(\theta) = r \log (\theta) - \theta \cdot TTT, \label{log likelihood function Type-II censored} \\
+	&\ell'(\theta) = \frac{r}{\theta} - TTT, \notag \\
+	&\ell''(\theta) = - \frac{r}{\theta^2}. \notag
 \end{align}
 Setting $\ell'(\theta) = 0$ gives the MLE
-\begin{equation}  \label{MLE for type II censored}
+\begin{equation}  \label{MLE for Type-II censored}
 	\hat\theta = \frac{r}{TTT}.
 \end{equation}
 Again, the second derivative does not depend on the data, so the Fisher information is
-\begin{equation} \label{fisher info exp type II}
-	\mathcal{I}_{\text{type II}}(\theta) = \mathbb{E}\left[ - \ell''(\theta) \right] = \frac{r}{\theta^2}.
+\begin{equation} \label{fisher info exp Type-II}
+	\mathcal{I}_{\text{Type-II}}(\theta) = \mathbb{E}\left[ - \ell''(\theta) \right] = \frac{r}{\theta^2}.
 \end{equation}
 
 These are the same formulas as in the uncensored case with the change that
-the sample size $n$ is replaced by the number $r$ of observed failures, and the sum of the observations $\sum_{i=1}^n x_i$ is replaced by the sum of the censored observations, also called the total time on test
+the sample size $n$ is replaced by the number $r$ of observed failures, and the sum of the observations $\sum_{i=1}^n x_i$ is replaced by the total time on test which is 
 \[
-TTT = \sum_{i = 1}^n y_i = \sum_{i = 1}^r x_{i:n} + (n-r)\, x_{r:n}.
+TTT = \sum_{i = 1}^r x_{i:n} + (n-r)\, x_{r:n}.
 \]
-For $r = n$ we have $TTT = \sum_{i=1}^n x_i$, so the uncensored case is included as a special case.
+for Type-II censoring.
+For $r = n$ we have $TTT = \sum_{i=1}^n x_i$, so the uncensored case is included in Type-II censoring as a special case.
 
 
 \paragraph{Type-I censored data}
 
-Let $c > 0$ be a fixed time at which the experiment is stopped.
+%Let $c > 0$ be a fixed time at which the experiment is stopped.
 Again, we start by computing the likelihood function
 \begin{align*}
 	L(\theta) 
 	&=
-	\underbrace{\prod_{i=1}^R \theta \exp(- \theta x_{i:n})}_{\text{uncensored}} \cdot \underbrace{\exp(- \theta c)^{n-R}}_{\text{censored}} \\
+	\underbrace{\prod_{i=1}^{R_c} \theta \exp(- \theta x_{i:n})}_{\text{uncensored}} \cdot \underbrace{\exp(- \theta c)^{n-R_c}}_{\text{censored}} \\
 	&=
-	\theta^R \exp \Bigg( - \theta \bigg[ \underbrace{\sum_{i = 1}^R x_{i:n} + (n-R)\,c}_{=:TTT} \bigg] \Bigg),
+	\theta^{R_c} \exp \Bigg( - \theta \bigg[ \underbrace{\sum_{i = 1}^{R_c} x_{i:n} + (n-R_c)\,c}_{=:TTT} \bigg] \Bigg).
 \end{align*}
-where $R$ is the number of uncensored observations, i.e.\ the number of $X_i$ with $X_i \leq c$.
-In contrast to type-II censoring, $R$ is not fixed but a random variable.
+In contrast to Type-II censoring, $R_c$ is not fixed but random.
 Each observation $X_i$ is uncensored with probability
 \[
-p = \mathbb{P}(X_i \leq c) = 1 - \exp(-\theta c),
+p := \mathbb{P}(X_i \leq c) = 1 - \exp(-\theta c),
 \]
 and the observations are independent. 
-Hence $R$ is binomially distributed
+Hence $R_c$ is binomially distributed
 \[
-R \sim \text{Bin}\big(n,\, 1 - \exp(-\theta c)\big).
+R_c \sim \mathrm{Bin}\big(n,\, 1 - \exp(-\theta c)\big).
 \]
 
 The log-likelihood function and its derivatives are given by
 \begin{align}
-	\ell(\theta) &= R \log \theta - \theta TTT, \label{log likelihood type I censored} \\
-	\ell'(\theta) &= \frac{R}{\theta} - TTT, \notag \\
-	\ell''(\theta) &= - \frac{R}{\theta^2}. \notag
+	\ell(\theta) &= R_c \log (\theta) - \theta \cdot  TTT, \label{log likelihood Type-I censored} \\
+	\ell'(\theta) &= \frac{R_c}{\theta} - TTT, \notag \\
+	\ell''(\theta) &= - \frac{R_c}{\theta^2}. \notag
 \end{align}
-For $R \geq 1$, setting $\ell'(\theta) = 0$ gives the MLE
-\begin{equation} \label{MLE for type I}
-	\hat\theta = \frac{R}{TTT},
+For $R_c \geq 1$, setting $\ell'(\theta) = 0$ gives the MLE
+\begin{equation} \label{MLE for Type-I}
+	\hat\theta = \frac{R_c}{TTT},
 \end{equation}
-where $TTT$ depends on the data and on the random variable $R$.
-For $R = 0$ we have $\ell'(\theta) = -TTT = -nc < 0$ for all $\theta$, so $\ell$ is strictly decreasing and the MLE does not exist.
-
-This time, the Fisher information is not a constant, because the random variable $R$ appears in the second derivative. But we can take expectation of $R$ easily since we know its distribution
+where $TTT$ depends on the data and on the random variable $R_c$.
+For $R_c = 0$ we have 
 \[
-\mathcal{I}_{\text{type I}}(\theta) 
-= 
-\mathbb{E} \left[ - \ell''(\theta) \right]
-=
-\mathbb{E} \left[ \frac{R}{\theta^2} \right]
-=
-\frac{\mathbb{E}[R]}{\theta^2} 
-=
-\frac{n \left( 1 - \exp(-c \theta) \right)}{\theta^2}.
+\ell'(\theta) = -TTT = -nc < 0
+\]
+for all $\theta$, so $\ell$ is strictly decreasing and the MLE does not exist.
+
+This time a random variable $R_c$ appears in the second derivative. But we can take expectation of $R_c$ since we know its distribution to obtain the Fisher information for Type-I censoring
+\[
+	\mathcal{I}_{\text{Type-I}}(\theta) 
+	= 
+	\mathbb{E} \left[ - \ell''(\theta) \right]
+	=
+	\mathbb{E} \left[ \frac{R}{\theta^2} \right]
+	=
+	\frac{\mathbb{E}[R]}{\theta^2} 
+	=
+	\frac{n \left( 1 - \exp(-c \theta) \right)}{\theta^2}.
 \]
 
 Compared to the uncensored case, the Fisher information has the extra factor $1 - \exp(-c\theta)$.
 This is exactly the probability that an observation is uncensored.
-Equivalently, the sample size $n$ is replaced by the expected number of observed failures $\mathbb{E}[R]$, as $r$ replaced $n$ in the type-II case.
+Equivalently, the sample size $n$ is replaced by the expected number of observed failures $\mathbb{E}[R]$, as $r$ replaced $n$ in the Type-II case.
 The factor shows how much information is lost by censoring. The effect of the censoring time $c$ on the Fisher information is the following.
 
 \begin{itemize}
-	\item For $c \to \infty$, we have $1 - \exp(-c\theta) \to 1$ and we recover the Fisher information $n/\theta^2$ of the uncensored case.
+	\item For $c \to \infty$, we have $1 - \exp(-c\theta) \to 1$ and we recover the Fisher information $n/\theta^2$ of the uncensored case. This makes sense because if $c$ is large enough, there is no censoring and we just have the uncensored case.
 	\item For $c \to 0$, we have $1 - \exp(-c\theta) \to 0$, so almost all observations are censored and the data contain almost no information about $\theta$.
 \end{itemize}
 
-All in all, the Fisher information for the rate parameter $\theta$ is given by 
+All in all, the MLE for the rate parameter $\theta$ is given by 
+\begin{equation*}
+	\hat \theta = 
+	\begin{cases}
+		\frac{n}{TTT} = \frac{n}{\sum_{i = 1}^n x_i} &\text{ for uncensored} \\
+		\frac{r}{TTT} = \frac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}} &\text{ for Type-II censoring} \\
+		\frac{R_c}{TTT} = \frac{\sum_{i = 1}^n \mathds{1}(x_i \leq c)}{\sum_{i = 1}^{R_c} x_{i:n} + (n-r)c } &\text{ for Type-I censoring} \\
+	\end{cases}
+\end{equation*}
+and the Fisher information by
 \begin{equation*}
 	\mathcal I (\theta) = 
 	\begin{cases}
 		\frac{n}{\theta^2} &\text{ for uncensored} \\
-		\frac{r}{\theta^2} &\text{ for type II censoring} \\
-		\frac{n(1 - \exp(- c \theta))}{\theta^2} &\text{ for type I censoring} \\
+		\frac{r}{\theta^2} &\text{ for Type-II censoring} \\
+		\frac{n \left( 1 - \exp(- c \theta) \right)}{\theta^2} &\text{ for Type-I censoring} \\
 	\end{cases}
 \end{equation*}
 
-In Sections~\ref{label}--\ref{label}, seven different methods for obtaining a two-sided CI for the rate parameter $\theta$ are discussed. These methods were introduced by \cite{Sundberg2001} as $C1$--$C7$ and were presented as CIs for Type-I censored data. However, from a theoretical perspective, the CIs proposed by \cite{Sundberg2001} are mathematically correct only for uncensored and Type-II censored data, despite the author's claim that they are applicable to Type-I censored data.
+In Sections~\ref{section:C1}--\ref{section:C7}, the seven methods from~\cite{Sundberg2001} for obtaining a two-sided CI for the rate parameter $\theta$ are discussed. 
 
-The following sections provide detailed derivations of the CIs under the different censoring schemes, distinguishing between Type-I and Type-II censoring. The uncensored case does not require separate discussion, as it is a special case of Type-II censoring obtained by setting $r=n$.
+These methods were introduced as CIs for Type-I censored data. However, from a theoretical perspective, the CIs proposed by \cite{Sundberg2001} are mathematically correct only for uncensored and Type-II censored data, although the author claims that they are for Type-I censored data.
+
+The following sections provide detailed derivations of the CIs under the different censoring schemes, distinguishing between Type-I and Type-II censoring. The uncensored case does not need separate discussion, as it is a special case of Type-II censoring obtained by setting $r=n$.
 
 Note that in this work the rate parameter is denoted by $\theta$, whereas in \cite{Sundberg2001}, $\theta$ denotes the scale parameter. This difference in parametrisation explains why the CIs appear different. However, the corresponding CIs can be obtained by taking the reciprocals of the bounds and reversing their order.
 
-For Sections~\ref{label}--\ref{label}, let $r \in \{1,\ldots,n\}$ and $c>0$ denote fixed values defining the respective censoring schemes.
 
+\section{C1} \label{section:C1}
 
-\section{C1}
-
-\textbf{Type-II-censored data}
+\textbf{Type-II censored data}
 By the asymptotic normality of the MLE $\hat\theta$, it holds that
 \begin{equation} \label{fisher info exp}
 	\sqrt{\mathcal{I}(\theta)} \left( \hat\theta - \theta \right) 
 	\overset{d}{\longrightarrow}
 	\mathcal{N}(0, 1).
 \end{equation}
-The MLE is consistent, i.e.\ $\hat\theta \overset{P}{\longrightarrow} \theta$ \textcolor{red}{($\star$)}.
-The mapping $g(t) = \theta / t$ is continuous on $(0, \infty)$ and with the continuous mapping theorem holds
-\begin{equation} \label{CMT C1 type II}
+The MLE is consistent, i.e.\ $\hat\theta \overset{P}{\longrightarrow} \theta$ (see e.g. Theorem 10.1.6 in \cite{casella2002statistical}).
+The mapping $g(t) = \theta / t$ is continuous on $(0, \infty)$ and with the continuous mapping theorem (see e.g. Section 2 in~\cite{billingsley1999convergence}) holds
+\begin{equation} \label{CMT C1 Type-II}
 	\hat\theta \overset{P}{\longrightarrow} \theta 
 	\overset{CMT}{\implies }
 	g(\hat\theta) \overset{P}{\longrightarrow} g(\theta)
@@ -220,7 +224,7 @@ The mapping $g(t) = \theta / t$ is continuous on $(0, \infty)$ and with the cont
 	\frac{\theta}{\hat \theta} 
 	\overset{P}{\longrightarrow} \frac{\theta}{ \theta} = 1.
 \end{equation}
-We can plug in the Fisher information derived in \eqref{fisher info exp type II} and conclude that 
+We can plug in the Fisher information derived in \eqref{fisher info exp Type-II} and conclude that 
 \begin{equation}
 	\sqrt{\frac{\mathcal I (\hat \theta)}{\mathcal I (\theta)} }
 	=
@@ -242,12 +246,12 @@ Together with~\eqref{fisher info exp}, Slutsky's theorem gives
 \end{equation}
 
 With the knowledge of the asymptotic distribution of the standardized MLE in~\eqref{distn for C1}, one can construct an approximate CI.
-Let $z_p$ denote the $p$-quantile of the standard normal distribution. We directly utilize the fact that $z_{\alpha/2} = -z_{1-\alpha/2}$. 
+We utilize the fact that $z_{\alpha/2} = -z_{1-\alpha/2}$. 
 For large $r$ it holds that
 \begin{align*}
 	1 - \alpha 
 	&\approx
-	\mathbb{P} \left( z_{\alpha / 2} \leq \sqrt{\mathcal{I}_{\text{type II}}(\hat\theta)} \left( \hat\theta - \theta \right) 
+	\mathbb{P} \left( z_{\alpha / 2} \leq \sqrt{\mathcal{I}_{\text{Type-II}}(\hat\theta)} \left( \hat\theta - \theta \right) 
 	\leq z_{1 - \alpha / 2} \right) \\
 	&=
 	\mathbb{P} \left( -z_{1 - \alpha / 2} \leq \sqrt{r}\, \frac{\hat\theta - \theta}{\hat\theta}  
@@ -256,31 +260,35 @@ For large $r$ it holds that
 	&=
 	\mathbb{P} \left( \hat\theta \left( 1 - \frac{z_{1 - \alpha / 2}}{\sqrt{r}} \right) \leq \theta \leq \hat\theta \left( 1 + \frac{z_{1 - \alpha / 2}}{\sqrt{r}} \right) \right).
 \end{align*}
-Hence an approximate $(1 - \alpha)$-confidence interval for $\theta$ is given by
+Hence an approximate $(1 - \alpha)$-CI for $\theta$ is given by
 \begin{equation*}
-	C1^{\text{type II}}_{1 - \alpha} = \left[\, \hat\theta \left( 1 - \frac{z_{1 - \alpha / 2}}{\sqrt{r}} \right),\; \hat\theta \left( 1 + \frac{z_{1 - \alpha / 2}}{\sqrt{r}} \right) \right].
+	C1^{\text{Type-II}}_{1 - \alpha} = \left[\, \hat\theta \left( 1 - \frac{z_{1 - \alpha / 2}}{\sqrt{r}} \right),\; \hat\theta \left( 1 + \frac{z_{1 - \alpha / 2}}{\sqrt{r}} \right) \right].
 \end{equation*}
 
-In \cite{Sundberg2001}, the CI $C1^{\text{type II}}_{1 - \alpha}$ is claimed to be a CI for type-I censored data, although it is a CI for type-II censored data.
+In \cite{Sundberg2001}, the CI $C1^{\text{Type-II}}_{1 - \alpha}$ is claimed to be a CI for Type-I censored data, although it is a CI for Type-II censored data.
 
-\textbf{Type-I-censored data}
-We again use the asymptotic normality of the MLE~\eqref{fisher info exp} and the continuous mapping theorem. Define the continuous mapping $g(t) = \frac{\sqrt{1 - \exp(-ct)}}{\sqrt{1 - \exp(-c \theta)}} \frac{\theta}{t}$. Then we can similarly to \eqref{CMT C1 type II}, conclude that
+\textbf{Type-I censored data}
+We again use the asymptotic normality of the MLE~\eqref{fisher info exp} and the continuous mapping theorem. Define the continuous mapping
+\[
+	g(t) = \frac{\sqrt{1 - \exp(-ct)}}{\sqrt{1 - \exp(-c \theta)}} \frac{\theta}{t}.
+\]
+Then we can similarly to \eqref{CMT C1 Type-II}, conclude that
 \begin{equation*}
 	\hat \theta 
-	\overset{P}{\rightarrow}
+	\overset{P}{\longrightarrow}
 	\theta
 	\overset{CMT}{\implies}
 	g(\hat \theta) 
-	\overset{P}{\rightarrow}
+	\overset{P}{\longrightarrow}
 	g(\theta)
 	\implies
 	\frac{\sqrt{1 - \exp(-c \hat \theta)}}{\sqrt{1 - \exp(-c \theta)}} \frac{\theta}{\hat \theta}
-	\overset{P}{\rightarrow}
+	\overset{P}{\longrightarrow}
 	1.
 \end{equation*}  
 So we know that 
 \begin{equation*}
-	\sqrt{\frac{\mathcal I_{\text{type I}} (\hat \theta)}{\mathcal I_{\text{type I}} (\theta)}} 
+	\sqrt{\frac{\mathcal I_{\text{Type-I}} (\hat \theta)}{\mathcal I_{\text{Type-I}} (\theta)}} 
 	=
 	\sqrt{\frac{
 			\frac{n(1 - \exp(-c \hat \theta))}{\hat \theta^2}	
@@ -289,7 +297,7 @@ So we know that
 	}}
 	=
 	\frac{\sqrt{1 - \exp(-c \hat \theta)}}{\sqrt{1 - \exp(-c \theta)}} \frac{\theta}{\hat \theta} 
-	\overset{P}{\rightarrow}
+	\overset{P}{\longrightarrow}
 	1.
 \end{equation*}
 So we have the same result as in \eqref{distn for C1}. With this knowledge, we can derive
@@ -320,48 +328,51 @@ So we have the same result as in \eqref{distn for C1}. With this knowledge, we c
 \end{align*}
 And this gives the CI
 \begin{equation*}
-	C1^{\text{type I}}_{1 - \alpha}
+	C1^{\text{Type-I}}_{1 - \alpha}
+	=
 	\left[
 	\hat \theta \left( 1 - \frac{z_{1 - \alpha / 2}}{\sqrt{n (1 - \exp(-c \hat \theta))}} \right), 
 	\hat \theta \left( 1 + \frac{z_{1 - \alpha / 2}}{\sqrt{n (1 - \exp(-c \hat \theta))}} \right)
 	\right]
 \end{equation*}
-Note that, in contrast to $C1^{\text{type II}}_{1-\alpha}$, only $r$ is replaced by the expected number of uncensored observations $n(1-\exp(-c\hat{\theta}))$. Only $C1^{\text{type II}}_{1-\alpha}$ can be expressed in the form $[c_l\hat{\theta}, c_u\hat{\theta}]$ where $c_l$ and $c_u$ are independent of the MLE $\hat{\theta}$. In contrast, $C1^{\text{type I}}_{1-\alpha}$ contains the MLE in the exponential term, making it impossible to express the confidence interval in this form.
+Note that, in contrast to $C1^{\text{Type-II}}_{1-\alpha}$, only $r$ is replaced by the expected number of uncensored observations $n(1-\exp(-c\hat{\theta}))$. Only $C1^{\text{Type-II}}_{1-\alpha}$ can be expressed in the form $[c_l\hat{\theta}, c_u\hat{\theta}]$ where $c_l$ and $c_u$ are independent of the MLE $\hat{\theta}$. In contrast, $C1^{\text{Type-I}}_{1-\alpha}$ contains the MLE in the exponential term, making it impossible to express the CI in this form.
 
-Figure~\ref{fig:C1 comparison type I II} compares the non coverage probabilities and interval widths of $C1^{\text{type I}}_{1-\alpha}$ and $C1^{\text{type II}}_{1-\alpha}$. Note that both CIs are applied to Type-I-censored data, as \cite{Sundberg2001} claims that $C1^{\text{type II}}_{1-\alpha}$ also is a $(1-\alpha)$-CI for Type-I-censored data.
+Figure~\ref{fig:C1 comparison Type-I II} compares the non-coverage probabilities and interval widths of $C1^{\text{Type-I}}_{1-\alpha}$ and $C1^{\text{Type-II}}_{1-\alpha}$. Note that both CIs are applied to Type-I censored data, as \cite{Sundberg2001} claims that $C1^{\text{Type-II}}_{1-\alpha}$ also is a $(1-\alpha)$-CI for Type-I censored data.
 
-The plots in Figure~\ref{fig:C1 comparison type I II} were generated using Listing \textcolor{red}{($\star$) ref Sundberg/compare.py}. It can be observed that, for smaller values of $n$, the width of $C1^{\text{type I}}_{1-\alpha}$ is smaller than that of $C1^{\text{type II}}_{1-\alpha}$. However, the widths converge as $n$ increases.
-
-\textcolor{red}{($\star$) Analysiere:
+There are some observations in Figure~\ref{fig:C1 comparison Type-I II} which are of interest \textcolor{red}{($\star$) Überarbeite observations wenn neue SImulation erfolgt ist. Analysiere}
 \begin{itemize}
-	\item Wieso ist weite besser für I
-	\item wieso weite in grenzwert gleich?
-	\item wieso Oszillation in rot mehr?
-	\item wieso geht blau unter $\alpha$
+	\item The mean interval width of $C1^{\text{Type-I}}_{1-\alpha}$ is smaller than the one from $C1^{\text{Type-II}}_{1-\alpha}$ for small $n$, i.e. $n<20$, but as $n$ increases, the interval widths converge to the same value.
+	\item The mean interval width of $C1^{\text{Type-II}}_{1-\alpha}$ is not monotonically decreasing in $n$ since for very small $n$ the interval width first increases.
+	\item The non-coverage probabilities oszilate. Especially $C1^{\text{Type-I}}_{1-\alpha}$ oszilates a lot although the non-coverage probability of $C1^{\text{Type-II}}_{1-\alpha}$ also oszilates but this could be numerical error since the values from Figure~\ref{fig:C1 comparison Type-I II} come from a Monte Carlo simulation.
+	\item The non-coverage probability of $C1^{\text{Type-II}}_{1-\alpha}$ seems to converge to a value less than $\alpha$. 
 \end{itemize}
-}
+
+Same width in the limit
+
+Both CIs are asymptotically equivalent. For large $n$ we have $R_c/n \to 1-e^{-\theta c}$ and $TTT/n \to (1-e^{-\theta c})/\theta$, so $R/\mathrm{TTT} \to \theta$. Both intervals are then approximately $\hat\theta \pm z_{1-\alpha/2}\,\theta/\sqrt{R}$, with $R \approx n(1-e^{-\theta c})$, which is the same as the Fisher-information-based width of the Type-I CI. The non-coverage of both therefore tends to $\alpha$ as well.
+
 
 \begin{figure}
 	\centering
-	\includegraphics[width=\textwidth]{figures/Sundberg_figures/compare_type_I_type_II/C1.pdf}
+	\includegraphics[width=\textwidth]{figures/Sundberg_figures/compare_type_I_type_II/C1.png}
 	\caption{
-	Non coverage probability (left) and CI width (right) of $C1^{\text{type I}}_{1-\alpha}$ (red) and $C1^{\text{type II}}_{1-\alpha}$ (blue) plotted against sample sizes $n \in \{4, \ldots , 50\}$.
-	Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 000, \alpha = 0.1,\theta = 1, c = 0.5$ with the code in Listing~\textcolor{red}{($\star$)}.
+	Non-coverage probability (left) and CI width (right) of $C1^{\text{Type-I}}_{1-\alpha}$ (red) and $C1^{\text{Type-II}}_{1-\alpha}$ (blue) plotted against sample sizes $n \in \{4, \ldots , 50\}$.
+	Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100\, 000, \alpha = 0.1,\theta = 1, c = 0.5$ with the code in Listing~\textcolor{red}{($\star$)}.
 	}
-	\label{fig:C1 comparison type I II}
+	\label{fig:C1 comparison Type-I II}
 \end{figure}
 
 
 
 \section{C2}
 
-\textbf{Type-II-censored data}
+\textbf{Type-II censored data}
 We can also directly use the resulting distribution from the asymptotic normality of the MLE presented in~\eqref{fisher info exp} and use it to derive
 
 \begin{align*}
 	1 - \alpha
 	&\approx
-	\mathbb{P} \left( z_{\alpha / 2} \leq \sqrt{\mathcal{I}_{\text{type II}}(\theta)} \left( \hat\theta - \theta \right) 
+	\mathbb{P} \left( z_{\alpha / 2} \leq \sqrt{\mathcal{I}_{\text{Type-II}}(\theta)} \left( \hat\theta - \theta \right) 
 	\leq z_{1 - \alpha / 2} \right) \\
 	&=
 	\mathbb{P} \left( -z_{1 - \alpha / 2} \leq \sqrt{r}\, \frac{\hat\theta - \theta}{\theta}  
@@ -378,7 +389,7 @@ We can also directly use the resulting distribution from the asymptotic normalit
 \end{align*}
 So an approximate $(1-\alpha)$-CI  is given by
 \begin{equation*}
-	C2^{\text{type II}}_{1 - \alpha} = \left[
+	C2^{\text{Type-II}}_{1 - \alpha} = \left[
 	\frac{\hat \theta}{1 + \frac{z_{1 - \alpha / 2}}{\sqrt{r}}}, 
 	\frac{\hat \theta}{1 - \frac{z_{1 - \alpha / 2}}{\sqrt{r}}}
 	\right].
@@ -392,7 +403,7 @@ Specifically, it holds
 	c_u = \frac{1}{1 - \frac{z_{1 - \alpha / 2}}{\sqrt{r}}}
 \]
 so the constants only depend on $r$ and $\alpha$.
-For certain small $r$, the interval $C2^{\text{type II}}_{1-\alpha}$ has a negative upper bound and a positive lower bound. In this case, it is not a valid interval. This can be seen in Figure~\ref{fig:sundberg_alpha_comparison}, which plots $r$ against the quantity $c_u - c_l$. This quantity is proportional to the width of the interval. The exact width is obtained by multiplying $c_u - c_l$ by $\hat\theta$.
+For certain small $r$, the interval $C2^{\text{Type-II}}_{1-\alpha}$ has a negative upper bound and a positive lower bound. In this case, it is not a valid interval. This can be seen in Figure~\ref{fig:sundberg_alpha_comparison}, which plots $r$ against the quantity $c_u - c_l$. This quantity is proportional to the width of the interval. The exact width is obtained by multiplying $c_u - c_l$ by $\hat\theta$.
 
 The range of small $r$ for which $c_u - c_l$ is negative depends on $\alpha$. 
 For $\alpha = 0.01$, the interval is invalid for $r \leq 6$, as shown in Figure~\ref{fig:sundberg_alpha_001}.
@@ -405,8 +416,8 @@ It holds
 r < z_{1-\alpha/2}^2
 \]
 and exactly in this case, the denominator of the upper bound $1 - \frac {z_{1-\alpha/2}}{\sqrt{r}}$ is negative, while the lower bound is always positive for all $r \in \mathbb N _0$ and $\alpha \in (0, 1)$. 
-So the confidence interval $C2^{\text{type II}}_{1-\alpha}$ is invalid if $r < z_{1 - \alpha / 2}^2$.
-The range of $r$ for which $C2_{1 - \alpha}^{\text{type II}}$ is a valid CI changes with $\alpha$ because the critical value $z_{1-\alpha/2}^2$ increases as $\alpha$ decreases.
+So the CI $C2^{\text{Type-II}}_{1-\alpha}$ is invalid if $r < z_{1 - \alpha / 2}^2$.
+The range of $r$ for which $C2_{1 - \alpha}^{\text{Type-II}}$ is a valid CI changes with $\alpha$ because the critical value $z_{1-\alpha/2}^2$ increases as $\alpha$ decreases.
 For example, when $\alpha = 0.1$, the interval is invalid for all
 \[
 n < z_{0.95}^2 \approx 2.706.
@@ -436,18 +447,19 @@ This is an important observation that should be kept in mind. However, this issu
 		\label{fig:sundberg_alpha_01}
 	\end{subfigure}
 	
-	\caption{Quantity $c_u - c_l$ of $C2^{\text{type II}}_{1-\alpha}$ vs $r$ for different $\alpha$. Plot generated with Listing \textcolor{red}{($\star$) \texttt{Sundberg/examine\_C2.py}}, vertical lines at $z_{1 - \alpha / 2}^2$}
+	\caption{Quantity $c_u - c_l$ of $C2^{\text{Type-II}}_{1-\alpha}$ vs $r$ for different $\alpha$. Plot generated with Listing \textcolor{red}{($\star$) \texttt{Sundberg/examine\_C2.py}}, vertical lines at $z_{1 - \alpha / 2}^2$}
 	\label{fig:sundberg_alpha_comparison}
 \end{figure}
 
 
-\textbf{Type-I-censored data}
+\textbf{Type-I censored data}
 We again use the approach from \eqref{fisher info exp}
 \[
 	\sqrt{\mathcal I (\theta)} (\theta - \hat \theta) = \sqrt{n (1 - \exp(-c \theta))} \frac{\hat \theta - \theta}{\theta}
-	\overset{d}{\rightarrow}
+	\overset{d}{\longrightarrow}
+	\mathcal N (0, 1)
 \]
-and solve the inequality from 
+and solve the inequality 
 \[
 	1 - \alpha 
 	\approx
@@ -457,41 +469,44 @@ For this we set
 \[
 	Q(t) = \sqrt{n (1 - \exp(-c t))} \frac{\hat \theta - t}{t}
 \]
-and notice that $Q$ is strictly decreasing in $t$. We want to find all $t$ for which $z_{\alpha / 2} \leq Q(t) \leq z_{1 - \alpha / 2}$ and since $Q$ is strictly decreasing, we just have to solve $Q(t_{\text{lower}}) = z_{1 - \alpha / 2}$ and $Q(t_{\text{upper}}) = z_{\alpha / 2}$ for $t_{\text{lower}}$ and $t_{\text{upper}}$ and set $C2^{\text{type I}}_{1 - \alpha} = [t_{\text{lower}}, t_{\text{upper}}]$.
+and notice that $Q$ is strictly decreasing in $t$. We want to find all $t$ for which $z_{\alpha / 2} \leq Q(t) \leq z_{1 - \alpha / 2}$ and since $Q$ is strictly decreasing, we just have to solve $Q(t_{\text{lower}}) = z_{1 - \alpha / 2}$ and $Q(t_{\text{upper}}) = z_{\alpha / 2}$ for $t_{\text{lower}}$ and $t_{\text{upper}}$ and set $C2^{\text{Type-I}}_{1 - \alpha} = [t_{\text{lower}}, t_{\text{upper}}]$.
 
 These equations are solved numerically in \texttt{Sundberg/sundberg\_type\_I.py} in the function \texttt{C2()}.
 
-Again, we compare performance of $C2^{\text{type I}}_{1 - \alpha}$ and $C2^{\text{type II}}_{1 - \alpha}$ on Type-I-censored data in Figure~\ref{fig:C2 comparison type I II}.
+Again, we compare performance of $C2^{\text{Type-I}}_{1 - \alpha}$ and $C2^{\text{Type-II}}_{1 - \alpha}$ on Type-I censored data in Figure~\ref{fig:C2 comparison Type-I II}.
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/compare_type_I_type_II/C2.png}
 	\caption{
-		Non coverage probability (left) and CI width (right) of $C2^{\text{type I}}_{1-\alpha}$ (red) and $C2^{\text{type II}}_{1-\alpha}$ (blue) plotted against sample sizes $n \in \{4, \ldots , 50\}$.
-		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 000, \alpha = 0.1,\theta = 1, c = 0.5$ with the code in Listing~\textcolor{red}{($\star$)}.
+		Non-coverage probability (left) and CI width (right) of $C2^{\text{Type-I}}_{1-\alpha}$ (red) and $C2^{\text{Type-II}}_{1-\alpha}$ (blue) plotted against sample sizes $n \in \{4, \ldots , 50\}$.
+		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1,\theta = 1, c = 0.5$ with the code in Listing~\textcolor{red}{($\star$) Sundberg/compare.py mit method\_nr = 2 (neu von 24. Nov)}.
 	}
-	\label{fig:C2 comparison type I II}
+	\label{fig:C2 comparison Type-I II}
 \end{figure}
 
-\textcolor{red}{($\star$) Observations
 \begin{itemize}
 	\item 
-	CI weite bei blau zuerst negativ
-	\item non cov prob bei blau zuerst sehr hoch
+	The width of $C2^{\text{Type-II}}_{1-\alpha}$ is not monotonically decreasing in $n$, in fact the interval width increases for $n \leq 8$ and then decreases in $n$.
+	\item The CI $C2^{\text{Type-I}}_{1-\alpha}$ seems to be almost exact, beacuse also for small sample sizes $n$, the confidence level is $90\%$.
 	\item 
-	oszillation
+	The non-coverage probability of $C2^{\text{Type-II}}_{1-\alpha}$ converges against $\alpha = 0.1$, but is very high for small $n$, i. e. $n \leq 10$. 
 	\item 
-	weite wieder im limit gleich
-	\end{itemize}}
+	Again there are oszillations in the non-coverage probability of $C2^{\text{Type-I}}_{1-\alpha}$ but much less than in Figure~\ref{fig:C1 comparison Type-I II}. Also for $C2^{\text{Type-II}}_{1-\alpha}$, there are no visible oszialltions.
+\end{itemize}
+
+The interval width is never negative in~\ref{fig:C2 comparison Type-I II} because for $\alpha = 0.1$, the interval width is only negative for $n \in \{0, 1, 2\}$ but we only observe sample sizes $n \geq 4$.
+
+
 
 \section{C3}
 
 For C3 and C4, \cite{Sundberg2001} uses the Delta method to obtain a standard normal limit distribution.
 
-\textbf{Type-II-censored data}
-To construct $C3_{1-\alpha}^{\text{type II}}$, we first rearrange~\eqref{fisher info exp} to obtain
+\textbf{Type-II censored data}
+To construct $C3_{1-\alpha}^{\text{Type-II}}$, we first rearrange~\eqref{fisher info exp} to obtain
 \begin{equation} \label{Sundberg C3 distn}
-	\sqrt{\mathcal{I}_{\text{type II}}(\theta)} \left( \hat\theta - \theta \right)
+	\sqrt{\mathcal{I}_{\text{Type-II}}(\theta)} \left( \hat\theta - \theta \right)
 	=
 	\frac{\sqrt{r}}{\theta} \left( \hat\theta - \theta \right)
 	=
@@ -524,7 +539,7 @@ This is the distribution used to construct C3 in~\cite{Sundberg2001}. For suffic
 \end{align*}
 So another $(1 - \alpha)$-CI is given by 
 \begin{equation*}
-	C3_{1 - \alpha}^{\text{type II}} = 
+	C3_{1 - \alpha}^{\text{Type-II}} = 
 	\left[
 	\hat \theta  \cdot \exp \left( - \frac{z_{1 - \alpha / 2}}{\sqrt{r}} \right)
 	,
@@ -533,11 +548,11 @@ So another $(1 - \alpha)$-CI is given by
 \end{equation*}
 
 
-\textbf{Type-I-censored data}
+\textbf{Type-I censored data}
 
-For Type-I-censored data, we obtain
+For Type-I censored data, we obtain
 \[
-\sqrt{\mathcal I_{\text{type I}}(\theta)} \left( \hat \theta - \theta \right)
+\sqrt{\mathcal I_{\text{Type-I}}(\theta)} \left( \hat \theta - \theta \right)
 =
 \sqrt{n (1 - \exp(-c \theta))} \left( \frac{\hat \theta}{\theta} - 1 \right).
 \]
@@ -577,7 +592,7 @@ Thus, for sufficiently large $n$, an approximate $(1-\alpha)$-CI can be obtained
 
 As in $C2$, the resulting inequality of the Type-II censoring case cannot be rearranged explicitly to obtain the lower and upper bounds, since the factor $\sqrt{n(1-\exp(-c\theta))}$ also depends on the unknown parameter $\theta$. Therefore, the confidence bounds must be determined numerically.
 
-The function \texttt{C3()} implemented in \texttt{Sundberg/sundberg\_type\_I.py} numerically determines the solutions of the corresponding boundary equations and returns $C3_{1-\alpha}^{\text{type I}}$.
+The function \texttt{C3()} implemented in \texttt{Sundberg/sundberg\_type\_I.py} numerically determines the solutions of the corresponding boundary equations and returns $C3_{1-\alpha}^{\text{Type-I}}$.
 
 
 
@@ -585,24 +600,37 @@ The function \texttt{C3()} implemented in \texttt{Sundberg/sundberg\_type\_I.py}
 	\centering
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/compare_type_I_type_II/C3.png}
 	\caption{
-		Non coverage probability (left) and CI width (right) of $C3^{\text{type I}}_{1-\alpha}$ (red) and $C3^{\text{type II}}_{1-\alpha}$ (blue) plotted against sample sizes $n \in \{4, \ldots , 50\}$.
-		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 000, \alpha = 0.1,\theta = 1, c = 0.5$ with the code in Listing~\textcolor{red}{($\star$)}.
+		Non-coverage probability (left) and CI width (right) of $C3^{\text{Type-I}}_{1-\alpha}$ (red) and $C3^{\text{Type-II}}_{1-\alpha}$ (blue) plotted against sample sizes $n \in \{4, \ldots , 50\}$.
+		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1,\theta = 1, c = 0.5$ with the code in Listing~\textcolor{red}{($\star$) \texttt{Sundberg/compare.py} mit method\_nr = 3, das hier ist gerade neu gemacht (24.Nov.)}.
 	}
-	\label{fig:C3 comparison type I II}
+	\label{fig:C3 comparison Type-I II}
 \end{figure}
+
+
+We can observe the following in Figure~\ref{fig:C3 comparison Type-I II}:
+\begin{itemize}
+	\item
+	The interval width of $C3^{\text{Type-II}}_{1-\alpha}$ is slightly smaller than the width of $C3^{\text{Type-I}}_{1-\alpha}$ for small $n$, but both widths converge to the same value.
+	\item
+	The non-coverage probabilities oscillate in $n$.
+	\item
+	The non-coverage probability of $C3^{\text{Type-I}}_{1-\alpha}$ is higher than that of $C3^{\text{Type-II}}_{1-\alpha}$.
+	\item
+	The non-coverage probability of $C3^{\text{Type-II}}_{1-\alpha}$ is smaller than $\alpha$ and converges to $\alpha$ from below.
+\end{itemize}
 
 \section{C4}
 
-\textbf{Type-II-censored data}
+\textbf{Type-II censored data}
 Again, we will use the Delta method but this time with the mapping $g(x) = x^{-1/3}$. 
 Again, we will use the asymptotic normality of the MLE~\eqref{Sundberg C3 distn}.
 It holds $g(Z) =\left(  \frac{ \theta}{\hat\theta} \right)^{\frac{1}{3}}, g(1) = 1$ and $|g'(1)|^2 = \frac{1}{9}$. If we plug in these realisations of $g$ into \eqref{C3 Delta method Sundberg} we obtain
 \begin{align*}
-	\sqrt{r} \left( \frac{\theta^{1 / 3} - \hat \theta^{1 / 3}}{\hat \theta^{1 / 3}} \right) \overset{d}{\rightarrow} \mathcal N \left( 0, \frac{1}{9} \right).
+	\sqrt{r} \left( \frac{\theta^{1 / 3} - \hat \theta^{1 / 3}}{\hat \theta^{1 / 3}} \right) \overset{d}{\longrightarrow} \mathcal N \left( 0, \frac{1}{9} \right).
 \end{align*}
 To get the standard normal distribution, one can multiply by $3$ what gives us
 \begin{align}
-	3 \sqrt{r} \left( \frac{\theta^{1 / 3} - \hat \theta^{1 / 3}}{\hat \theta^{1 / 3}} \right) \overset{d}{\rightarrow} \mathcal N \left( 0, 1 \right). \label{distn for C4}
+	3 \sqrt{r} \left( \frac{\theta^{1 / 3} - \hat \theta^{1 / 3}}{\hat \theta^{1 / 3}} \right) \overset{d}{\longrightarrow} \mathcal N \left( 0, 1 \right). \label{distn for C4}
 \end{align}
 
 Using \eqref{distn for C4} gives for large $r$
@@ -630,7 +658,7 @@ Using \eqref{distn for C4} gives for large $r$
 \end{align}
 All in all, we get the approximate CI
 \[
-C4^{\text{type II}}_{1-\alpha}
+C4^{\text{Type-II}}_{1-\alpha}
 =
 \left[
 \left( 1 - \frac{z_{1 - \alpha / 2}}{3\sqrt{r}} \right)^3 \cdot \hat \theta 
@@ -639,39 +667,47 @@ C4^{\text{type II}}_{1-\alpha}
 \right].
 \]
 
-\textbf{Type-I-censored data}
-Similarly to the construction of $C3^{\text{type II}}_{1-\alpha}$, we can derive the asymptotiv distribution 
+\textbf{Type-I censored data}
+Similarly to the construction of $C3^{\text{Type-II}}_{1-\alpha}$, we can derive the asymptotic distribution 
 \begin{equation}
 	3 \sqrt{n (1 - \exp(-c \theta))} \frac{\theta^{1/3} - \hat \theta^{1/3}}{\theta^{1/3}}
 	\overset{d}{\longrightarrow}
-	\mathcal N (0, 1)
+	\mathcal N (0, 1).
 \end{equation}
-which we can solve numerically. Find an implementation in \texttt{Sundberg/sundberg\_type\_I.py} in the function \texttt{C4()}.
+We can solve the inequality 
+\[
+	-z_{1 - \alpha / 2} 
+	\leq
+	3 \sqrt{n (1 - \exp(-c \theta))} \frac{\theta^{1/3} - \hat \theta^{1/3}}{\theta^{1/3}}
+	\leq 
+	z_{1 - \alpha / 2}
+\]
+numerically. Find an implementation in \texttt{Sundberg/sundberg\_type\_I.py} in the function \texttt{C4()}.
 
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/compare_type_I_type_II/C4.png}
 	\caption{
-		Non coverage probability (left) and CI width (right) of $C4^{\text{type I}}_{1-\alpha}$ (red) and $C4^{\text{type II}}_{1-\alpha}$ (blue) plotted against sample sizes $n \in \{4, \ldots , 50\}$.
-		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 000, \alpha = 0.1,\theta = 1, c = 0.5$ with the code in Listing~\textcolor{red}{($\star$)}.
+		Non-coverage probability (left) and CI width (right) of $C4^{\text{Type-I}}_{1-\alpha}$ (red) and $C4^{\text{Type-II}}_{1-\alpha}$ (blue) plotted against sample sizes $n \in \{4, \ldots , 50\}$.
+		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1,\theta = 1, c = 0.5$ with the code in Listing~\textcolor{red}{($\star$)}.
 	}
-	\label{fig:C4 comparison type I II}
+	\label{fig:C4 comparison Type-I II}
 \end{figure}
 
 \section{C5}
 
 \cite{Sundberg2001} presents with C5 a likelihood based CI.
 
-\textbf{Type-II-censored data}
-The log-likelihood function for Type-II-censored data is given by~\eqref{log likelihood function type II censored}.
+\textbf{Type-II censored data}
+The log-likelihood function for Type-II censored data is given by~\eqref{log likelihood function Type-II censored}.
 According to Wilks' theorem (for details about Wilks Theorem see Theorem 10.3.1 in \cite{casella2002statistical}), the likelihood ratio statistic converges in distribution to a $\chi^2_1$ distribution as the sample size increases, i. e. 
 \begin{equation} \label{Wilks Theorem}
 	2\left(\ell(\hat{\theta})-\ell(\theta)\right)
 	\overset{d}{\longrightarrow}
 	\chi^2_1
 \end{equation}
-Using basic calculus and substituting the MLE, \(\hat{\theta}=r/TTT\), as derived in~\eqref{MLE for type II censored}, we obtain
+Using basic calculus and substituting the MLE, \(\hat{\theta}=r/TTT\), as derived in~\eqref{MLE for Type-II censored}, we obtain
 \begin{align} \label{log likelihood wilk}
 	2\left(\ell(\hat{\theta})-\ell(\theta)\right)
 	=
@@ -697,11 +733,11 @@ Therefore, for sufficiently large \(r\), we have
 \end{align}
 where \(\chi^2_{1,1-\alpha}\) denotes the \((1-\alpha)\)-quantile of the $\chi^2_1$ distribution.
 
-We can use the well-known identity
+We can use the identity
 \[
 \chi^2_{1,1-\alpha}=z_{1-\alpha/2}^2
 \]
-instead. This identity allows us to rewrite the inequality observed in~\eqref{C5 prob} as
+instead (see e.g. \textcolor{red}{($\star$) ... in ...}). This identity allows us to rewrite the inequality observed in~\eqref{C5 prob} as
 \begin{equation} \label{inequality C5}
 	2 r \left(
 	\frac{\theta}{\hat{\theta}}-1
@@ -760,14 +796,14 @@ Thus, we have
 \[
 c_l \leq \frac{\theta}{\hat{\theta}} \leq c_u.
 \]
-Since the MLE \(\hat{\theta}\) is positive, we can multiply all parts of the inequality by \(\hat{\theta}\) without changing the direction of the inequalities. Therefore, the resulting confidence interval for \(\theta\) is
+Since the MLE \(\hat{\theta}\) is positive, we can multiply all parts of the inequality by \(\hat{\theta}\) without changing the direction of the inequalities. Therefore, the resulting CI for \(\theta\) is
 \begin{equation*}
-	C5_{1-\alpha}^{\text{type II}}
+	C5_{1-\alpha}^{\text{Type-II}}
 	=
 	[c_l\hat{\theta},\,c_u\hat{\theta}]
 \end{equation*}
 with $c_l$ and $c_u$ defined as in \eqref{C5 constants}.
-It holds $c_l < 1$ because the left bound of $C5_{1-\alpha}^{\text{type II}}$ is supposed to be smaller than the MLE $\hat \theta$ and the other constant $c_u > 1$ is greater than 1, such that the right bound is greater than $\hat \theta$. One can visualize that $c_l \in (0, 1)$ and $c_u \in (1, \infty)$ in Figure~\ref{fig:h function C5}.
+It holds $c_l < 1$ because the left bound of $C5_{1-\alpha}^{\text{Type-II}}$ is supposed to be smaller than the MLE $\hat \theta$ and the other constant $c_u > 1$ is greater than 1, such that the right bound is greater than $\hat \theta$. One can visualize that $c_l \in (0, 1)$ and $c_u \in (1, \infty)$ in Figure~\ref{fig:h function C5}.
 
 \begin{figure}[htbp]
 	\centering	
@@ -778,9 +814,9 @@ It holds $c_l < 1$ because the left bound of $C5_{1-\alpha}^{\text{type II}}$ is
 
 
 
-\textbf{Type-I-censored data}
+\textbf{Type-I censored data}
 
-The regularity conditions for Wilks Theorem are also fulfilled for the log likelihood function~\eqref{log likelihood type I censored} and with \eqref{Wilks Theorem}, we can derive 
+The regularity conditions for Wilks Theorem are also fulfilled for the log likelihood function~\eqref{log likelihood Type-I censored} and with \eqref{Wilks Theorem}, we can derive 
 \begin{equation}
 	2 R \left( \frac{\theta}{\hat \theta} - 1- \log \left( \frac{\theta}{\hat \theta} \right) \right) 
 	\overset{d}{\longrightarrow}
@@ -789,7 +825,7 @@ The regularity conditions for Wilks Theorem are also fulfilled for the log likel
 
 The random variable $R$ and the MLE $\hat \theta$ are both functions of the data and we can just plug in the observed values. We get the same CI as in the Type-II case but now $r$ depends on the data, i. e. 
 \begin{equation*}
-	C5_{1-\alpha}^{\text{type I}}
+	C5_{1-\alpha}^{\text{Type-I}}
 	=
 	[c_l\hat{\theta},\,c_u\hat{\theta}]
 \end{equation*}
@@ -801,7 +837,7 @@ Note that this is exactly what \cite{Sundberg2001} proposed, so the results of
 \section{C6}
 
 
-\textbf{Type-II-censored data}
+\textbf{Type-II censored data}
 Define the normalized spacings for $i \in \{0, \ldots, n-1\}$ as
 \[
 D_i := (n-i)\left( X_{(i+1):n} - X_{i:n} \right)
@@ -849,7 +885,7 @@ Because the distribution in~\eqref{distn for C6} is known exactly, it holds for 
 	\right).
 \end{align*}
 
-Hence, an exact $(1-\alpha)$ confidence interval for $\theta$ is given by
+Hence, an exact $(1-\alpha)$ CI for $\theta$ is given by
 \[
 C6_{1-\alpha} = \left[
 \frac{\chi^2_{2r,\,\alpha/2}}{2r}\,\hat\theta,\;
@@ -858,36 +894,36 @@ C6_{1-\alpha} = \left[
 \]
 
 
-\textbf{Type-I-censored data}
-For type-I-censored data the number of observed failures $R$ is random, and the statistic $2\theta\cdot TTT$ is no longer exactly $\chi^2$-distributed. 
-In the type-II case the identity $TTT=\sum_{i=0}^{r-1}D_i$ holds with a fixed number of summands, whereas for type-I-censoring, we have a random number of summands.
+\textbf{Type-I censored data}
+For Type-I censored data the number of observed failures $R$ is random, and the statistic $2\theta\cdot TTT$ is no longer exactly $\chi^2$-distributed. 
+In the Type-II case the identity $TTT=\sum_{i=0}^{r-1}D_i$ holds with a fixed number of summands, whereas for Type-I censoring, we have a random number of summands.
 
-Still, \cite{Sundberg2001} proposes to plug in the observed $R$ into the CI $C6_{1-\alpha}$ and use it for Type-I-censored data. In Figure~\ref{fig:C6 exact vs asymptotic}, one can see that $C6_{1-\alpha}$ is an exact CI for Type-II-censored data, but it also seems to be an approximate CI for Type-I-censored data.
+Still, \cite{Sundberg2001} proposes to plug in the observed $R$ into the CI $C6_{1-\alpha}$ and use it for Type-I censored data. In Figure~\ref{fig:C6 exact vs asymptotic}, one can see that $C6_{1-\alpha}$ is an exact CI for Type-II censored data, but it also seems to be an approximate CI for Type-I censored data.
 \textcolor{red}{($\star$) Wie kann ich erklären, dass es ein asympt. CI für type i censored data ist? Bweisen, nicht nur im Bild zeigen}
 
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/C6_C7_exact_vs_asymptotic/C6_theta1_nu0.5_n_sim100000.png}
-	\caption{Sample size $n$ vs non-coverage probability (left) and CI width (right) for $C6_{1-\alpha}$ for Type-I-censored data (red) and Type-II-censored data (blue). Parameters are $\theta = 1, \alpha = 0.1$, for Type-I-censoring $c = 0.5$ and for Type-II-censoring $r = \lfloor n / 2 \rfloor$}
+	\caption{Sample size $n$ vs non-coverage probability (left) and CI width (right) for $C6_{1-\alpha}$ for Type-I censored data (red) and Type-II censored data (blue). Parameters are $\theta = 1, \alpha = 0.1$, for Type-I censoring $c = 0.5$ and for Type-II censoring $r = \lfloor n / 2 \rfloor$}
 	\label{fig:C6 exact vs asymptotic}
 \end{figure}
 
 
 
-\section{C7}
+\section{C7} \label{section:C7}
 \cite{Sundberg2001} proposes to use the $\chi^2_{2r+1}$ distribution instead of the $\chi^2_{2r}$ distribution.
-A heuristic motivation is the following. For type-I-censored data, the total time on test satisfies $S_R \leq TTT < S_{R+1}$ with $S_k = \sum_{i=0}^{k-1} D_i \sim \Gamma(k,\theta)$, so $2\theta\, TTT$ lies between a $\chi^2_{2R}$ and a $\chi^2_{2R+2}$ distributed random variable. Using $2r+1$ degrees of freedom corresponds to the midpoint of these two cases. This gives
+A heuristic motivation is the following. For Type-I censored data, the total time on test satisfies $S_R \leq TTT < S_{R+1}$ with $S_k = \sum_{i=0}^{k-1} D_i \sim \Gamma(k,\theta)$, so $2\theta\, TTT$ lies between a $\chi^2_{2R}$ and a $\chi^2_{2R+2}$ distributed random variable. Using $2r+1$ degrees of freedom corresponds to the midpoint of these two cases. This gives
 \[
 C7_{1 - \alpha} = \left[
 \frac{\chi^2_{2r+1,\, \alpha / 2}}{2r}\, \hat \theta,\;
 \frac{\chi^2_{2r+1,\, 1 - \alpha / 2}}{2r}\, \hat \theta
 \right],
 \]
-with $r$ replaced by the observed number of failures $R$ for type-I-censored data.
+with $r$ replaced by the observed number of failures $R$ for Type-I censored data.
 
-For type-II-censored data, $2\theta \cdot TTT \sim \chi^2_{2r}$ holds exactly. Thus $C7_{1-\alpha}$ is no longer an exact CI for type-II-censored data. 
+For Type-II censored data, $2\theta \cdot TTT \sim \chi^2_{2r}$ holds exactly. Thus $C7_{1-\alpha}$ is no longer an exact CI for Type-II censored data. 
 
-In Figure~\ref{fig:C7 exact vs asymptotic}, we can observe that $C7_{1 - \alpha}$ is not an exact CI for Type-II-censored data anymore, but asymptotic in both cases. On the other hand, the non-coverage probability converges faster to $\alpha$ for type-I-censored data as in Figure~\ref{fig:C6 exact vs asymptotic}. 
+In Figure~\ref{fig:C7 exact vs asymptotic}, we can observe that $C7_{1 - \alpha}$ is not an exact CI for Type-II censored data anymore, but asymptotic in both cases. On the other hand, the non-coverage probability converges faster to $\alpha$ for Type-I censored data as in Figure~\ref{fig:C6 exact vs asymptotic}. 
 
 
 
@@ -896,7 +932,7 @@ In Figure~\ref{fig:C7 exact vs asymptotic}, we can observe that $C7_{1 - \alpha}
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/C6_C7_exact_vs_asymptotic/C7_theta1_nu0.5_n_sim100000.png}
-	\caption{Sample size $n$ vs non-coverage probability (left) and CI width (right) for $C7_{1-\alpha}$ for Type-I-censored data (red) and Type-II-censored data (blue). Parameters are $\theta = 1, \alpha = 0.1$, for Type-I-censoring $c = 0.5$ and for Type-II-censoring $r = \lfloor n / 2 \rfloor$}
+	\caption{Sample size $n$ vs non-coverage probability (left) and CI width (right) for $C7_{1-\alpha}$ for Type-I censored data (red) and Type-II censored data (blue). Parameters are $\theta = 1, \alpha = 0.1$, for Type-I censoring $c = 0.5$ and for Type-II censoring $r = \lfloor n / 2 \rfloor$}
 	\label{fig:C7 exact vs asymptotic}
 \end{figure}
 
@@ -907,7 +943,7 @@ In Figure~\ref{fig:C7 exact vs asymptotic}, we can observe that $C7_{1 - \alpha}
 
 \section{Deriving a One-Sided CI}
 
-One-sided confidence intervals can also be constructed instead of the two-sided intervals C1--C7.
+One-sided CIs can also be constructed instead of the two-sided intervals C1--C7.
 
 The intervals $[c_l \hat{\theta}, c_u \hat{\theta}]$ are constructed such that both tail probabilities are equal to $\alpha/2$, i.e.
 \begin{align*}
@@ -918,11 +954,11 @@ The intervals $[c_l \hat{\theta}, c_u \hat{\theta}]$ are constructed such that b
 	\alpha / 2.
 \end{align*}
 
-Therefore, the intervals $[c_l \hat{\theta}, \infty)$ and $(0, c_u \hat{\theta}]$ are $(1-\alpha/2)$-confidence intervals.
+Therefore, the intervals $[c_l \hat{\theta}, \infty)$ and $(0, c_u \hat{\theta}]$ are $(1-\alpha/2)$-CIs.
 
-For example, to construct a one-sided $95\%$ CI, the corresponding bound from a two-sided $90\%$ confidence interval $[c_l \hat{\theta}, c_u \hat{\theta}]$ can be used. Thus, $[c_l \hat{\theta}, \infty)$ and $(0, c_u \hat{\theta}]$ are one-sided $95\%$ CIs.
+For example, to construct a one-sided $95\%$ CI, the corresponding bound from a two-sided $90\%$ CI $[c_l \hat{\theta}, c_u \hat{\theta}]$ can be used. Thus, $[c_l \hat{\theta}, \infty)$ and $(0, c_u \hat{\theta}]$ are one-sided $95\%$ CIs.
 
-In the file \texttt{Sundberg \slash CP\_with\_CensoPy.py}, one get set the global parameter \texttt{ci\_type = 1}, to get the non coverage probabilities from the upper and lower $(1- \alpha)$-CIs. \textcolor{red}{($\star$) See listing...}
+In the file \texttt{Sundberg \slash CP\_with\_CensoPy.py}, one get set the global parameter \texttt{ci\_type = 1}, to get the non-coverage probabilities from the upper and lower $(1- \alpha)$-CIs. \textcolor{red}{($\star$) See listing...}
 
 
 \section{Non-Coverage Probability}
@@ -983,7 +1019,7 @@ Also, one can set \texttt{theta\_is\_rate = True} to use the rate parametrisatio
 	CensoPy einführen
 	\item Auffälligkeiten (Oszillation) erklären dass es bei Sundberg auch so was und andere Methode überprüfen
 	\item $\nu$ korrespondiert zu verschiedenen Levels von Zensierung, bei $\nu = 0.5$ viel Oszillierung, bei anderen eher weniger
-	\item andere Methode die non coverage prob auszuzrechnen für nicht zensierte Daten \checkmark
+	\item andere Methode die non-coverage prob auszuzrechnen für nicht zensierte Daten \checkmark
 	\item 
 	Führe auch besonderheiten für one sided CI ein (wähle \texttt{alpha = }$2 \alpha$ damit das hinhaut) \checkmark
 \end{itemize}}
@@ -1007,7 +1043,7 @@ We can use this result to derive an expression for the CDF of the MLE
 \end{align*}
 
 Therefore, the non-coverage probability in~\eqref{non cover prob for uncensored} can be calculated using the $\chi^2_{2n}$ distribution
-\begin{equation} \label{non coverage with chi sq}
+\begin{equation} \label{non-coverage with chi sq}
 \mathbb{P} \left( \text{non-coverage} \right)
 =
 1
@@ -1054,7 +1090,7 @@ The case $\nu = 0.5$ represents the heaviest censoring considered in
 this work. For $\nu = \infty$, the censoring threshold is $c = \infty$, 
 which means that no censoring is applied.
 
-For the non censoring case, we saw in~\eqref{non coverage with chi sq} that $\theta$ has no role in the non-coverage probability. In the case of type-I censoring, we can check if $\theta$ influences the non-coverage probability using \texttt{CensoPy}.
+For the non censoring case, we saw in~\eqref{non-coverage with chi sq} that $\theta$ has no role in the non-coverage probability. In the case of Type-I censoring, we can check if $\theta$ influences the non-coverage probability using \texttt{CensoPy}.
 Figure~\ref{fig:theta_comparison} shows that, for the same setting but 
 different values of $\theta$, the non-coverage probabilities are identical. 
 Therefore, the following analysis focuses on the case $\theta = 1$. 

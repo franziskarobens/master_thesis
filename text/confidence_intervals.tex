@@ -1,6 +1,6 @@
 \chapter{Preliminaries}
 
-\section{Confidence Intervals}
+\section{CIs}
 
 
 \begin{definition}[Upper (lower) confidence bound]
@@ -14,7 +14,7 @@
 	\right),
 	\]
 	for all $\theta \in \Theta$.
-	The corresponding one-sided upper (lower) confidence interval is
+	The corresponding one-sided upper (lower) CI is
 	\[
 	CI_{\text{upper}} = (-\infty, U(\mathbf X)]
 	\qquad
@@ -25,24 +25,24 @@
 \end{definition}
 
 
-The quantity $1-\alpha$ is called the confidence level. It describes the probability with which the confidence interval is required to contain the true parameter.
+The quantity $1-\alpha$ is called the confidence level. It describes the probability with which the CI is required to contain the true parameter.
 Thus, a CB gives an upper or lower limit for an unknown parameter $\theta$.
 
 
-If the parameter space $\Theta$ is a strict subset of $\mathbb{R}$, a one-sided confidence interval does not need to extend all the way to $\pm\infty$. Since $\theta \in \Theta$ is already known from the beginning, it is natural to intersect the interval with $\Theta$
+If the parameter space $\Theta$ is a strict subset of $\mathbb{R}$, a one-sided CI does not need to extend all the way to $\pm\infty$. Since $\theta \in \Theta$ is already known from the beginning, it is natural to intersect the interval with $\Theta$
 \[
 CI_{\text{upper}} = \big( -\infty,\, U(\mathbf X) \big] \cap \Theta
 \qquad \text{or} \qquad
 CI_{\text{lower}} = \big[ L(\mathbf X),\, \infty \big) \cap \Theta,
 \]
-for the one-sided lower and upper confidence interval, respectively. This intersection does not affect the coverage probability because $\mathbb{P}_\theta\big(\theta \ge L(\mathbf X)\big) \ge 1-\alpha$ and $\mathbb{P}_\theta\big(\theta \le U(\mathbf X)\big) \ge 1-\alpha$ are only required to hold for $\theta \in \Theta$, so excluding values outside $\Theta$ removes no outcome and hence leaves the coverage probability unchanged.
+for the one-sided lower and upper CI, respectively. This intersection does not affect the coverage probability because $\mathbb{P}_\theta\big(\theta \ge L(\mathbf X)\big) \ge 1-\alpha$ and $\mathbb{P}_\theta\big(\theta \le U(\mathbf X)\big) \ge 1-\alpha$ are only required to hold for $\theta \in \Theta$, so excluding values outside $\Theta$ removes no outcome and hence leaves the coverage probability unchanged.
 
-For example, if $\theta$ denotes the rate parameter of an exponential distribution, so that $\Theta = (0, \infty)$, the one-sided upper confidence interval becomes
+For example, if $\theta$ denotes the rate parameter of an exponential distribution, so that $\Theta = (0, \infty)$, the one-sided upper CI becomes
 \[
 	CI_{\text{upper}} = \big( 0,\, U(\mathbf X) \big].
 \]
 
-\begin{example} \label{example:one sided confidence interval}
+\begin{example} \label{example:one sided CI}
 	Let $\mathbf X = (X_1, \ldots, X_n)$ be independent and identically exponentially distributed random variables with rate parameter $\lambda \in (0,\infty)$. Thus, the parameter space is
 	\(
 	\Theta = (0,\infty),
@@ -84,7 +84,7 @@ For example, if $\theta$ denotes the rate parameter of an exponential distributi
 	\frac{\chi^2_{2n,1-\alpha}}
 	{2\sum_{i=1}^n X_i}.
 	\]
-	This statistic satisfies the definition of an upper $(1-\alpha)$-CB for $\lambda$. Therefore, the corresponding one-sided upper confidence interval is
+	This statistic satisfies the definition of an upper $(1-\alpha)$-CB for $\lambda$. Therefore, the corresponding one-sided upper CI is
 	\[
 		CI_{\text{upper}}
 		=
@@ -133,14 +133,14 @@ For example, if $\theta$ denotes the rate parameter of an exponential distributi
 	2.068745.
 	\]
 	
-	Therefore, the corresponding one-sided $95\%$ confidence interval is
+	Therefore, the corresponding one-sided $95\%$ CI is
 	\[
 	CI(\lambda) = (0,2.068745].
 	\]
 	
-	In this particular example, the true parameter value $\lambda=2$ is contained in the confidence interval.
+	In this particular example, the true parameter value $\lambda=2$ is contained in the CI.
 	
-	The confidence level of the procedure is $1-\alpha=0.95$. This means that, if we repeatedly generate new samples and construct a confidence interval in the same way, we expect approximately $95\%$ of the resulting intervals to contain the true parameter value $\lambda=2$.
+	The confidence level of the procedure is $1-\alpha=0.95$. This means that, if we repeatedly generate new samples and construct a CI in the same way, we expect approximately $95\%$ of the resulting intervals to contain the true parameter value $\lambda=2$.
 	
 	We can illustrate this using a simulation. In Listing~\ref{listing:tbd} \textcolor{red}{($\star$) file: conf\_interval\_exp\_distn.R}, we construct $n_{\text{sim}}=100\,000$ confidence bounds, each based on a different realisation $\mathbf X$ of the sample. For each CB, we check whether the true parameter value $\lambda=2$ is smaller than or equal to the upper CB.
 	
@@ -148,20 +148,20 @@ For example, if $\theta$ denotes the rate parameter of an exponential distributi
 	\(
 	94.908\%
 	\)
-	of the resulting one-sided confidence intervals contain the true parameter value. This is close to the confidence level of
+	of the resulting one-sided CIs contain the true parameter value. This is close to the confidence level of
 	\(
 	(1-\alpha)100\% = 95\%
 	\).
-	Regarding to the law of large numbers, as we increase $n_\text{sim}$, the percentage of confidence intervals which contain the true $\lambda$ should approach $(1 - \alpha)100\%$.
+	Regarding to the law of large numbers, as we increase $n_\text{sim}$, the percentage of CIs which contain the true $\lambda$ should approach $(1 - \alpha)100\%$.
 	
 \end{example}
 
 
 
-If we want to bound the parameter $\theta$ from both sides, we can combine a lower and an upper CB. While a one-sided confidence interval gives a bound for the parameter in one direction, a general confidence interval gives both a lower and an upper limit.
+If we want to bound the parameter $\theta$ from both sides, we can combine a lower and an upper CB. While a one-sided CI gives a bound for the parameter in one direction, a general CI gives both a lower and an upper limit.
 
-\begin{definition}[Confidence Interval]
-	Let $\mathbf X = (X_1, \dots, X_n)$ be a random sample with a distribution depending on an unknown parameter $\theta \in \Theta$. A confidence interval (CI) for $\theta$ at confidence level $1-\alpha$, where $\alpha \in (0,1)$, is an interval
+\begin{definition}[CI]
+	Let $\mathbf X = (X_1, \dots, X_n)$ be a random sample with a distribution depending on an unknown parameter $\theta \in \Theta$. A CI (CI) for $\theta$ at confidence level $1-\alpha$, where $\alpha \in (0,1)$, is an interval
 	\[
 	CI = [L(\mathbf X), U(\mathbf X)],
 	\]
@@ -181,7 +181,7 @@ If we want to bound the parameter $\theta$ from both sides, we can combine a low
 
 
 \begin{example}
-For the scenario from Example~\ref{example:one sided confidence interval}, we can also construct a two-sided confidence interval
+For the scenario from Example~\ref{example:one sided CI}, we can also construct a two-sided CI
 \[
 	CI(\lambda) = [L(\mathbf X), U(\mathbf X)].
 \]
@@ -247,7 +247,7 @@ Thus, the lower and upper confidence bounds can be defined as
 	{2\sum_{i=1}^n X_i}.
 \]
 
-Consequently, a $(1-\alpha)$ confidence interval for $\lambda$ is given by
+Consequently, a $(1-\alpha)$ CI for $\lambda$ is given by
 \[
 	CI(\lambda)
 	=
@@ -259,12 +259,12 @@ Consequently, a $(1-\alpha)$ confidence interval for $\lambda$ is given by
 	\right].
 \]
 
-For the data considered in Example~\ref{example:one sided confidence interval}, we have $\alpha=0.05$, $n=100$, $\lambda=2$
+For the data considered in Example~\ref{example:one sided CI}, we have $\alpha=0.05$, $n=100$, $\lambda=2$
 and the observed value is
 \(
 	\sum_{i=1}^{100}x_i=56.55463
 \).
-The resulting $95\%$ confidence interval is given by
+The resulting $95\%$ CI is given by
 \[
 	CI(\lambda)
 	=
@@ -279,21 +279,21 @@ The resulting $95\%$ confidence interval is given by
 \]
 
 
-In contrast to the one-sided confidence interval, which only provides an upper bound for $\lambda$, the two-sided confidence interval provides both a lower and an upper bound. This is useful when we do not have a specific reason to expect that $\lambda$ is only of concern in one direction. The two-sided confidence interval therefore gives information about whether $\lambda$ could be  smaller or larger than the observed estimate.
+In contrast to the one-sided CI, which only provides an upper bound for $\lambda$, the two-sided CI provides both a lower and an upper bound. This is useful when we do not have a specific reason to expect that $\lambda$ is only of concern in one direction. The two-sided CI therefore gives information about whether $\lambda$ could be  smaller or larger than the observed estimate.
 
 Another difference is how the error probability $\alpha$ is distributed.
-For the one-sided confidence interval, the whole error probability $\alpha$
+For the one-sided CI, the whole error probability $\alpha$
 is placed in one tail of the distribution. In
-Example~\ref{example:one sided confidence interval}, it is placed on the
+Example~\ref{example:one sided CI}, it is placed on the
 right side. The interval fails exactly when the true parameter $\lambda$
-lies to the right of the upper limit. For the two-sided confidence interval,
+lies to the right of the upper limit. For the two-sided CI,
 the error probability is split between both tails, with $\frac{\alpha}{2}$ in each tail.
 
 We can check this with the simulation of Listing~\ref{todo}
 \textcolor{red}{($\star$) file conf\_interval\_exp\_distn.R}. For each
 simulated sample, we determine whether the true parameter is to the left of the
 interval, inside the interval, or to the right of the interval. The results are
-as follows. In $94.956\%$ of the simulations, the confidence interval contains
+as follows. In $94.956\%$ of the simulations, the CI contains
 the true parameter $\lambda = 2$. This is close to the confidence level
 $(1 - \alpha) 100\% = 95\%$. The true parameter lies to the left of the interval in
 $2.526\%$ of the simulations and to the right of the interval in $2.518\%$.
@@ -322,7 +322,7 @@ split $\alpha = \alpha_1 + \alpha_2$ with $\alpha_1, \alpha_2 > 0$. Then
 		\frac{\chi^2_{2n;\,1 - \alpha_2}}{2 \sum_{i = 1}^n X_i}
 	\right]
 \]
-is also a confidence interval for $\lambda$ with confidence level $1 - \alpha$.
+is also a CI for $\lambda$ with confidence level $1 - \alpha$.
 
 \end{example}
 
@@ -332,37 +332,37 @@ is also a confidence interval for $\lambda$ with confidence level $1 - \alpha$.
 
 \textcolor{red}{($\star$) was ist n? genauer definieren}
 
-\begin{definition}[Exact confidence interval]
-	A confidence interval $CI$ for a parameter $\theta$ is called \textbf{exact}, if and only if
+\begin{definition}[Exact CI]
+	A CI $CI$ for a parameter $\theta$ is called \textbf{exact}, if and only if
 	\[
 		\mathbb{P}_{\theta} \left( \theta \in CI \right) = 1 - \alpha.
 	\]
 \end{definition}
 
-\begin{definition}[Asymptotic confidence interval]
-	A confidence interval $CI$ for a parameter $\theta$ is called \textbf{asymptotic}, if
+\begin{definition}[Asymptotic CI]
+	A CI $CI$ for a parameter $\theta$ is called \textbf{asymptotic}, if
 	\[
 	\mathbb{P}_{\theta} \left( \theta \in CI \right) \overset{n \to \infty}{\longrightarrow} 1 - \alpha.
 	\]
 	where $n$ is the sample size.
 \end{definition}
 
-So the main difference between exact and asymtotic confidence intervals is, that exact confidence intervals guarantee a confidence niveau of $1 - \alpha$ even for a small sample size $n$, but asymptotic confidence intervals only have confidence niveau $1 - \alpha$ in the limit $n \to \infty$.
+So the main difference between exact and asymtotic CIs is, that exact CIs guarantee a confidence niveau of $1 - \alpha$ even for a small sample size $n$, but asymptotic CIs only have confidence niveau $1 - \alpha$ in the limit $n \to \infty$.
 
 	
 
-\begin{example}[Exact vs. Asymptotic Confidence Interval]
-	Let $X_1, \ldots , X_n \overset{\text{iid}}{\sim} \mathcal N (\mu, \sigma)$. In the following, we want to construct a confidence interval for the mean $\mu$. Since the mean of the normal distribution can be any real number, the parameter space is $\theta = \mathbb R$. Consider two cases.
+\begin{example}[Exact vs. Asymptotic CI]
+	Let $X_1, \ldots , X_n \overset{\text{iid}}{\sim} \mathcal N (\mu, \sigma)$. In the following, we want to construct a CI for the mean $\mu$. Since the mean of the normal distribution can be any real number, the parameter space is $\theta = \mathbb R$. Consider two cases.
 	
 	
 	\textbf{Case 1: Standard deviation $\sigma$ is known} \\
-	In this case, we can construct an exact confidence interval the following way.
+	In this case, we can construct an exact CI the following way.
 	Observe that the arithmetic mean of the observations fulfils $\bar X = \frac{1}{n} \sum_{i=1}^n X_i \sim \mathcal N \left( \mu, \frac{\sigma^2}{n} \right)$ and by scaling this term, we get
 	\[
 		\frac{\sqrt{n}(\bar X - \mu)}{\sigma} \sim \mathcal N (0, 1).
 	\]
 	This distribution holds for every sample size $n$ so it is not only asymptotic. 
-	Let $\alpha \in (0, 1)$ be arbitrary. We can construct a confidence interval by 
+	Let $\alpha \in (0, 1)$ be arbitrary. We can construct a CI by 
 	\begin{align}
 		& 1 - \alpha \notag \\
 		=&
@@ -385,7 +385,7 @@ So the main difference between exact and asymtotic confidence intervals is, that
 		\bar X - \frac{\sigma}{\sqrt{n}} z_{\frac{\alpha}{2}} \geq  \mu \geq \bar X - \frac{\sigma}{\sqrt{n}} z_{1 - \frac{\alpha}{2}}		
 		\right)
 	\end{align}
-	For the quantiles of the normal distributino it holds $z_p = - z_{1-p}$ for all $p \in (0, 1)$, so we can substitute the quantile $z_{\frac{\alpha}{2}}$ above. The $1- \alpha$ confidence interval is given by
+	For the quantiles of the normal distributino it holds $z_p = - z_{1-p}$ for all $p \in (0, 1)$, so we can substitute the quantile $z_{\frac{\alpha}{2}}$ above. The $1- \alpha$ CI is given by
 	\[
 		CI_{1 - \alpha}^{\sigma \text{ known}} (\mu) 
 		=
@@ -395,7 +395,7 @@ So the main difference between exact and asymtotic confidence intervals is, that
 		\bar X + \frac{\sigma}{\sqrt{n}} z_{1 - \frac{\alpha}{2}}
 		\right]
 	\]
-	We have shown that the probability that the real parameter $\mu$ is in $CI_{1 - \alpha}^{\sigma \text{ known}} (\mu)$ is $1 - \alpha$ independently of the sample size $n$, so $CI_{1 - \alpha}^{\sigma \text{ known}} (\mu)$ is an exact confidence interval. 
+	We have shown that the probability that the real parameter $\mu$ is in $CI_{1 - \alpha}^{\sigma \text{ known}} (\mu)$ is $1 - \alpha$ independently of the sample size $n$, so $CI_{1 - \alpha}^{\sigma \text{ known}} (\mu)$ is an exact CI. 
 	
 	
 	\textbf{Case 2: Standard deviation $\sigma$ is unknown} \\
@@ -403,7 +403,7 @@ So the main difference between exact and asymtotic confidence intervals is, that
 	
 	From the Central Limit Theorem, we know that
 	\[
-		\frac{\sqrt{n} (\bar X - \mu)}{\sigma} \overset{n \rightarrow \infty}{\longrightarrow} \mathcal N (0, 1).
+		\frac{\sqrt{n} (\bar X - \mu)}{\sigma} \overset{n \longrightarrow \infty}{\longrightarrow} \mathcal N (0, 1).
 	\]
 	Since $\sigma$ is unknown, we need to substitute it somehow.
 	It holds 
@@ -414,9 +414,9 @@ So the main difference between exact and asymtotic confidence intervals is, that
 	
 	With Slutsky's Theorem, we can conclude that 
 	\[
-		\frac{\sqrt{n} (\bar X - \mu)}{S_n} \overset{n \rightarrow \infty}{\longrightarrow} \mathcal N (0, 1).
+		\frac{\sqrt{n} (\bar X - \mu)}{S_n} \overset{n \longrightarrow \infty}{\longrightarrow} \mathcal N (0, 1).
 	\]
-	and with that knowledge we can create a $1 - \alpha$ confidence interval similarily to case 1
+	and with that knowledge we can create a $1 - \alpha$ CI similarily to case 1
 	\[
 		CI_{1 - \alpha}^{\sigma \text{ unknown}} (\mu) 
 		=
@@ -426,7 +426,7 @@ So the main difference between exact and asymtotic confidence intervals is, that
 		\bar X + \frac{S_n}{\sqrt{n}} z_{1 - \frac{\alpha}{2}}
 		\right].
 	\]
-	This confidence interval is only asymptotic because \textcolor{red}{($\star$) Warum nur asymptotic? Warum funktioniert die einsetzung mit slutsky nur asymptotic?}
+	This CI is only asymptotic because \textcolor{red}{($\star$) Warum nur asymptotic? Warum funktioniert die einsetzung mit slutsky nur asymptotic?}
 	
 	
 	In Figure~\ref{fig:exact_vs_asymptotic}, we can see the non-coverage probability of the intervals $CI_{1 - \alpha}^{\sigma \text{ known}} (\mu) $ and $CI_{1 - \alpha}^{\sigma \text{ unknown}} (\mu) $ dependent on the sample size. In Listing~\ref{listing:exact vs asymptotic} is the code used for generating Figure~\ref{fig:exact_vs_asymptotic}. 
@@ -436,7 +436,7 @@ So the main difference between exact and asymtotic confidence intervals is, that
 	\begin{figure}[htbp]
 		\centering
 		\includegraphics[width=0.6\textwidth]{figures/exact\_vs\_asymptotic\_CI.png}
-		\caption{Non-coverage probability of $CI_{1 - \alpha}^{\sigma \text{ known}} (\mu)$ and $CI_{1 - \alpha}^{\sigma \text{ unknown}} (\mu)$ based on 1000 Monte Carlo simulations for each sample size $n=2,\ldots,100$. For each simulation, a sample from \(N(\mu,\sigma^2)\) with $\mu=10$ and $\sigma=100$ is generated, and it is recorded whether \(\mu\) is contained in the respective confidence interval.}
+		\caption{Non-coverage probability of $CI_{1 - \alpha}^{\sigma \text{ known}} (\mu)$ and $CI_{1 - \alpha}^{\sigma \text{ unknown}} (\mu)$ based on 1000 Monte Carlo simulations for each sample size $n=2,\ldots,100$. For each simulation, a sample from \(N(\mu,\sigma^2)\) with $\mu=10$ and $\sigma=100$ is generated, and it is recorded whether \(\mu\) is contained in the respective CI.}
 		\label{fig:exact_vs_asymptotic}
 	\end{figure}
 		
