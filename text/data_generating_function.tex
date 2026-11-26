@@ -1,4 +1,4 @@
-\chapter{Data Generating Function} 
+\chapter{Data Generating Functions} 
 
 The idea of a data generating function comes from \cite{Lindqvist2025simulated}.
 
@@ -181,9 +181,9 @@ To understand the concept of DGF, we will look at the Examples~\ref{example: DGF
 
 
 
-\section{Construction of CI using DGF}
+\section{Construction of Confidence Intervals using Data Generating Functions}
 
-\subsection{Constructing a CB}
+\subsection{Constructing a Confidence Bound}
 
 \cite{Lindqvist2025simulated} presents Theorem~1 in his paper, which provides a method for constructing an upper CB for the parameter $\theta$ based on a DGF.
 \begin{theorem}\label{theorem:dgf-upper bound}
@@ -444,7 +444,7 @@ The proof works in the same way as the proof of Theorem~\ref{theorem:dgf-upper b
 \end{proof}
 
 
-\subsection{Constructing a CI}
+\subsection{Constructing a Confidence Interval}
 
 Under the additional assumption that the DGF is strictly increasing in $\theta$,
 the values of $\underline \theta (\mathbf u, t)$ and $\bar \theta (\mathbf u, t)$ from Theorem~\ref{theorem:dgf-upper bound} and
@@ -964,7 +964,7 @@ By Corollary~\ref{corollary:dgf-lower bound}, for an observed value \(T=t\), the
 
 
 
-\subsection{Example: Type I Censored Exponentially Distributed Lifetimes}
+\subsection{Example: Type-I Censored Exponentially Distributed Lifetimes}
 \label{section:Type I Censored Exponentially Distributed Lifetimes}
 
 The following example is discussed in Section 5 in~\cite{Lindqvist2025simulated}.
@@ -1444,8 +1444,7 @@ These discarded draws tend to produce larger values of $\theta$, because in this
 
 
 
-
-\section{Construction of CI using DGF and Monte Carlo}
+\section{Monte Carlo Construction of Confidence Intervals Using the Data Generating Function}
 
 \cite{Lindqvist2025simulated} describe with Theorem~2 and Corollary~3 and 4 methods to find CBs and a CI using a Monte Carlo simulation. The advantage over the methods presented in Theorem~\ref{theorem:dgf-upper bound} and Corollary~\ref{corollary:dgf-lower bound} and~\ref{corollary:Corollary 2 Lindqvist} is that we do not need to know the distribution of $\bar \theta$ and $\underline \theta$ and do not need to find the functions $a$ and $b$.
 
@@ -1596,7 +1595,7 @@ These discarded draws tend to produce larger values of $\theta$, because in this
 
 
 
-\section{DGF for Hybrid censoring}
+\section{Data Generating Function for Hybrid censoring}
 % see Section 7 in Lindqvist
 
 In Sections~\ref{section:sundberg} and \ref{section:Type I Censored Exponentially Distributed Lifetimes}, we consider Type-I censored exponential lifetimes and construct CIs for the MLE of the rate parameter \(\theta\in\Theta=(0,\infty)\).
@@ -1604,7 +1603,7 @@ In Sections~\ref{section:sundberg} and \ref{section:Type I Censored Exponentiall
 In this section, we will use a hybrid censoring scheme instead. Just as in Section~\ref{section:Type I Censored Exponentially Distributed Lifetimes}, we will construct the DGF for the MLE $\hat \theta$ and use it with Theorem~\ref{theorem:dgf-upper bound} and~\ref{theorem:lindqvist_monte_carlo} to obtain CIs.
 
 
-\subsection{Example: Hybrid Type-I censored Exponentially Distributed Lifetimes}
+\subsection{Example: Hybrid Type-I Censored Exponentially Distributed Lifetimes}
 \label{section:hybrid Type-I}
 
 
@@ -1699,7 +1698,7 @@ Similarly to Section~\ref{section:Type I Censored Exponentially Distributed Life
 \end{align*}
 
 
-\subsection{Example: Hybrid Type-II censored Exponentially Distributed Lifetimes}
+\subsection{Example: Hybrid Type-II Censored Exponentially Distributed Lifetimes}
 
 For a hybrid Type-II censoring scheme, we set 
 \[
@@ -1872,7 +1871,7 @@ In Table~\ref{tab:runtime-hybrid}, one can see that the running time is much sma
 
 \newpage
 
-\section{CIs for the Binomial Distribution: Binomial Inversion}
+\section{Confidence Intervals for the Binomial Distribution: Binomial Inversion}
 \textcolor{red}{($\star$) was mit diesem Section machen? passt nicht ganz in die DGF Section}
 
 Let $N \sim \text{Bin}(n, p)$ with known $n \in \mathbb{N}$ and unknown $p \in [0, 1]$.
