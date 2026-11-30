@@ -21,9 +21,24 @@
 \usepackage{microtype}
 \usepackage{dsfont} % for mathds{1}
 \usepackage{longtable} % for notation table
+\usepackage{array}
 
 
 \usepackage{tabularx}
-\usepackage{array}
 \usepackage[margin=1.5cm]{geometry}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+	language=Python,
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{blue},
+	commentstyle=\color{gray},
+	stringstyle=\color{red},
+	columns=fullflexible,
+	keepspaces=true,
+	showstringspaces=false
+}

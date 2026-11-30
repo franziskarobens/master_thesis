@@ -1,13 +1,104 @@
-\chapter{Comparison of Confidence Interval Methods}
+\chapter{Comparison of Confidence Interval Methods} \label{section:conclusion}
 
 
-\textcolor{red}{($\star$) 
+In this chapter, we compare the different methods for deriving a CI for exponentially distributed Type-I censored data discussed in
+this thesis with respect to three criteria:
 \begin{itemize}
-	\item Hier Laufzeiten vergleichen
-	\item Vermutung: Monte Carlo DGF wird sehr lange dauern aufgrund der Simulation
-	\item ist das überhaupt praktikabel DGF simulation? braucht man dafür micht $\theta$?
+	\item non-coverage probability,
+	\item mean computation time per confidence interval and
+	\item mean width of the confidence interval.
 \end{itemize}
-}
+We consider the following methods:
+\begin{itemize}
+	\item $C1^{\text{Type-I}}_{1-\alpha}$ and $C1^{\text{Type-II}}_{1-\alpha}$
+	\item $C2^{\text{Type-I}}_{1-\alpha}$ and $C2^{\text{Type-II}}_{1-\alpha}$
+	\item $C3^{\text{Type-I}}_{1-\alpha}$ and $C3^{\text{Type-II}}_{1-\alpha}$
+	\item $C4^{\text{Type-I}}_{1-\alpha}$ and $C4^{\text{Type-II}}_{1-\alpha}$
+	\item $C5_{1-\alpha}$
+	\item $C6_{1-\alpha}$
+	\item $C7_{1-\alpha}$
+	\item the Monte Carlo method of Lindqvist (Theorem~\ref{theorem:lindqvist_monte_carlo})
+	with a small simulation size:
+	\begin{itemize}
+		\item for $\alpha = 0.1$: $k = 5$, $m = 99$,
+		\item for $\alpha = 0.01$: $k = 1$, $m = 199$,
+	\end{itemize}
+	\item the Monte Carlo method of Lindqvist (Theorem~\ref{theorem:lindqvist_monte_carlo})
+	with a great simulation size:
+	\begin{itemize}
+		\item for $\alpha = 0.1$: $k = 50$, $m = 999$,
+		\item for $\alpha = 0.01$: $k = 5$, $m = 999$.
+	\end{itemize}
+\end{itemize}
+
+For this, we perform a simulation study, which is implemented in
+\texttt{comparison.py}. For each method, we simulate $n_{\text{sim}} = 3000$
+CIs and record their coverage, width, and computation time. For the following discussion, we use the parameters $\theta = 1$, $\alpha = 0.1$, $\nu = 1$. There are also the same kind of plots for $\nu \in \{0.5, 2\}$ which can be seen in the Appendix in Figure~\ref{label} - \ref{label} 
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}[b]{0.9\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figures/comparison/n_vs_ms_per_ci_nonlogy.png_theta1p0_nu1_alpha0p1_nsim3000.png}
+		\caption{Linear scale}
+		\label{fig:comparison time non log nu1}
+	\end{subfigure}
+	
+	\vspace{1em}
+	
+	\begin{subfigure}[b]{0.9\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figures/comparison/n_vs_ms_per_ci_logy.png_theta1p0_nu1_alpha0p1_nsim3000.png}
+		\caption{Logarithmic scale}
+		\label{fig:comparison time log nu1}
+	\end{subfigure}
+	\caption{Mean computation time per CI (in milliseconds) against the sample size $n$ for all methods}
+	\label{fig:comparison time nu1}
+\end{figure}
 
 
-\chapter{Conclusion}
+
+
+In Figure~\ref{fig:comparison time non log nu1}, we see that the intervals derived with
+Theorem~\ref{theorem:lindqvist_monte_carlo} require by far the most computation
+time. The Monte Carlo interval with great simulation size takes the longest, but the Monte Carlo interval with small simulation size also takes
+significantly more time than the pivoting methods of~\cite{Sundberg2001}. This is
+expected, since the Monte Carlo method has to simulate the random vector
+$\mathbf U$ a total of $m$ times. Figure~\ref{fig:comparison time log nu1} shows the
+computation time against $n$ on a logarithmic scale. We can see that the great simulation size 
+takes about a $1000$ times as long as the pivoting methods, and its computation
+time increases more strongly with the sample size $n$. The Monte Carlo interval with small simulation size takes
+about $100$ times as long as the most pivoting methods.
+
+The methods can be divided into several groups with respect to their computation time. In decreasing order of computation time, these are
+\begin{itemize}
+	\item the Monte Carlo methods of Lindqvist (also with the smaller values of $k$
+	and $m$), which are very time-consuming,
+	\item $C3^{\text{Type-I}}_{1-\alpha}$ and $C4^{\text{Type-I}}_{1-\alpha}$, which
+	need more time because the corresponding inequalities have to be solved
+	numerically,
+	\item $C1^{\text{Type-I}}_{1-\alpha}$ and $C2^{\text{Type-I}}_{1-\alpha}$,
+	\item all remaining methods, which are based on pivoting with quantiles from
+	the \texttt{scipy.stats} library,
+	\item $C6_{1-\alpha}$ and $C7_{1-\alpha}$. These are also pivoting approaches
+	and are the fastest, because their quantiles are computed more efficiently in
+	our implementation. Calling \texttt{gammaincinv} causes less Python overhead
+	than calling \texttt{norm.ppf}.
+\end{itemize}
+
+%There is a peak simulation time for the Monte Carlo interval with great simulation size at about $n = 45$. This is caused by an error in the simulation and can be disregarded.
+
+
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{figures/comparison/n_vs_mean_width.png_theta1p0_nu1_alpha0p1_nsim3000.png}
+	\caption{Mean width of the CI against the sample size $n$ for all methods}
+	\label{fig:comparison width nu1}
+\end{figure}
+
+
+The interval width is very similar for all methods with ausnahme von $C2^{\text{Type-I}}_{1-\alpha}$ and $C2^{\text{Type-II}}_{1-\alpha}$. We already discussed that  
+
+
+

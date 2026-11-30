@@ -1,4 +1,4 @@
-\chapter{Data Generating Functions} 
+\chapter{Data Generating Functions} \label{section:data generating function}
 
 The idea of a data generating function comes from \cite{Lindqvist2025simulated}.
 
@@ -449,7 +449,7 @@ The proof works in the same way as the proof of Theorem~\ref{theorem:dgf-upper b
 Under the additional assumption that the DGF is strictly increasing in $\theta$,
 the values of $\underline \theta (\mathbf u, t)$ and $\bar \theta (\mathbf u, t)$ from Theorem~\ref{theorem:dgf-upper bound} and
 Corollary~\ref{corollary:dgf-lower bound} are the same, and the confidence
-niveau holds with equality, what is summarized in the following corollary.
+level holds with equality, what is summarized in the following corollary.
 
 \begin{corollary} \label{corollary:Corollary 2 Lindqvist}
 	Let $\tau(\mathbf u, \theta)$ be strictly increasing as a function of $\theta$. 
@@ -1288,7 +1288,7 @@ This corresponds to case C of \eqref{dgf for exp with cases}, and therefore
 For all other cases. i. e. where $\tau$ has jumps and $t \in \left( 0, \frac{1}{2c} \right] \cup \left( \frac{1}{c} \cdot \frac{u_{2:2}}{u_{1:2} + u_{2:2}}, \frac{2}{c} \cdot \frac{u_{2:2}}{u_{1:2} + u_{2:2}} \right]$, the equation $\tau(\mathbf u, \theta) = t$ has no solution. 
 
 
-\textcolor{red}{($\star$) Fiducial distribution????}
+%\textcolor{red}{($\star$) Fiducial distribution????}
 
 So the solution for the equation $\tau (\mathbf u, \theta) = t$ is given by
 \begin{align} \label{solution for all cases}
@@ -1341,7 +1341,7 @@ They only differ in the point $t = 0$.
 \end{figure}
 
 
-\textcolor{red}{($\star$) andere herangehensweise:}
+%\textcolor{red}{($\star$) andere herangehensweise:}
 
 In the following, we consider a more concrete example. Let $c = 1$ be given and suppose we observe $X_1 = 0.5$, while $X_2$ is censored.
 In this case, $R = 1$ and $TTT = 0.5 + 1 = 1.5$, and therefore we observe $T = 2/3$.
@@ -1421,15 +1421,15 @@ Moreover,
 	\bar{\theta}_{\text{fid}}(\mathbf{U},2/3)
 	\sim \mathrm{Exp}\left(\frac{2}{3}\right).
 \end{equation}
-The exact calculations leading to these results are provided in the Appendix (see \textcolor{red}{(\(\star\)) [insert reference to the relevant calculations]}).
+The exact calculations leading to these results are provided in the Appendix~\ref{appendix:distns}.
 
-In Section 6 of~\cite{Lindqvist2025simulated}, those two methods for retrieving a solution for $\theta$ are compared. The simulation study is replicated in Listing~\ref{listing:lindqvist section 6.R} and the theoretical density is added to the plot. The results of Listing~\ref{listing:lindqvist section 6.R} are shown in Figure~\ref{fig:lindqvist Figure 2}. One can see that the theoretical densities from~\eqref{theta full distn} and~\eqref{theta fid distn} approximately match the simulation.
+In Section 6 of~\cite{Lindqvist2025simulated}, those two methods for retrieving a solution for $\theta$ are compared. The simulation study is replicated in \texttt{Lindqvist/lindqvist\_section\_6.R} and the theoretical density is added to the plot. The results are shown in Figure~\ref{fig:lindqvist Figure 2}. One can see that the theoretical densities from~\eqref{theta full distn} and~\eqref{theta fid distn} approximately match the simulation.
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=\textwidth]{figures/lindqvist/lindqvist Figure 2.png}
 	\caption[Histograms of $\bar\theta_{\text{full}}$ and $\hat\theta_{\text{fid}}$ for $n = 2$ censored observations]{%
-		Histograms of two estimators of the parameter $\theta$, based on $n_{\text{sim}} = $ 100\,000 simulated pairs $U_1, U_2 \sim \text{Exp}(1)$ (see Listing~\ref{listing:lindqvist section 6.R}).
+		Histograms of two estimators of the parameter $\theta$, based on $n_{\text{sim}} = $ 100\,000 simulated pairs $U_1, U_2 \sim \text{Exp}(1)$ (see \texttt{Lindqvist/lindqvist\_section\_6.R}).
 		\emph{Left:} the estimator $\bar\theta_{\text{full}}(\mathbf{u}, 2/3)$ from~\eqref{full theta}, together with its theoretical density from~\eqref{theta full distn}.
 		\emph{Right:} the fiducial estimator $\hat\theta_{\text{fid}}(\mathbf{u}, 2/3)$ from~\eqref{fiducial theta}, together with the density of the $\text{Exp}\!\left(3 / 2\right)$ distribution.}
 		\label{fig:lindqvist Figure 2}
@@ -1490,7 +1490,7 @@ These discarded draws tend to produce larger values of $\theta$, because in this
 	\[
 		\theta \in \{ \vartheta \in \Theta : \tau (\mathbf u, \vartheta) \leq T \}
 	\]
-	and since $\theta$ is an element of this set, it is also samller than its supremum which is exactly $\bar \theta (\mathbf u, T)$
+	and since $\theta$ is an element of this set, it is also smaller or equal to its supremum which is exactly $\bar \theta (\mathbf u, T)$
 	\[
 		\theta
 		\leq
@@ -1768,7 +1768,7 @@ Note that in Figures~\ref{fig:DGF for hybrid I} and~\ref{fig:DGF for hybrid II},
 		\caption{Hybrid Type-II censoring}
 		\label{fig:DGF for hybrid II}
 	\end{subfigure}
-	\caption{DGF of hybrid censored $X_1, \ldots , X_6 \sim \mathrm{Exp}(\theta)$ with $r = 3$ and $c = 1$ (used \texttt{Sundberg/hybrid\_censoring.py} to generate plots)}
+	\caption{DGF of hybrid censored $X_1, \ldots , X_6 \sim \mathrm{Exp}(\theta)$ with $r = 3$ and $c = 1$ (used \texttt{Lindqvist/plot\_dgf\_mle.py} with \texttt{scheme="hybrid1"} and \texttt{scheme="hybrid2"} to generate plots)}
 	\label{fig:DGF for hybrid}
 \end{figure}
 
@@ -1814,16 +1814,16 @@ In Table~\ref{tab:runtime-hybrid}, one can see that the running time is much sma
 		\toprule
 		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
 		\midrule
-		Hybrid Type-I  & 0.5 & 0.9043 & 0.9039 & 0.9005 \\
-		& 1   & 0.9055 & 0.9004 & 0.9006 \\
-		& 2   & 0.9061 & 0.9001 & 0.9006 \\
+		Hybrid Type-I  & $0.5$ & $0.9043$ & $0.9039$ & $0.9005$ \\
+		& $1$   & $0.9055$ & $0.9004$ & $0.9006$ \\
+		& $2$   & $0.9061$ & $0.9001$ & $0.9006$ \\
 		\addlinespace
-		Hybrid Type-II & 0.5 & 0.9038 & 0.8999 & 0.9007 \\
-		& 1   & 0.9052 & 0.9016 & 0.8981 \\
-		& 2   & 0.9001 & 0.9032 & 0.9012 \\
+		Hybrid Type-II & $0.5$ & $0.9038$ & $0.8999$ & $0.9007$ \\
+		& $1$   & $0.9052$ & $0.9016$ & $0.8981$ \\
+		& $2$   & $0.9001$ & $0.9032$ & $0.9012$ \\
 		\bottomrule
 	\end{tabular}
-	\captionof{table}{Empirical coverage of the CI (nominal level $0.9$), $m = 99$, $k = 5$, $r = n/2$, 10\,000 simulation runs.}
+	\captionof{table}{Empirical coverage of the CI (nominal level $0.9$), $m = 99$, $k = 5$, $\theta = 1$, $r = n/2$, $c = \nu \theta$, $10\,000$ simulation runs.}
 	\label{tab:coverage-hybrid}
 \end{center}
 
@@ -1835,16 +1835,16 @@ In Table~\ref{tab:runtime-hybrid}, one can see that the running time is much sma
 		\toprule
 		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
 		\midrule
-		Hybrid Type-I  & 0.5 & 1.270 & 0.770 & 0.540 \\
-		& 1   & 1.177 & 0.700 & 0.486 \\
-		& 2   & 1.176 & 0.700 & 0.486 \\
+		Hybrid Type-I  & $0.5$ & $1.270$ & $0.770$ & $0.540$ \\
+		& $1$   & $1.177$ & $0.700$ & $0.486$ \\
+		& $2$   & $1.176$ & $0.700$ & $0.486$ \\
 		\addlinespace
-		Hybrid Type-II & 0.5 & 1.137 & 0.696 & 0.485 \\
-		& 1   & 0.974 & 0.605 & 0.426 \\
-		& 2   & 0.839 & 0.519 & 0.364 \\
+		Hybrid Type-II & $0.5$ & $1.137$ & $0.696$ & $0.485$ \\
+		& $1$   & $0.974$ & $0.605$ & $0.426$ \\
+		& $2$   & $0.839$ & $0.519$ & $0.364$ \\
 		\bottomrule
 	\end{tabular}
-	\captionof{table}{Mean width of the CI, $m = 99$, $k = 5$, $r = n/2$, 10\,000 simulation runs.}
+	\captionof{table}{Mean width of the CI, $m = 99$, $k = 5$, $\theta = 1$, $r = n/2$, $c = \nu \theta$, $10\,000$ simulation runs.}
 	\label{tab:width-hybrid}
 \end{center}
 
@@ -1856,18 +1856,85 @@ In Table~\ref{tab:runtime-hybrid}, one can see that the running time is much sma
 		\toprule
 		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
 		\midrule
-		Hybrid Type-I  & 0.5 & 1.58 & 3.11 & 5.64  \\
-		& 1   & 2.26 & 5.30 & 11.70 \\
-		& 2   & 2.38 & 5.38 & 14.58 \\
+		Hybrid Type-I  & $0.5$ & $1.58$ & $3.11$ & $5.64$  \\
+		& $1$   & $2.26$ & $5.30$ & $11.70$ \\
+		& $2$   & $2.38$ & $5.38$ & $14.58$ \\
 		\addlinespace
-		Hybrid Type-II & 0.5 & 1.00 & 0.93 & 0.72 \\
-		& 1   & 1.79 & 2.87 & 4.40 \\
-		& 2   & 2.98 & 4.16 & 9.77 \\
+		Hybrid Type-II & $0.5$ & $1.00$ & $0.93$ & $0.72$ \\
+		& $1$   & $1.79$ & $2.87$ & $4.40$ \\
+		& $2$   & $2.98$ & $4.16$ & $9.77$ \\
 		\bottomrule
 	\end{tabular}
-	\captionof{table}{Running time per CI (in ms), $m = 99$, $k = 5$, $r = n/2$, 10\,000 simulation runs.}
-	\label{tab:runtime-hybrid}
+	\captionof{table}{Running time per CI (in ms), $m = 99$, $k = 5$, $\theta = 1$, $r = n/2$, $c = \nu \theta$, $10\,000$ simulation runs.}
+	\label{tab:runtime-hybrid}	
 \end{center}
+
+
+\newpage
+
+\textcolor{red}{($\star$) HIER SIMULATION COVERAGE\_STUDY\_HYBRID.PY TRIGGERN UND WERTE EINTRAGEN und aus coverage\_hybrid\_n\_sim\_3000.csv lesen}
+
+\begin{center}
+	\small
+	\begin{tabular}{@{}llrrr@{}}
+		\toprule
+		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
+		\midrule
+		Hybrid Type-I  & $0.5$ & $0.9930$ & $0.9933$ & $0.9897$ \\
+		& $1$   & $0.9937$ & $0.9940$ & $0.9873$ \\
+		& $2$   & $0.9923$ & $0.9943$ & $0.9870$ \\
+		\addlinespace
+		Hybrid Type-II & $0.5$ & $0.9903$ & $0.9943$ & $0.9867$ \\
+		& $1$   & $0.9917$ & $0.9933$ & $0.9870$ \\
+		& $2$   & $0.9917$ & $0.9923$ & $0.9897$ \\
+		\bottomrule
+	\end{tabular}
+	\captionof{table}{Empirical coverage of the CI (nominal level $0.99$), $m = 999$, $k = 5$, $\theta = 1$, $r = n/2$, $c = \nu \theta$, $3\,000$ simulation runs.}
+	\label{tab:coverage-hybrid0.01}
+\end{center}
+
+\vspace{1.5em}
+
+\begin{center}
+	\small
+	\begin{tabular}{@{}llrrr@{}}
+		\toprule
+		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
+		\midrule
+		Hybrid Type-I  & $0.5$ & $1.975$ & $1.203$ & $0.840$ \\
+		& $1$   & $1.828$ & $1.094$ & $0.756$ \\
+		& $2$   & $1.826$ & $1.094$ & $0.756$ \\
+		\addlinespace
+		Hybrid Type-II & $0.5$ & $1.775$ & $1.088$ & $0.755$ \\
+		& $1$   & $1.524$ & $0.947$ & $0.663$ \\
+		& $2$   & $1.307$ & $0.808$ & $0.567$ \\
+		\bottomrule
+	\end{tabular}
+	\captionof{table}{Mean width of the CI, $m = 999$, $k = 5$, $\theta = 1$, $r = n/2$, $c = \nu \theta$, $3\,000$ simulation runs.}
+	\label{tab:width-hybrid0.01}
+\end{center}
+
+\vspace{1.5em}
+
+\begin{center}
+	\small
+	\begin{tabular}{@{}llrrr@{}}
+		\toprule
+		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
+		\midrule
+		Hybrid Type-I  & $0.5$ & $27.98$ & $52.11$ & $80.89$  \\
+		& $1$   & $43.66$ & $94.35$ & $124.13$ \\
+		& $2$   & $44.60$ & $65.90$ & $106.59$ \\
+		\addlinespace
+		Hybrid Type-II & $0.5$ & $6.96$  & $6.83$  & $7.19$   \\
+		& $1$   & $12.56$ & $20.63$ & $35.21$  \\
+		& $2$   & $20.53$ & $40.57$ & $74.68$  \\
+		\bottomrule
+	\end{tabular}
+	\captionof{table}{Running time per CI (in milliseconds), $m = 999$, $k = 5$, $\theta = 1$, $r = n/2$, $c = \nu \theta$, $3\,000$ simulation runs.}
+	\label{tab:runtime-hybrid0.01}
+\end{center}
+
 
 \newpage
 

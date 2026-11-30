@@ -176,70 +176,8 @@
 	Wieso oszillieren die Plots von Sundberg so und generell alles komisch. Beobachtungen
 	\begin{itemize}
 		\item
-		Oszillieren obwohl größere Sample Size eigentlich näher an confidence niveau bedeuten müsste. Wieos ist die non-cov prob NICHT monoton fallend?
-		\item
 		Wieso kommt Sundberg da von unten dran? Bei mir konvergiert es nur von oben
-		\item 
-		Was passiert, wenn $\nu$ anders ist? Müsste gestaucht/ gestreckt sein.
-		\item 
-		Für verschiedene Digits $\in \{50, 100, 200\}$ gibt es gar keine Unterschiede (siehe Beispiel $\nu = 0.5, \alpha = 0.1, \theta = 1$)
-		\item 
-		Für höhere $\theta$ zum Beispiel $\theta \geq 2$ ist die Wkeit dass Zensiert wird sehr hoch
-		\[
-		\mathbb{P}(X \text{ zensiert}) 
-		=
-		\mathbb{P} \left( X > c \right)
-		=
-		1 - \left( 1 - \exp(-\theta c) \right)
-		=
-		\exp(- \theta c) 
-		=
-		\exp(- \mu \theta^2)
-		\]
-		und für $\mu = 0.5$
-		\[
-		\mathbb{P}(X \text{ zensiert}) = 
-		\begin{cases}
-			0.6065307 &\text{ für } \theta = 1 \\
-			0.1353353 &\text{ für } \theta = 2 \\
-			0.01110900 &\text{ für } \theta = 3 \\
-			0 &\text{ für } \theta \geq 6
-		\end{cases}
-		\]
-		Ich dachte $c$ wird extra in Abhängigkeit von $\theta$ gewählt, damit für höhere Werte von $\theta$, die Stop-Zeit $c$ damit wächst. 
-		D. h. es kann garnicht die non-coverage prob von $\alpha$ erreicht werden, weil die effektive Stichprobengröße schon viel zu klein ist. 
-		Wie passt es damit zusammen, dass die Figures 2 - 5 von SUndberg nur von $\mu$ und und nicht von $\theta$ direkt abhängig sind? \\
-		$\implies$ Lösung: Setze $c = \nu / \theta$ sodass
-		\[
-		\mathbb{P}(X \text{ zensiert}) 
-		=
-		- \exp(-\theta c) 
-		=
-		\exp(- \nu) 
-		=
-		\begin{cases}
-			0.6065307 & \text{ für } \nu = 0.5 \\
-			0.3678794 & \text{ für } \nu = 1 \\ 
-			0.1353353 & \text{ für } \nu = 2 \\
-		\end{cases}
-		\]
 	\end{itemize}
-	\item 
-	Woher kommt die Oszillation in den Figures 2--5 von Sundberg?
-	Idee:
-	Überprüfe, ob $r = \mathbb E [R]$ das problem ist. Ist $c_l$ und $c_u$ schon oszilierend? plotte das -> $c_l$ und $c_u$ oszillieren nicht!
-	Alle ca 3 n erhöht sich n um eine ganze zahl. vielleicht liegt es daran.
-	Wir können statt $r = \mathbb E [R]$ zu nehmen auch
-	\[
-	\mathbb{P} \left( \text{non-coverage} \right)
-	=
-	\sum_{i = 0}^n \mathbb{P} \left( R = i \right) \mathbb{P} \left( \text{non-coverage} | R = i \right)
-	\]
-	benutzen. Deutlich mehr Rechenaufwand, aber überprüfe das. 
-	Für $\alpha = 0.1, \theta = 1, \nu = 0.5, Digits = 100$ kriege ich:
-	????
-	
-	TODO: Compare the results with a simulation. This is particularly useful for checking whether the theoretical calculations are correct.
 	\item 
 	Es gilt dass $c_l$ mit $n$ steigt, d.h.
 	\[

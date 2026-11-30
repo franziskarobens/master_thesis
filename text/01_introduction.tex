@@ -2,10 +2,216 @@
 \addcontentsline{toc}{chapter}{Introduction}
 
 
-\textcolor{red}{($\star$) 
-\begin{enumerate}
-	\item CIs and problem vorstellen wenn daten fehlen
-	\item Censoring schemes zeigen 
-	\item auf wichtige Paper verweisen lindqvist etc
-\end{enumerate}
-}
+Several censoring schemes are defined in \cite{cramer2025structure}, among them
+Type-I censoring, Type-II censoring, and hybrid censoring schemes that combine
+the two. An interesting question is how to draw inferences from censored data,
+for example how to construct confidence intervals based on censored data.
+
+\cite{Sundberg2001} derives seven confidence intervals for the parameter $\theta$
+of an exponential distribution under censoring. Their coverage properties are
+established theoretically for Type-II censored data, i.e., for a fixed number $r$
+of observed failures. However, \cite{Sundberg2001} proposes to use the same
+intervals for Type-I censored data. Since the constants defining the Type-II
+intervals depend only on the confidence level $\alpha$ and the number of observed
+failures $r$, the intervals can be applied to Type-I censored data by replacing
+the fixed number $r$ with the observed random number of failures $R_c$.
+
+The seven methods fall into three groups:
+\begin{itemize}
+	\item confidence intervals based on the asymptotic normality of the MLE,
+	\item likelihood-based confidence intervals,
+	\item $\chi^2$-based confidence intervals.
+\end{itemize}
+% For the first group, we additionally apply the delta method what yields alternative intervals. 
+The confidence intervals of \cite{Sundberg2001}, all have the form
+\begin{equation} \label{nice form}
+	\left[ c_l \hat \theta,  c_u \hat \theta \right]
+\end{equation}
+where $c_l, c_u > 0$ are some constants and $\hat \theta$ the MLE of the parameter $\theta$. 
+
+
+However in this thesis also the corresponding confidence intervals for the Type-I case are derived mathematically but they do not have the nice form~\eqref{nice form}. 
+We will compare those confidence intervals with Monte Carlo simulation but also find a formula for the theoretical non-coverage probability of intervals of the form \eqref{nice form}. For those confidence intervals holds
+\[
+	\mathbb{P}(\text{non-coverage})
+	=
+	\mathbb{P} (\theta \notin \text{CI})
+	=
+	1 - F^{\hat \theta} \left( \frac{\theta}{c_l} \right) + F^{\hat \theta} \left( \frac{\theta}{c_u} \right).
+\]
+where $F^{\hat \theta}$ is the CDF of the MLE. This can be numerically approximated by \texttt{CensoPy}, a Python librariy introduced in~\cite{Cramer2026a}. 
+We will observe, that the non-coverage probability oscillates in $n$, i. e. a confidence interval based on $n$ observations is not necessarily better than a confidence interval based on $n-1$ observations. 
+This is counterintuitive because we would expect, that the non-coverage probability decreases as the sample size grows. The reason for that is the discreteness of the number of observed observations $R_c$ in Type-I censoring.
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\textwidth]{figures/introduction/oscillation}
+	\caption{Number of uncensored observations $r$ vs. non-coverage probability of the confidence interval $C1^{\text{Type-I}}_{1 - \alpha}$ introduced in Section~\ref{section:C1}. Used $n_{\text{sim}} = 100\,000$ Monte Carlo simulations for every value for $r \in \{4, \ldots , 50\}$ to derive the non-coverage probability.}
+\end{figure}
+
+% Data Generating function
+\cite{Lindqvist2025simulated} introduce the data generating function (DGF). Let
+$T$ be a target statistic, for example the MLE $\hat\theta$. A DGF is a function
+$\tau$ of the parameter $\theta$ and a random variable $\mathbf U$ whose
+distribution does not depend on $\theta$, such that
+\[
+T \overset{d}{=} \tau(\mathbf U, \theta).
+\]
+
+With the DGF it is possible to derive lower or upper confidence bounds, see
+Theorem~\ref{theorem:dgf-upper bound} and
+Corollary~\ref{corollary:dgf-lower bound}. For an upper confidence bound, the method works as follows. For
+fixed $t$ and $\mathbf U$, define
+\[
+\bar\theta(\mathbf U, t) = \sup\{\theta : \tau(\mathbf U, \theta) \leq t\},
+\]
+which is a random variable whose distribution does not depend on the unknown
+$\theta$. Concretely, $\bar\theta(\mathbf U, t)$ is the largest parameter value that is still compatible with the observed value $t$.
+One then looks for a left-continuous function $a$ such that
+\begin{equation} \label{a introduction}
+\mathbb P\bigl(\bar\theta(\mathbf U, t) \geq a(t)\bigr) \leq \alpha
+\end{equation}
+for all $t$.
+Roughly speaking, $a(t)$ is a $(1-\alpha)$-quantile of $\bar\theta(\mathbf U, t)$.
+Theorem~\ref{theorem:dgf-upper bound} then states that $a(T)$ is an upper
+$(1-\alpha)$-confidence bound for $\theta$, where $T$ is the observed value of the target statistic.
+
+An analogous result holds for lower confidence bounds. Conversely, one considers
+the smallest parameter value that is still compatible with the observed value $t$,
+\[
+\underline\theta(\mathbf U, t) = \inf\{\theta : \tau(\mathbf U, \theta) \geq t\},
+\]
+and looks for a right-continuous function $b$ such that
+\begin{equation} \label{b introduction}
+	\mathbb P\bigl(\underline\theta(\mathbf U, t) \leq b(t)\bigr) \leq \alpha
+\end{equation}
+for all $t$.
+Then $b(T)$ is a lower $(1-\alpha)$ confidence bound for $\theta$, i.e.,
+$\mathbb P(\theta \leq b(T)) \leq \alpha$.
+
+If the DGF $\tau(\mathbf u, \theta)$ is strictly increasing as a function of
+$\theta$, it holds $\underline\theta(\mathbf u, t) = \bar\theta(\mathbf u, t)$ for all
+$\mathbf u$ and $t$. In this case $\bar\theta(\mathbf u, t)$ is simply the unique
+solution $\theta$ of the equation $\tau(\mathbf u, \theta) = t$. If in addition
+$\bar\theta(\mathbf U, t)$ has a continuous distribution, the functions $a$ and $b$
+can be chosen such that equality holds in~\eqref{a introduction} and \eqref{b introduction} and
+\[
+\mathbb P\bigl(\theta \geq a(T)\bigr)
+= \mathbb P\bigl(\theta \leq b(T)\bigr) = \alpha .
+\]
+Then $a(T)$ and $b(T)$ are \emph{exact} upper and lower confidence bounds, that
+is, their coverage probability equals $1-\alpha$ and not only at least
+$1-\alpha$. A two-sided confidence interval is obtained by combining a lower and
+an upper bound, each with level $\alpha/2$.
+
+One disadvantage of this method is that the functions $a$ and $b$ require the
+distribution of $\bar\theta(\mathbf U, t)$ and $\underline\theta(\mathbf U, t)$,
+which is in general not available in closed form, even though the distribution
+of $\mathbf U$ itself is known and can be simulated.
+
+To address this difficulty, we use a Monte Carlo approach, in which the
+quantile $a(t)$ is replaced by an order statistic of simulated values.
+%Let $\mathbf U_1, \dots, \mathbf U_m$ be independent random variables with the
+%same distribution as $\mathbf U$. For fixed $t$, let
+%$\bar\theta_{1:m} \le \dots \le \bar\theta_{m:m}$ be the ordered values of
+%$\bar\theta(\mathbf U_j, t)$, and let
+%$\underline\theta_{1:m} \le \dots \le \underline\theta_{m:m}$ be the ordered
+%values of $\underline\theta(\mathbf U_j, t)$, $j \in \{1, \dots, m\}$.
+%Under the preconditions of Theorem~\ref{theorem:dgf-upper bound}, the following
+%statements hold for every $k \in \{1, \dots, \lfloor (m+1)/2 \rfloor\}$
+%(see \cite{Lindqvist2025simulated}):
+%\begin{enumerate}[label=(\alph*)]
+%	\item $\bar\theta_{(m-k+1):m}$ is a (possibly conservative) exact upper
+%	$\bigl(1 - \tfrac{k}{m+1}\bigr)$ confidence bound for $\theta$.
+%	\item $\underline\theta_{k:m}$ is a (possibly conservative) exact lower
+%	$\bigl(1 - \tfrac{k}{m+1}\bigr)$ confidence bound for $\theta$.
+%	\item If $\tau(\mathbf u, \theta)$ is strictly increasing in $\theta$, then
+%	$\bigl[\bar\theta_{k:m},\, \bar\theta_{(m-k+1):m}\bigr]$ is an exact
+%	$\bigl(1 - \tfrac{2k}{m+1}\bigr)$ confidence interval for $\theta$.
+%\end{enumerate}
+%In practice, $t$ is set to the observed value of the statistic $T$, and a
+%confidence interval of level $1-\alpha$ is obtained by choosing $m$ and $k$ such
+%that $2k/(m+1) = \alpha$. For example, $\alpha = 0.1$ and $m = 999$ give
+%$k = 50$. The coverage statements hold with respect to the joint randomness of
+%the data and the simulation, so the simulation error does not invalidate the
+%confidence level; it only affects the length of the interval.
+
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{figures/lindqvist/figure1auslindqvist.pdf}
+	\caption{DGF as a function of \(\theta\) for fixed \(\mathbf U\), based on the MLE for Type-I censored exponential data with sample size \(n=2\)}
+\end{figure}
+
+Type-I censored exponentially distributed random variables deliver a DGF for the MLE of the rate parameter $\theta$, which is monotone strictly increasing because it is a piecewise linear function with jumps at $U_i / c$. 
+
+There are two ways to deal with the equation $\tau(\mathbf u, \theta) = t$, where
+$t$ is the observed value of $T$.
+\begin{itemize}
+	\item Consider only those simulated $\mathbf u$ for which a solution exists,
+	i.e., there is a $\theta$ with $\tau(\mathbf u, \theta) = t$.
+	\item Otherwise, $t$ lies in a jump of $\tau(\mathbf u, \cdot)$. In this case,
+	we use the generalized inverse and set $\theta = u_i / c$, where $u_i$ is
+	the component of $\mathbf u$ belonging to the gap that contains $t$.
+\end{itemize}
+
+% data generating function on hybrid data
+The DGF of hybrid censored data is composed of the DGFs of Type-I and
+Type-II censored data. It is defined piecewise, and the DGF in charge changes at
+$\theta = U_{r:n} / c$, where $U_{r:n}$ denotes the $r$-th order statistic of
+$U_1, \dots, U_n$.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[page=3, width=\textwidth]{figures/lindqvist/hybrid_DGF_of_MLE/hybrid1_n6_theta1_r3_c1}
+		\caption{Hybrid Type-I censoring}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[page=2, width=\textwidth]{figures/lindqvist/hybrid_DGF_of_MLE/hybrid2_n6_theta1_r3_c1}
+		\caption{Hybrid Type-II censoring}
+	\end{subfigure}
+	\caption{DGF of the MLE for hybrid censored data $X_1, \ldots, X_6 \sim
+		\mathrm{Exp}(\theta)$ with $r = 3$ and $c = 1$.}
+	\label{fig:hybrid DGF}
+\end{figure}
+
+These DGFs are also strictly increasing in $\theta$. Hence, if
+$\bar\theta(\mathbf U, t)$ has a continuous distribution, we obtain an exact confidence interval.
+
+
+	
+% Durchfuehrung von den  	
+	
+We will proceed as follows.
+
+Chapter~\ref{section:Preliminaries} introduces the basic concepts used in the thesis. It explains confidence intervals and the difference between exact and asymptotic confidence intervals. It also defines censored data and describes Type-I, Type-II, hybrid Type-I, and hybrid Type-II censoring schemes.
+
+Chapter~\ref{section:sundberg} presents seven confidence interval methods, denoted by C1--C7, for exponentially distributed Type-II censored data, following \cite{Sundberg2001}. We also derive a confidence interval for Type-I censored data. 
+We then compare the Type-I and Type-II versions of the confidence intervals using Type-I censored data. For the Type-II methods, we can use the observed number of failures, $R_c$, in place of $r$.
+Next, we compare the methods in terms of their non-coverage probabilities. We derive a formula for the theoretical non-coverage probability and use CensoPy \cite{Cramer2026a} to calculate it.
+
+Chapter~\ref{section:data generating function} introduces the DGF, following \cite{Lindqvist2025simulated}, and gives basic examples. We then use the DGF to construct confidence intervals, first theoretically and then with a Monte Carlo approach. We will specifically look at exponentially distributed data which is censored also look at hybrid censoring schemes.
+
+Lastly, in Chapter~\ref{section:conclusion} the methods of~\cite{Sundberg2001}
+and \cite{Lindqvist2025simulated} are compared with respect to the criteria
+\begin{itemize}
+	\item non-coverage probability,
+	\item mean computation time per confidence interval and
+	\item mean width of the confidence interval.
+\end{itemize}
+
+The most important code used to create plots and performing studies is provided in Chapter~\ref{section:code}. The
+full repository is available on GitHub at
+
+\url{https://github.com/franziskarobens/confidence-intervals-based-on-censored-data}
+
+or can be obtained by contacting Franziska
+Robens\footnote{\texttt{franziska.robens@rwth-aachen.de}} or Prof.\ Dr.\ Erhard
+Cramer\footnote{\texttt{erhard.cramer@rwth-aachen.de}}.
+

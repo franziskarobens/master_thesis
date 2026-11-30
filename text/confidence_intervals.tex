@@ -1,4 +1,4 @@
-\chapter{Preliminaries}
+\chapter{Preliminaries} \label{section:Preliminaries}
 
 \section{Confidence Intervals}
 
@@ -104,8 +104,21 @@ For example, if $\theta$ denotes the rate parameter of an exponential distributi
 		\right].
 	\]
 	
+	This method is called pivoting. The random variable
+	\[
+	Q(\mathbf X, \lambda) = 2\lambda\sum_{i=1}^n X_i
+	\]
+	is called a pivot. It depends on both the data
+	$\mathbf X$ and the unknown parameter $\lambda$, but its distribution
+	$\chi^2_{2n}$ is known and does not depend on $\lambda$. Because the
+	distribution of the pivot is free of $\lambda$, we can determine a quantile
+	$\chi^2_{2n,1-\alpha}$ such that
+	$\mathbb P\bigl(Q(\mathbf X,\lambda)\le\chi^2_{2n,1-\alpha}\bigr)=1-\alpha$
+	for every $\lambda$. The inequality inside the probability is then solved for the parameter, which turns a statement about the data into a
+	statement about $\lambda$.
+	We will see more instances of pivoting in Chapter~\ref{section:sundberg}.
 	
-	Now, we set $\alpha = 0.05, n = 100$ and $\lambda = 2$. We can generate a random realisation of the sum
+	If we fix $\alpha = 0.05, n = 100$ and $\lambda = 2$. We can generate a random realisation of the sum
 	\(
 	\sum_{i=1}^{100} X_i
 	\)
@@ -142,9 +155,9 @@ For example, if $\theta$ denotes the rate parameter of an exponential distributi
 	
 	The confidence level of the procedure is $1-\alpha=0.95$. This means that, if we repeatedly generate new samples and construct a CI in the same way, we expect approximately $95\%$ of the resulting intervals to contain the true parameter value $\lambda=2$.
 	
-	We can illustrate this using a simulation. In Listing~\ref{listing:tbd} \textcolor{red}{($\star$) file: conf\_interval\_exp\_distn.R}, we construct $n_{\text{sim}}=100\,000$ confidence bounds, each based on a different realisation $\mathbf X$ of the sample. For each CB, we check whether the true parameter value $\lambda=2$ is smaller than or equal to the upper CB.
+	We can illustrate this using a simulation. In the code of the file \texttt{basics\_CIs/conf\_interval\_exp\_distn.R}, we construct $n_{\text{sim}}=100\,000$ confidence bounds, each based on a different realisation $\mathbf X$ of the sample. For each CB, we check whether the true parameter value $\lambda=2$ is smaller than or equal to the upper CB.
 	
-	The simulation shows that $94\,908$ out of $100\,000$ CB are larger than or equal to $\lambda=2$. Thus
+	The simulation shows that $94\,908$ out of $100\,000$ CBs are larger than or equal to $\lambda=2$. Thus
 	\(
 	94.908\%
 	\)
@@ -161,7 +174,7 @@ For example, if $\theta$ denotes the rate parameter of an exponential distributi
 If we want to bound the parameter $\theta$ from both sides, we can combine a lower and an upper CB. While a one-sided CI gives a bound for the parameter in one direction, a general CI gives both a lower and an upper limit.
 
 \begin{definition}[CI]
-	Let $\mathbf X = (X_1, \dots, X_n)$ be a random sample with a distribution depending on an unknown parameter $\theta \in \Theta$. A CI (CI) for $\theta$ at confidence level $1-\alpha$, where $\alpha \in (0,1)$, is an interval
+	Let $\mathbf X = (X_1, \dots, X_n)$ be a random sample with a distribution depending on an unknown parameter $\theta \in \Theta$. A confidence interval (CI) for $\theta$ at confidence level $1-\alpha$, where $\alpha \in (0,1)$, is an interval
 	\[
 	CI = [L(\mathbf X), U(\mathbf X)],
 	\]
@@ -188,14 +201,14 @@ For the scenario from Example~\ref{example:one sided CI}, we can also construct 
 Again, we use the fact that $2\lambda\sum_{i=1}^n X_i$ is chi squared distributed as we saw in \eqref{chi squared distributed}
 Therefore,
 \begin{align*}
-	\mathbb{P}\left(
+	&\mathbb{P}\left(
 	\chi^2_{2n,\frac{\alpha}{2}}
 	\leq
 	2\lambda\sum_{i=1}^n X_i
 	\leq
 	\chi^2_{2n,1-\frac{\alpha}{2}}
-	\right)
-	&=
+	\right) \\
+	=&
 	\mathbb{P}\left(
 	2\lambda\sum_{i=1}^n X_i
 	\leq
@@ -208,10 +221,10 @@ Therefore,
 	\chi^2_{2n,\frac{\alpha}{2}}
 	\right) 
 	\\
-	&=
+	=&
 	\left(1-\frac{\alpha}{2}\right) - \frac{\alpha}{2}
 	\\
-	&=
+	=&
 	1-\alpha.
 \end{align*}
 
@@ -234,7 +247,7 @@ we can divide all parts of the inequality by it and this gives
 	1-\alpha.
 \]
 
-Thus, the lower and upper confidence bounds can be defined as
+Thus, the lower and upper CBs can be defined as
 \[
 	L(\mathbf X)
 	=
@@ -247,7 +260,7 @@ Thus, the lower and upper confidence bounds can be defined as
 	{2\sum_{i=1}^n X_i}.
 \]
 
-Consequently, a $(1-\alpha)$ CI for $\lambda$ is given by
+Consequently, a $(1-\alpha)$-CI for $\lambda$ is given by
 \[
 	CI(\lambda)
 	=
@@ -279,7 +292,7 @@ The resulting $95\%$ CI is given by
 \]
 
 
-In contrast to the one-sided CI, which only provides an upper bound for $\lambda$, the two-sided CI provides both a lower and an upper bound. This is useful when we do not have a specific reason to expect that $\lambda$ is only of concern in one direction. The two-sided CI therefore gives information about whether $\lambda$ could be  smaller or larger than the observed estimate.
+In contrast to the one-sided CI, which only provides an upper bound for $\lambda$, the two-sided CI provides both a lower and an upper bound. This is useful when we do not have a specific reason to expect that $\lambda$ is only of concern in one direction.
 
 Another difference is how the error probability $\alpha$ is distributed.
 For the one-sided CI, the whole error probability $\alpha$
@@ -289,8 +302,7 @@ right side. The interval fails exactly when the true parameter $\lambda$
 lies to the right of the upper limit. For the two-sided CI,
 the error probability is split between both tails, with $\frac{\alpha}{2}$ in each tail.
 
-We can check this with the simulation of Listing~\ref{todo}
-\textcolor{red}{($\star$) file conf\_interval\_exp\_distn.R}. For each
+We can check this with the simulation in the file \texttt{basics\_CIs/conf\_interval\_exp\_distn.R}. For each
 simulated sample, we determine whether the true parameter is to the left of the
 interval, inside the interval, or to the right of the interval. The results are
 as follows. In $94.956\%$ of the simulations, the CI contains
@@ -330,29 +342,30 @@ is also a CI for $\lambda$ with confidence level $1 - \alpha$.
 
 \subsection{Exact vs. Asymptotic Confidence Intervals}
 
-\textcolor{red}{($\star$) was ist n? genauer definieren}
-
-\begin{definition}[Exact CI]
-	A CI $CI$ for a parameter $\theta$ is called \textbf{exact}, if and only if
+\begin{definition}[Exact Confidence Interval]
+	A CI for a parameter $\theta$ is called \textbf{exact}, if and only if
 	\[
-		\mathbb{P}_{\theta} \left( \theta \in CI \right) = 1 - \alpha.
+		\mathbb{P}_{\theta} \left( \theta \in CI \right) = 1 - \alpha
 	\]
+	for all $\theta \in \Theta$.
 \end{definition}
 
 \begin{definition}[Asymptotic CI]
-	A CI $CI$ for a parameter $\theta$ is called \textbf{asymptotic}, if
+	A CI for a parameter $\theta$ is called \textbf{asymptotic}, if
 	\[
-	\mathbb{P}_{\theta} \left( \theta \in CI \right) \overset{n \to \infty}{\longrightarrow} 1 - \alpha.
+	\lim_{n \to \infty}  \mathbb{P}_{\theta} \left( \theta \in CI \right) = 1 - \alpha
 	\]
 	where $n$ is the sample size.
 \end{definition}
 
-So the main difference between exact and asymtotic CIs is, that exact CIs guarantee a confidence niveau of $1 - \alpha$ even for a small sample size $n$, but asymptotic CIs only have confidence niveau $1 - \alpha$ in the limit $n \to \infty$.
+The $CI = [L(\mathbf X), U(\mathbf X)]$ depends on $n$, since the statistics depend on the data $\mathbf X$.
+
+So the main difference between exact and asymtotic CIs is, that exact CIs guarantee a confidence level of $1 - \alpha$ even for a small sample size $n$, but asymptotic CIs only have confidence level $1 - \alpha$ in the limit $n \to \infty$, i.e. for large sample sizes.
 
 	
 
 \begin{example}[Exact vs. Asymptotic CI]
-	Let $X_1, \ldots , X_n \overset{\text{iid}}{\sim} \mathcal N (\mu, \sigma)$. In the following, we want to construct a CI for the mean $\mu$. Since the mean of the normal distribution can be any real number, the parameter space is $\theta = \mathbb R$. Consider two cases.
+	Let $X_1, \ldots , X_n \overset{\text{iid}}{\sim} \mathcal N (\mu, \sigma)$ with $\mu \in \mathbb R$ and $\sigma > 0$. In the following, we want to construct a CI for the mean $\mu$. Since the mean of the normal distribution can be any real number, the parameter space is $\theta = \mathbb R$. Consider two cases.
 	
 	
 	\textbf{Case 1: Standard deviation $\sigma$ is known} \\
@@ -364,7 +377,7 @@ So the main difference between exact and asymtotic CIs is, that exact CIs guaran
 	This distribution holds for every sample size $n$ so it is not only asymptotic. 
 	Let $\alpha \in (0, 1)$ be arbitrary. We can construct a CI by 
 	\begin{align}
-		& 1 - \alpha \notag \\
+		1 - \alpha
 		=&
 		\left( 1 - \frac{\alpha}{2} \right) - \frac{\alpha}{2} \notag \\
 		=&
@@ -385,9 +398,9 @@ So the main difference between exact and asymtotic CIs is, that exact CIs guaran
 		\bar X - \frac{\sigma}{\sqrt{n}} z_{\frac{\alpha}{2}} \geq  \mu \geq \bar X - \frac{\sigma}{\sqrt{n}} z_{1 - \frac{\alpha}{2}}		
 		\right)
 	\end{align}
-	For the quantiles of the normal distributino it holds $z_p = - z_{1-p}$ for all $p \in (0, 1)$, so we can substitute the quantile $z_{\frac{\alpha}{2}}$ above. The $1- \alpha$ CI is given by
+	For the quantiles of the normal distribution it holds $z_p = - z_{1-p}$ for all $p \in (0, 1)$, so we can substitute the quantile $z_{\frac{\alpha}{2}}$ above. The $1- \alpha$ CI is given by
 	\[
-		CI_{1 - \alpha}^{\sigma \text{ known}} (\mu) 
+		CI_{1 - \alpha}^{\sigma \text{ known}}
 		=
 		\left[ 
 		\bar X - \frac{\sigma}{\sqrt{n}} z_{1 - \frac{\alpha}{2}}
@@ -395,15 +408,15 @@ So the main difference between exact and asymtotic CIs is, that exact CIs guaran
 		\bar X + \frac{\sigma}{\sqrt{n}} z_{1 - \frac{\alpha}{2}}
 		\right]
 	\]
-	We have shown that the probability that the real parameter $\mu$ is in $CI_{1 - \alpha}^{\sigma \text{ known}} (\mu)$ is $1 - \alpha$ independently of the sample size $n$, so $CI_{1 - \alpha}^{\sigma \text{ known}} (\mu)$ is an exact CI. 
+	We have shown that the probability that the real parameter $\mu$ is in $CI_{1 - \alpha}^{\sigma \text{ known}}$ is $1 - \alpha$ independently of the sample size $n$, so $CI_{1 - \alpha}^{\sigma \text{ known}}$ is an exact CI. 
 	
 	
 	\textbf{Case 2: Standard deviation $\sigma$ is unknown} \\
 	
 	
-	From the Central Limit Theorem, we know that
+	From the central limit theorem, we know that
 	\[
-		\frac{\sqrt{n} (\bar X - \mu)}{\sigma} \overset{n \longrightarrow \infty}{\longrightarrow} \mathcal N (0, 1).
+		\frac{\sqrt{n} (\bar X - \mu)}{\sigma} \overset{n \to \infty}{\longrightarrow} \mathcal N (0, 1).
 	\]
 	Since $\sigma$ is unknown, we need to substitute it somehow.
 	It holds 
@@ -411,14 +424,13 @@ So the main difference between exact and asymtotic CIs is, that exact CIs guaran
 		S_n := \sqrt{\frac{1}{n-1} \sum_{i=1}^n \left( X_i - \bar X \right)^2 }  \overset{p}{\longrightarrow} \sigma 
 	\]
 	(see e.g. Example 5.5.3 in \cite{casella2002statistical}).
-	
 	With Slutsky's Theorem, we can conclude that 
 	\[
-		\frac{\sqrt{n} (\bar X - \mu)}{S_n} \overset{n \longrightarrow \infty}{\longrightarrow} \mathcal N (0, 1).
+		\frac{\sqrt{n} (\bar X - \mu)}{S_n} \overset{n \to \infty}{\longrightarrow} \mathcal N (0, 1).
 	\]
-	and with that knowledge we can create a $1 - \alpha$ CI similarily to case 1
+	and with that knowledge we can create a $(1 - \alpha)$-CI similarily to case 1
 	\[
-		CI_{1 - \alpha}^{\sigma \text{ unknown}} (\mu) 
+		CI_{1 - \alpha}^{\sigma \text{ unknown}} 
 		=
 		\left[ 
 		\bar X - \frac{S_n}{\sqrt{n}} z_{1 - \frac{\alpha}{2}}
@@ -426,17 +438,17 @@ So the main difference between exact and asymtotic CIs is, that exact CIs guaran
 		\bar X + \frac{S_n}{\sqrt{n}} z_{1 - \frac{\alpha}{2}}
 		\right].
 	\]
-	This CI is only asymptotic because \textcolor{red}{($\star$) Warum nur asymptotic? Warum funktioniert die einsetzung mit slutsky nur asymptotic?}
+	This confidence interval is asymptotic because the pivot is normally distributed only in the limit, not in general.
 	
 	
-	In Figure~\ref{fig:exact_vs_asymptotic}, we can see the non-coverage probability of the intervals $CI_{1 - \alpha}^{\sigma \text{ known}} (\mu) $ and $CI_{1 - \alpha}^{\sigma \text{ unknown}} (\mu) $ dependent on the sample size. In Listing~\ref{listing:exact vs asymptotic} is the code used for generating Figure~\ref{fig:exact_vs_asymptotic}. 
+	In Figure~\ref{fig:exact_vs_asymptotic}, we can see the non-coverage probability of the intervals $CI_{1 - \alpha}^{\sigma \text{ known}}$ and $CI_{1 - \alpha}^{\sigma \text{ unknown}}$ dependent on the sample size. In the file \texttt{basics\_CIs/exact\_vs\_asymptotic.R} Figure~\ref{fig:exact_vs_asymptotic} is created. 
 	
-	We can observe that $CI_{1 - \alpha}^{\sigma \text{ known}} (\mu) $ maintains a non-coverage probability close to \(\alpha=0.1\) for all sample sizes $n$, while the non-coverage probability of $CI_{1 - \alpha}^{\sigma \text{ unknown}} (\mu) $ approaches \(\alpha\) as \(n\) increases.
+	We can observe that $CI_{1 - \alpha}^{\sigma \text{ known}} $ maintains a non-coverage probability close to \(\alpha=0.1\) for all sample sizes $n$, while the non-coverage probability of $CI_{1 - \alpha}^{\sigma \text{ unknown}}  $ approaches \(\alpha\) as \(n\) increases.
 	
 	\begin{figure}[htbp]
 		\centering
 		\includegraphics[width=0.6\textwidth]{figures/exact\_vs\_asymptotic\_CI.png}
-		\caption{Non-coverage probability of $CI_{1 - \alpha}^{\sigma \text{ known}} (\mu)$ and $CI_{1 - \alpha}^{\sigma \text{ unknown}} (\mu)$ based on 1000 Monte Carlo simulations for each sample size $n=2,\ldots,100$. For each simulation, a sample from \(N(\mu,\sigma^2)\) with $\mu=10$ and $\sigma=100$ is generated, and it is recorded whether \(\mu\) is contained in the respective CI.}
+		\caption{Non-coverage probability of $CI_{1 - \alpha}^{\sigma \text{ known}}$ and $CI_{1 - \alpha}^{\sigma \text{ unknown}}$ based on 1000 Monte Carlo simulations for each sample size $n=2,\ldots,100$. For each simulation, a sample from \(N(\mu,\sigma^2)\) with $\mu=10$ and $\sigma=100$ is generated, and it is recorded whether \(\mu\) is contained in the respective CI.}
 		\label{fig:exact_vs_asymptotic}
 	\end{figure}
 		
