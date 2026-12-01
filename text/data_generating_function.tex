@@ -81,7 +81,7 @@ To understand the concept of DGF, we will look at the Examples~\ref{example: DGF
 	
 	\begin{figure}[H]
 		\centering
-		\begin{subfigure}[b]{0.48\textwidth}
+		\begin{subfigure}{0.48\textwidth}
 			\centering
 			\includegraphics[page=1, width=\textwidth]{figures/lindqvist/dgf_example.pdf}
 			\caption{DGF described in Example~\ref{example:dgf with n large},
@@ -90,7 +90,7 @@ To understand the concept of DGF, we will look at the Examples~\ref{example: DGF
 			\label{fig:dgf example}
 		\end{subfigure}
 		\hfill
-		\begin{subfigure}[b]{0.48\textwidth}
+		\begin{subfigure}{0.48\textwidth}
 			\centering
 			\includegraphics[page=2, width=\textwidth]{figures/lindqvist/dgf_example.pdf}
 			\caption{Inverse of the DGF (see
@@ -781,17 +781,13 @@ level holds with equality, what is summarized in the following corollary.
 		=
 		\alpha.
 	\end{align*}
-	This proves the exactness for the function $a$. We can show $\mathbb{P} \left( \theta \leq b(T) \right) = \alpha$ analogously. In Table~\ref{tab:comparison a b} in the Appendix, all major differences between the proofs of the exactness are summarized.
+	This proves the exactness for the function $a$. We can show $\mathbb{P} \left( \theta \leq b(T) \right) = \alpha$ analogously. In Appendix~\ref{appendix:additional calc}, Table~\ref{tab:comparison a b} summarizes all major differences between the proofs of the exactness.
 \end{proof}	
 
 
 \subsection{Example: Binomial Distribution}
 
 The example from this section is discussed by~\cite{Lindqvist2025simulated} in Section 2.1.
-\textcolor{red}{($\star$) erwähne dass es Clopper Pearson Intervals sind }
-
-\textcolor{red}{($\star$) start, ab hier generall über n nicht direkt in $n = 2$ starten}
-
 
 Let \(T \sim \mathrm{Bin}(n,\theta)\), and let \(t \in \{0,\ldots,n\}\) be the observed value of \(T\). The goal is to construct a CI for the success probability \(\theta \in \Theta=[0,1]\).
 
@@ -1288,8 +1284,6 @@ This corresponds to case C of \eqref{dgf for exp with cases}, and therefore
 For all other cases. i. e. where $\tau$ has jumps and $t \in \left( 0, \frac{1}{2c} \right] \cup \left( \frac{1}{c} \cdot \frac{u_{2:2}}{u_{1:2} + u_{2:2}}, \frac{2}{c} \cdot \frac{u_{2:2}}{u_{1:2} + u_{2:2}} \right]$, the equation $\tau(\mathbf u, \theta) = t$ has no solution. 
 
 
-%\textcolor{red}{($\star$) Fiducial distribution????}
-
 So the solution for the equation $\tau (\mathbf u, \theta) = t$ is given by
 \begin{align} \label{solution for all cases}
 	\hat{\theta}(\mathbf{u},t)
@@ -1323,14 +1317,14 @@ They only differ in the point $t = 0$.
 
 \begin{figure}[H] 
 	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
+	\begin{subfigure}[b]{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/lindqvist/theorem\_1\_theta.pdf}
 		\caption{Theorem 1.}
 		\label{fig:theorem_1_example}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
+	\begin{subfigure}[b]{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/lindqvist/corollary\_1\_theta.pdf}
 		\caption{Corollary 1.}
@@ -1340,8 +1334,6 @@ They only differ in the point $t = 0$.
 	\label{fig:comparison_theorem_corollary}
 \end{figure}
 
-
-%\textcolor{red}{($\star$) andere herangehensweise:}
 
 In the following, we consider a more concrete example. Let $c = 1$ be given and suppose we observe $X_1 = 0.5$, while $X_2$ is censored.
 In this case, $R = 1$ and $TTT = 0.5 + 1 = 1.5$, and therefore we observe $T = 2/3$.
@@ -1390,14 +1382,14 @@ conditional on $2 u_{1:2} \leq u_{2:2}$, if we want to ignore the case where $T 
 
 \begin{figure}[H] 
 	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
+	\begin{subfigure}[b]{0.49\textwidth}
 		\centering
 		\includegraphics[page=2,width=\textwidth]{figures/lindqvist/dgf_in_case_of_2_3.pdf}
 		\caption{Case B: $2 u_{1:2} \leq u_{2:2}$}
 		\label{fig:fiducial dist 2}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
+	\begin{subfigure}[b]{0.49\textwidth}
 		\centering
 		\includegraphics[page=1,width=\textwidth]{figures/lindqvist/dgf_in_case_of_2_3.pdf}
 		\caption{Case C: $2 u_{1:2} > u_{2:2}$}
@@ -1451,9 +1443,8 @@ These discarded draws tend to produce larger values of $\theta$, because in this
 
 
 \begin{theorem} \label{theorem:lindqvist_monte_carlo}
-	Let the.... \textcolor{red}{($\star$) preconditions}.
+	Let $T$ be a random variable with parameter $\theta \in \Theta$ and let $\tau$ be the corresponding DGF such that $T \overset{d}{=} \tau (\mathbf U, \theta)$ where $\mathbf U$ is a random variable independent of $\theta$.
 	Let $\mathbf U_1, \ldots , \mathbf U_m$ be independent with the same distirbution as $\mathbf U$. 
-	
 	Let $\bar \theta_{1:m}, \ldots , \bar \theta_{m:m}$ be the ordered values of $\bar \theta(U_j, t)$ for $j \in \{1, \ldots , m\}$ and 
 	$\underline \theta_{1:m}, \ldots , \underline \theta_{m:m}$ be the ordered values of $\underline \theta(U_j, t)$ for $j \in \{1, \ldots , m\}$.
 	Let $k \in \{1 , \ldots , \lfloor \frac{m+1}{2} \rfloor\}$.
@@ -1755,14 +1746,14 @@ Note that in Figures~\ref{fig:DGF for hybrid I} and~\ref{fig:DGF for hybrid II},
 
 \begin{figure}[H] 
 	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[page=3, width=\textwidth]{figures/lindqvist/hybrid_DGF_of_MLE/hybrid1_n6_theta1_r3_c1}
 		\caption{Hybrid Type-I censoring $\tau^\ast_{\text{hybrid I}}(\mathbf u, \cdot)$}
 		\label{fig:DGF for hybrid I}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[page=2, width=\textwidth]{figures/lindqvist/hybrid_DGF_of_MLE/hybrid2_n6_theta1_r3_c1}
 		\caption{Hybrid Type-II censoring}
@@ -1774,7 +1765,7 @@ Note that in Figures~\ref{fig:DGF for hybrid I} and~\ref{fig:DGF for hybrid II},
 
 
 
-Since we have the DGFs $\tau^\ast_{\text{hybrid I}}$ and $\tau^\ast_{\text{hybrid II}}$ explicitly, we can calculate $\bar \theta^\ast_{\text{hybrid I}}$ and $\bar \theta^\ast_{\text{hybrid II}}$, which can be found in the appendix. Indeed, the DGFs of the hybrid censoring schemes are a mixture of the DGFs of Type-I and Type-II censoring, where the DGF in effect changes at the point $\theta = U_{r:n} / c$.
+Since we have the DGFs $\tau^\ast_{\text{hybrid I}}$ and $\tau^\ast_{\text{hybrid II}}$ explicitly, we can calculate $\bar \theta^\ast_{\text{hybrid I}}$ and $\bar \theta^\ast_{\text{hybrid II}}$, which can be found in the Appendix~\ref{appendix:theta}. Indeed, the DGFs of the hybrid censoring schemes are a mixture of the DGFs of Type-I and Type-II censoring, where the DGF in effect changes at the point $\theta = U_{r:n} / c$.
 
 $\tau^\ast_{\text{hybrid II}}$ is always strictly monotone increasing and $\tau^\ast_{\text{hybrid I}}$ if we condition on the event $R_c > 0$. Therefore, we can derive a both-sided CI with Theorem~\ref{theorem:lindqvist_monte_carlo}~\ref{theorem_monte_carlo_c}.
 
@@ -1794,204 +1785,82 @@ computes a CI based on Theorem~\ref{theorem:lindqvist_monte_carlo}~\ref{theorem_
 	\item \texttt{seed}: seed of the random number generator, which makes the simulation reproducible.
 \end{itemize}
 
-Table~\ref{tab:coverage-hybrid} shows the empirical coverage, Table~\ref{tab:width-hybrid} the mean width of the CIs, and Table~\ref{tab:runtime-hybrid} the mean time needed to compute one CI, each based on 10\,000 Monte Carlo simulation runs. The code in the file \texttt{Lindqvist/coverage\_study\_hybrid.py} was used to create these values. We use $m = 99$, $k = 5$ and $r = n/2$, and the true parameter is $\theta = 1$.
+Table~\ref{tab:hybrid-results} shows the empirical coverage, the mean width of the CIs and the mean time needed to compute one CI for two different confidence levels.
+The code in the file \texttt{Lindqvist/coverage\_study\_hybrid.py} was used to create these values. We use $m = 99$, $k = 5$ and $r = n/2$, and the true parameter is $\theta = 1$.
 
-In Table~\ref{tab:coverage-hybrid}, one can see that the desired confidence level of $90\%$ is approximately reached in all cases because all empirical coverages lie between $0.898$ and $0.906$. This is what we expect, since the CI has exact coverage by Theorem~\ref{theorem:lindqvist_monte_carlo}~\ref{theorem_monte_carlo_c}.
+Table~\ref{tab:hybrid-results} shows that the nominal confidence levels of $90\%$ (Table~\ref{tab:hybrid-alpha01}) and $99\%$ (Table~\ref{tab:hybrid-alpha001}) are approximately attained in all cases. The empirical coverages lie between $0.8981$ and $0.9061$, and between $0.9867$ and $0.9943$, respectively.
+This is what we expect, since the CI has exact coverage by Theorem~\ref{theorem:lindqvist_monte_carlo}~\ref{theorem_monte_carlo_c}.
 
-In Table~\ref{tab:width-hybrid}, we can see that the width of the CIs decreases with less censoring, i.e.\ with larger $\nu$. A larger censoring time $c$ leads to more observed failures, and more observed failures carry more information about $\theta$. For hybrid Type-I censoring, the width does not changes much between $\nu = 1$ and $\nu = 2$. The reason is that $r = n/2$, so the $r$-th failure occurs at about the median of the exponential distribution, which is $\log (2) \approx 0.69$ for $\theta = 1$. For $\nu \geq 1$ we have $c \geq 1 > 0.69$, so the experiment almost always stops at $X_{r:n}$ and $c$ has almost no influence. For $\nu = 0.5$ we have $c = 0.5 < 0.69$, so the experiment often stops at $c$ with fewer than $r$ failures, which leads to wider CIs.
+Also, we can see that the width of the CIs decreases with less censoring, i.e. with larger $\nu$. A larger censoring time $c$ leads to more observed failures, and more observed failures carry more information about $\theta$. For hybrid Type-I censoring, the width does not changes much between $\nu = 1$ and $\nu = 2$. The reason is that $r = n/2$, so the $r$-th failure occurs at about the median of the exponential distribution, which is $\log (2) \approx 0.69$ for $\theta = 1$. For $\nu \geq 1$ we have $c \geq 1 > 0.69$, so the experiment almost always stops at $X_{r:n}$ and $c$ has almost no influence. For $\nu = 0.5$ we have $c = 0.5 < 0.69$, so the experiment often stops at $c$ with fewer than $r$ failures, which leads to wider CIs.
 
 Also, the CIs of the hybrid Type-II censored data have a smaller width than those of the hybrid Type-I censored data. The reason is that hybrid Type-II censoring stops at $\max(X_{r:n}, c)$, while hybrid Type-I censoring stops at $\min(X_{r:n}, c)$. For the same sample, hybrid Type-II therefore observes at least $r$ failures and every failure observed under hybrid Type-I, so it uses more of the data. For $\nu = 2$, the experiment under hybrid Type-II stops at $c$ in most cases, which is why the widths keep decreasing with $\nu$.
 
-In Table~\ref{tab:runtime-hybrid}, one can see that the running time is much smaller for a smaller censoring time. For example, for $\nu = 0.5$ the running times are much smaller than for $\nu = 2$. The running time also grows with $n$, since every CI requires $m$ solutions of $\tau(\mathbf U, \theta) = t$, each of which sorts a vector of length $n$ and loops over up to $n$ indices. Hybrid Type-II censoring is faster than hybrid Type-I censoring in most cases. 
+The running time is much smaller for a smaller censoring time. For example, for $\nu = 0.5$ the running times are much smaller than for $\nu = 2$. The running time also grows with $n$, since every CI requires $m$ solutions of $\tau(\mathbf U, \theta) = t$, each of which sorts a vector of length $n$. 
+Hybrid Type-II is faster than Hybrid Type-I in almost all settings (the only exception is $\alpha = 0.1$, $\nu = 2$, $n = 20$), and the difference is most pronounced for small $\nu$ and large $n$.
 
 
+\vspace{3cm}
 
-\newpage
-
-\begin{center}
-	\small
-	\begin{tabular}{@{}llrrr@{}}
-		\toprule
-		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
-		\midrule
-		Hybrid Type-I  & $0.5$ & $0.9043$ & $0.9039$ & $0.9005$ \\
-		& $1$   & $0.9055$ & $0.9004$ & $0.9006$ \\
-		& $2$   & $0.9061$ & $0.9001$ & $0.9006$ \\
-		\addlinespace
-		Hybrid Type-II & $0.5$ & $0.9038$ & $0.8999$ & $0.9007$ \\
-		& $1$   & $0.9052$ & $0.9016$ & $0.8981$ \\
-		& $2$   & $0.9001$ & $0.9032$ & $0.9012$ \\
-		\bottomrule
-	\end{tabular}
-	\captionof{table}{Empirical coverage of the CI (nominal level $0.9$), $m = 99$, $k = 5$, $\theta = 1$, $r = n/2$, $c = \nu \theta$, $10\,000$ simulation runs.}
-	\label{tab:coverage-hybrid}
-\end{center}
-
-\vspace{1.5em}
-
-\begin{center}
-	\small
-	\begin{tabular}{@{}llrrr@{}}
-		\toprule
-		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
-		\midrule
-		Hybrid Type-I  & $0.5$ & $1.270$ & $0.770$ & $0.540$ \\
-		& $1$   & $1.177$ & $0.700$ & $0.486$ \\
-		& $2$   & $1.176$ & $0.700$ & $0.486$ \\
-		\addlinespace
-		Hybrid Type-II & $0.5$ & $1.137$ & $0.696$ & $0.485$ \\
-		& $1$   & $0.974$ & $0.605$ & $0.426$ \\
-		& $2$   & $0.839$ & $0.519$ & $0.364$ \\
-		\bottomrule
-	\end{tabular}
-	\captionof{table}{Mean width of the CI, $m = 99$, $k = 5$, $\theta = 1$, $r = n/2$, $c = \nu \theta$, $10\,000$ simulation runs.}
-	\label{tab:width-hybrid}
-\end{center}
-
-\vspace{1.5em}
-
-\begin{center}
-	\small
-	\begin{tabular}{@{}llrrr@{}}
-		\toprule
-		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
-		\midrule
-		Hybrid Type-I  & $0.5$ & $1.58$ & $3.11$ & $5.64$  \\
-		& $1$   & $2.26$ & $5.30$ & $11.70$ \\
-		& $2$   & $2.38$ & $5.38$ & $14.58$ \\
-		\addlinespace
-		Hybrid Type-II & $0.5$ & $1.00$ & $0.93$ & $0.72$ \\
-		& $1$   & $1.79$ & $2.87$ & $4.40$ \\
-		& $2$   & $2.98$ & $4.16$ & $9.77$ \\
-		\bottomrule
-	\end{tabular}
-	\captionof{table}{Running time per CI (in ms), $m = 99$, $k = 5$, $\theta = 1$, $r = n/2$, $c = \nu \theta$, $10\,000$ simulation runs.}
-	\label{tab:runtime-hybrid}	
-\end{center}
-
-
-\newpage
-
-\textcolor{red}{($\star$) HIER SIMULATION COVERAGE\_STUDY\_HYBRID.PY TRIGGERN UND WERTE EINTRAGEN und aus coverage\_hybrid\_n\_sim\_3000.csv lesen}
-
-\begin{center}
-	\small
-	\begin{tabular}{@{}llrrr@{}}
-		\toprule
-		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
-		\midrule
-		Hybrid Type-I  & $0.5$ & $0.9930$ & $0.9933$ & $0.9897$ \\
-		& $1$   & $0.9937$ & $0.9940$ & $0.9873$ \\
-		& $2$   & $0.9923$ & $0.9943$ & $0.9870$ \\
-		\addlinespace
-		Hybrid Type-II & $0.5$ & $0.9903$ & $0.9943$ & $0.9867$ \\
-		& $1$   & $0.9917$ & $0.9933$ & $0.9870$ \\
-		& $2$   & $0.9917$ & $0.9923$ & $0.9897$ \\
-		\bottomrule
-	\end{tabular}
-	\captionof{table}{Empirical coverage of the CI (nominal level $0.99$), $m = 999$, $k = 5$, $\theta = 1$, $r = n/2$, $c = \nu \theta$, $3\,000$ simulation runs.}
-	\label{tab:coverage-hybrid0.01}
-\end{center}
-
-\vspace{1.5em}
-
-\begin{center}
-	\small
-	\begin{tabular}{@{}llrrr@{}}
-		\toprule
-		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
-		\midrule
-		Hybrid Type-I  & $0.5$ & $1.975$ & $1.203$ & $0.840$ \\
-		& $1$   & $1.828$ & $1.094$ & $0.756$ \\
-		& $2$   & $1.826$ & $1.094$ & $0.756$ \\
-		\addlinespace
-		Hybrid Type-II & $0.5$ & $1.775$ & $1.088$ & $0.755$ \\
-		& $1$   & $1.524$ & $0.947$ & $0.663$ \\
-		& $2$   & $1.307$ & $0.808$ & $0.567$ \\
-		\bottomrule
-	\end{tabular}
-	\captionof{table}{Mean width of the CI, $m = 999$, $k = 5$, $\theta = 1$, $r = n/2$, $c = \nu \theta$, $3\,000$ simulation runs.}
-	\label{tab:width-hybrid0.01}
-\end{center}
-
-\vspace{1.5em}
-
-\begin{center}
-	\small
-	\begin{tabular}{@{}llrrr@{}}
-		\toprule
-		Scheme & $\nu$ & $n = 20$ & $n = 50$ & $n = 100$ \\
-		\midrule
-		Hybrid Type-I  & $0.5$ & $27.98$ & $52.11$ & $80.89$  \\
-		& $1$   & $43.66$ & $94.35$ & $124.13$ \\
-		& $2$   & $44.60$ & $65.90$ & $106.59$ \\
-		\addlinespace
-		Hybrid Type-II & $0.5$ & $6.96$  & $6.83$  & $7.19$   \\
-		& $1$   & $12.56$ & $20.63$ & $35.21$  \\
-		& $2$   & $20.53$ & $40.57$ & $74.68$  \\
-		\bottomrule
-	\end{tabular}
-	\captionof{table}{Running time per CI (in milliseconds), $m = 999$, $k = 5$, $\theta = 1$, $r = n/2$, $c = \nu \theta$, $3\,000$ simulation runs.}
-	\label{tab:runtime-hybrid0.01}
-\end{center}
-
-
-\newpage
-
-\section{Confidence Intervals for the Binomial Distribution: Binomial Inversion}
-\textcolor{red}{($\star$) was mit diesem Section machen? passt nicht ganz in die DGF Section}
-
-Let $N \sim \text{Bin}(n, p)$ with known $n \in \mathbb{N}$ and unknown $p \in [0, 1]$.
-In this section, we present two \textcolor{red}{($\star$)} methods for constructing a CI for the parameter $p$.
-Throughout, let $\alpha \in (0,1)$ be the significance level and let $k$ denote the observed value of $N$.
-
-
-The idea of binomial inversion is to find all parameter values $p$ for which the observed value $k$ is not too extreme.
-A value $p$ is rejected if the observed $k$ lies in one of the tails of the $\text{Bin}(n,p)$ distribution with probability at most $\alpha/2$.
-The CI consists of all values of $p$ that are not rejected.
-This is called ``inverting'' the binomial distribution function, since we solve for the parameter $p$ and not for the data.
-
-For fixed $k$, the two tail probabilities
-\[
-\mathbb{P}_p(N \geq k) = \sum_{j=k}^{n} \binom{n}{j} p^j (1-p)^{n-j}
-\qquad \text{and} \qquad
-\mathbb{P}_p(N \leq k) = \sum_{j=0}^{k} \binom{n}{j} p^j (1-p)^{n-j}
-\]
-are continuous in $p$. 
-
-For an observed value $N = k$, define the lower bound $p_L(k)$ and the upper bound $p_U(k)$ as the solutions of
-\begin{align*}
-	\mathbb{P}_{p_L}(N \geq k) = \sum_{j=k}^{n} \binom{n}{j} p_L^{\,j} (1-p_L)^{n-j} &= \frac{\alpha}{2}, \\
-	\mathbb{P}_{p_U}(N \leq k) = \sum_{j=0}^{k} \binom{n}{j} p_U^{\,j} (1-p_U)^{n-j} &= \frac{\alpha}{2},
-\end{align*}
-with the conventions $p_L(0) = 0$ and $p_U(n) = 1$.
-The $(1-\alpha)$ CI is
-\[
-\text{CI}_{1-\alpha}(k) = \big[\, p_L(k),\; p_U(k) \,\big].
-\]
-This interval is also called the \emph{Clopper--Pearson interval}.
-
-
-The CI is exact in the sense that its coverage is at least $1-\alpha$ for all $p$ and all $n$.
-However, it is \emph{conservative}: since $N$ is discrete, the tail probabilities cannot be exactly equal to $\alpha/2$ for the observed data, and the true coverage is usually strictly larger than $1-\alpha$.
-As a consequence, the interval is often wider than necessary.
-
-\begin{example}
-	Let $n = 20$ and $p$ be very high, such that we get the realisation $k = 20$. 
-	\[
-		\mathbb{P}_{p_L} \left( N \geq 20 \right) 
-		=
-		\sum_{j = 20}^{20} \binom{20}{j} p_L^j (1- p_L)^{20-j} 
-		=
-		p_L^{20} 
-		\overset{!}{=}
-		\frac{\alpha}{2}
-	\]
-	so we can express $p_L = \left( \frac{\alpha}{2} \right)^{\frac{1}{20}}$ and $p_U = 1$ so 
-	\[
-		\text{CI}_{1- \alpha} (20) = \left[ \left( \frac{\alpha}{2} \right)^{\frac{1}{20}}, 1 \right]
-	\]
-	for example with $\alpha = 0.05$ is the CI given by $[0.83, 1]$ which is a good estimate for high $p$.
+\begin{table}[h]
+	\centering
+	\footnotesize
+	\setlength{\tabcolsep}{3.5pt}
+	\renewcommand{\arraystretch}{1.1}
+	\captionsetup[subtable]{font=small, skip=6pt}
 	
-\end{example}
+	% ---------- alpha = 0.1 ----------
+	\begin{subtable}{\linewidth}
+		\centering
+		\resizebox{\linewidth}{!}{%
+			\begin{tabular}{@{}ll rrr @{\hspace{1.2em}} rrr @{\hspace{1.2em}} rrr@{}}
+				\toprule
+				& & \multicolumn{3}{c}{Coverage} & \multicolumn{3}{c}{Mean width} & \multicolumn{3}{c}{Time per CI (ms)} \\
+				\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+				Scheme & $\nu$ & $n=20$ & $n=50$ & $n=100$ & $n=20$ & $n=50$ & $n=100$ & $n=20$ & $n=50$ & $n=100$ \\
+				\midrule
+				\multirow{3}{*}{Type-I}  & $0.5$ & $0.9043$ & $0.9039$ & $0.9005$ & $1.270$ & $0.770$ & $0.540$ & $1.58$ & $3.11$ & $5.64$  \\
+				& $1$   & $0.9055$ & $0.9004$ & $0.9006$ & $1.177$ & $0.700$ & $0.486$ & $2.26$ & $5.30$ & $11.70$ \\
+				& $2$   & $0.9061$ & $0.9001$ & $0.9006$ & $1.176$ & $0.700$ & $0.486$ & $2.38$ & $5.38$ & $14.58$ \\
+				\midrule
+				\multirow{3}{*}{Type-II} & $0.5$ & $0.9038$ & $0.8999$ & $0.9007$ & $1.137$ & $0.696$ & $0.485$ & $1.00$ & $0.93$ & $0.72$ \\
+				& $1$   & $0.9052$ & $0.9016$ & $0.8981$ & $0.974$ & $0.605$ & $0.426$ & $1.79$ & $2.87$ & $4.40$ \\
+				& $2$   & $0.9001$ & $0.9032$ & $0.9012$ & $0.839$ & $0.519$ & $0.364$ & $2.98$ & $4.16$ & $9.77$ \\
+				\bottomrule
+		\end{tabular}}
+		\caption{$\alpha = 0.1$ ($m = 99$, $k=5$), $10\,000$ simulation runs.}
+		\label{tab:hybrid-alpha01}
+	\end{subtable}
+	
+	\vspace{2.5em}
+	
+	% ---------- alpha = 0.01 ----------
+	\begin{subtable}{\linewidth}
+		\centering
+		\resizebox{\linewidth}{!}{%
+			\begin{tabular}{@{}ll rrr @{\hspace{1.2em}} rrr @{\hspace{1.2em}} rrr@{}}
+				\toprule
+				& & \multicolumn{3}{c}{Coverage} & \multicolumn{3}{c}{Mean width} & \multicolumn{3}{c}{Time per CI (ms)} \\
+				\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+				Scheme & $\nu$ & $n=20$ & $n=50$ & $n=100$ & $n=20$ & $n=50$ & $n=100$ & $n=20$ & $n=50$ & $n=100$ \\
+				\midrule
+				\multirow{3}{*}{Type-I}  & $0.5$ & $0.9930$ & $0.9933$ & $0.9897$ & $1.975$ & $1.203$ & $0.840$ & $27.98$ & $52.11$ & $80.89$  \\
+				& $1$   & $0.9937$ & $0.9940$ & $0.9873$ & $1.828$ & $1.094$ & $0.756$ & $43.66$ & $94.35$ & $124.13$ \\
+				& $2$   & $0.9923$ & $0.9943$ & $0.9870$ & $1.826$ & $1.094$ & $0.756$ & $44.60$ & $65.90$ & $106.59$ \\
+				\midrule
+				\multirow{3}{*}{Type-II} & $0.5$ & $0.9903$ & $0.9943$ & $0.9867$ & $1.775$ & $1.088$ & $0.755$ & $6.96$  & $6.83$  & $7.19$   \\
+				& $1$   & $0.9917$ & $0.9933$ & $0.9870$ & $1.524$ & $0.947$ & $0.663$ & $12.56$ & $20.63$ & $35.21$  \\
+				& $2$   & $0.9917$ & $0.9923$ & $0.9897$ & $1.307$ & $0.808$ & $0.567$ & $20.53$ & $40.57$ & $74.68$  \\
+				\bottomrule
+		\end{tabular}}
+		\caption{$\alpha = 0.01$ ($m = 999$, $k=5$), $3\,000$ simulation runs.}
+		\label{tab:hybrid-alpha001}
+	\end{subtable}
+	
+	\vspace{1em}
+	\caption{Simulation results for the hybrid censoring schemes (Type-I and Type-II) with parameters $\theta = 1$, $r = n/2$ and $c = \nu\theta$.}
+	\label{tab:hybrid-results}
+\end{table}
+
+
+
 

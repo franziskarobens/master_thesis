@@ -344,10 +344,6 @@ Note that, in contrast to $C1^{\text{Type-II}}_{1-\alpha}$, only $r$ is replaced
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/compare_type_I_type_II/C1.png}
-	%	\caption{
-		%	Non-coverage probability (left) and CI width (right) of $C1^{\text{Type-I}}_{1-\alpha}$ (red) and $C1^{\text{Type-II}}_{1-\alpha}$ (blue) plotted against sample sizes $n \in \{4, \ldots , 50\}$.
-		%	Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100\, 000, \alpha = 0.1,\theta = 1, c = 0.5$ with the code in Listing~\textcolor{red}{($\star$)}.
-		%	}
 	\caption{
 		Non-coverage probability (left) and CI width (right) of $C1^{\text{Type-I}}_{1-\alpha}$ (red) and $C1^{\text{Type-II}}_{1-\alpha}$ (blue, with the observed number of failures $R$ plugged in for $r$), plotted against sample sizes $n \in \{4, \ldots, 50\}$.
 		Both intervals are applied to Type-I censored data conditional on $R_c > 0$. Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100\,000$, $\alpha = 0.1$, $\theta = 1$, $c = 0.5$ with the code in \texttt{Sundberg/compare.py} with \texttt{method\_nr = 1}.
@@ -420,7 +416,7 @@ We use both intervals on Type-I censored data. For $C1^{\text{Type-II}}_{1-\alph
 
 \begin{table}[H]
 	\centering
-	\begin{subtable}[t]{0.48\textwidth}
+	\begin{subtable}[t]{0.49\textwidth}
 		\centering
 		\begin{tabular}{ccccc}
 			\toprule
@@ -440,7 +436,7 @@ We use both intervals on Type-I censored data. For $C1^{\text{Type-II}}_{1-\alph
 		\caption{$C1^{\text{Type-I}}_{1-\alpha}$}
 	\end{subtable}
 	\hfill
-	\begin{subtable}[t]{0.48\textwidth}
+	\begin{subtable}[t]{0.49\textwidth}
 		\centering
 		\begin{tabular}{ccccc}
 			\toprule
@@ -460,7 +456,7 @@ We use both intervals on Type-I censored data. For $C1^{\text{Type-II}}_{1-\alph
 		\caption{$C1^{\text{Type-II}}_{1-\alpha}$}
 	\end{subtable}
 	
-	\caption{Non-coverage proportions given $R_c=j\in\{1,2,3\}$ in the Monte Carlo simulation in \texttt{Sundberg/compare.py}. See detailed results in the appendix~\ref{tab:simulation-details}.}
+	\caption{Non-coverage proportions given $R_c=j\in\{1,2,3\}$ in the Monte Carlo simulation in \texttt{Sundberg/compare.py}. See more detailed results in the Appendix~\ref{tab:simulation-details}.}
 	\label{tab:non-coverage}
 \end{table}
 
@@ -538,14 +534,14 @@ This is an important observation that should be kept in mind. However, this issu
 \begin{figure}[H]
 	\centering
 	
-	\begin{subfigure}[b]{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/examine_C2/C2_Sundberg_alpha_0.01.png}
 		\caption{$\alpha = 0.01$}
 		\label{fig:sundberg_alpha_001}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/examine_C2/C2_Sundberg_alpha_0.1.png}
 		\caption{$\alpha = 0.1$}
@@ -886,7 +882,7 @@ These two solutions can be expressed using the Lambert \(W\) function. More prec
 \end{equation}
 where \(W_0\) and \(W_{-1}\) denote the principal and the lower real branch of the Lambert \(W\) function.
 The values of the Lambert \(W\) function can be calculated numerically in Python using \texttt{scipy.special.lambertw}.
-For more details about the Lambertz W function see Appendix \textcolor{red}{($\star$)} or \cite{veberic2010having}.
+For more details about the Lambertz W function see \cite{veberic2010having}.
 Applying these inverse functions to~\eqref{inequality C5 h}, we obtain
 \[
 t^* \in
@@ -1064,7 +1060,7 @@ satisfies
 \]
 Therefore, $C2_{1-\alpha}^{\text{Type-II}}$ is an asymptotic confidence interval for
 $\theta$ under Type-I censoring. Since $C6_{1-\alpha}$ is asymptotically equivalent
-to this interval, it is an asymptotic confidence interval as well.
+to this interval, it is an asymptotic CI as well.
 
 
 
@@ -1160,9 +1156,26 @@ The CDF of the MLE $\hat{\theta}$ depends on the specific censoring scheme. We f
 
 We then plot the non-coverage probabilities against the sample size $n$ for different degrees of censoring and different confidence levels $\alpha$.
 
-Figures \textcolor{red}{($\star$)} in this work correspond to Figures~2--5 in~\cite{Sundberg2001}. However, we use a different method to obtain the CDF of the MLE $\hat{\theta}$. In particular, \cite{Sundberg2001} uses a Fourier inversion of the characteristic function of the truncated exponential distribution. This method has some limitations because \textcolor{red}{($\star$)}.
 
-In this section we will use the parametrisation $1 / \theta$ for the rate to be consistent with the parametrisation used in~\cite{Sundberg2001} and \cite{Cramer2026a}. Since we constructed the CIs C1 - C7 with the rate parametrisation of $\theta$, we need to adjust the CIs. 
+
+% Kritik an Sundberg
+The idea in~\cite{Sundberg2001} for deriving the non-coverage probability is to find the CDF $F^{\hat\theta}$ of the MLE. For the parameterisation $\mathrm{Exp}(1/\theta)$, it holds that
+\begin{align*}
+	F^{\hat\theta}(t)
+	&=
+	\mathbb{P}\left(\hat\theta < t\right)
+	=
+	\mathbb{P}\left(\frac{TTT}{R_c} < t\right). \\
+	\intertext{Conditionally on $R_c = k$ with $k \geq 1$, the $TTT$ can be written as $TTT \overset{d}{=} \sum_{i=1}^{k} Z_i + (n-k)\,c$, where $Z_1, \dots, Z_k$ are iid random variables with an exponential distribution truncated at $c$. Hence, by the law of total probability,}
+	&=
+	\sum_{k=1}^{n} \mathbb{P}(R_c = k)\,
+	\mathbb{P}\left(\sum_{i=1}^{k} Z_i < kt - (n-k)\,c\right).
+\end{align*}
+In~\cite{Sundberg2001}, the probability $\mathbb{P}\left(\sum_{i=1}^{k} Z_i < kt - (n-k)\,c\right)$ is obtained by Fourier inversion of the characteristic function of $\sum_{i=1}^{k} Z_i$. However, the resulting integral can not be solved analytically and has to be evaluated numerically. This is numerically unstable, as can be seen in the implementation in \texttt{Sundberg/non\_cov\_prob/calc\_integral\_F.py}.
+
+\cite{bartholomew1963sampling} already calculated the distribution of the MLE $\hat \theta$  explicitly. Furthermore, in~\cite{Cramer2026a}, a Python library called \texttt{CensoPy} is introduced, which enables us to get the CDFs of the MLE or even the total time on test $TTT$.
+
+In this section, we will use the parametrisation $1 / \theta$ for the rate to be consistent with the parametrisation used in~\cite{Sundberg2001} and \cite{Cramer2026a}. Since we constructed the CIs C1 - C7 with the rate parametrisation of $\theta$, we need to adjust the CIs. 
 Let $\theta' = 1 / \theta$. Then $[c_l' \hat \theta', c_u' \hat \theta']$ is a $(1 - \alpha)$ CI for $\theta'$. If we want to construct an $(1- \alpha)$ CI for $\theta$, we need to take reciprocals because 
 
 \begin{align*}
@@ -1193,15 +1206,15 @@ The implementation of \texttt{CI()} is consistent with the implementation in
 \cite{Sundberg2001}. There, a dataset from \cite{kalbfleisch2002statistical} is
 used to obtain $95\%$-CIs for the scale parameter of
 exponentially distributed Type-I censored data with censoring time
-$c \in \{50, 75\}$. The file \texttt{Sundberg/table\_1.py} generates the confidence
-intervals $C1^{\text{Type-II}}_{1-\alpha}$, $C2^{\text{Type-II}}_{1-\alpha}$,
+$c \in \{50, 75\}$. The file \texttt{Sundberg/table\_1.py} generates the CIs $C1^{\text{Type-II}}_{1-\alpha}$, $C2^{\text{Type-II}}_{1-\alpha}$,
 $C3^{\text{Type-II}}_{1-\alpha}$, $C4^{\text{Type-II}}_{1-\alpha}$, $C5_{1-\alpha}$,
 $C6_{1-\alpha}$, and $C7_{1-\alpha}$ based on the dataset
 \begin{lstlisting}
-	kalbfleisch_data = np.array([4, 5, 8, 11, 20, 29, 35, 40, 66, 70]).
+	kalbfleisch_data = np.array([4, 5, 8, 11, 20, 29, 35, 40, 66, 70])
 \end{lstlisting}
+and the results are the same as the results from \cite{Sundberg2001}.
 
-\cite{Sundberg2001} also plots the sample size vs the constants $c_l$ and $c_u$. This is visualized in Figure~\ref{fig:sundberg_constant}. 
+\cite{Sundberg2001} also plots the number of observations $R_c$ vs the constants $c_l$ and $c_u$. This is visualized in Figure~\ref{fig:sundberg_constant} and the results in this work are identical to the results from~\cite{Sundberg2001}. Only $C1$ and $C2$ are swapped since we were inconsistent with the parameterisation. 
 
 
 \begin{figure}[h]
@@ -1211,21 +1224,6 @@ $C6_{1-\alpha}$, and $C7_{1-\alpha}$ based on the dataset
 		\caption{$r$ vs constants $c_l$ (left) and $r$ vs $c_u$ (right) of the CIs $C1_{1 - \alpha}^{\text{Type-II}}, C2_{1 - \alpha}^{\text{Type-II}}, C3_{1 - \alpha}^{\text{Type-II}}, C4_{1 - \alpha}^{\text{Type-II}}, C5_{1 - \alpha}, C6_{1 - \alpha}$ and $C7_{1 - \alpha}$ for $\alpha = 0.025$. Figures are generated with \texttt{Sundberg/figure\_1.py}}
 		\label{fig:sundberg_constant}
 \end{figure}
-
-
-
-
-\textcolor{red}{($\star$) Want to do für dieses Kapitel:
-\begin{itemize}
-	\item Untersuchen, und erklären was bei verschiedenen $\theta$ passiert \checkmark
-	\item 
-	CensoPy einführen \checkmark
-	\item Auffälligkeiten (Oszillation) erklären dass es bei Sundberg auch so was und andere Methode überprüfen
-	\item $\nu$ korrespondiert zu verschiedenen Levels von Zensierung, bei $\nu = 0.5$ viel Oszillierung, bei anderen eher weniger
-	\item andere Methode die non-coverage prob auszuzrechnen für nicht zensierte Daten \checkmark
-	\item 
-	Führe auch besonderheiten für one sided CI ein (wähle \texttt{alpha = }$2 \alpha$ damit das hinhaut) \checkmark
-\end{itemize}}
 
 \subsection{Non-Coverage Probability for Non-Censored Data} \label{section:non cov for non-censored}
 
@@ -1263,7 +1261,7 @@ The CDF of a $\chi^2$ distribution can be easily calculated using \texttt{chi2} 
 
 \subsection{Non-Coverage Probability for Type-I Censored Data} \label{section:non cov for type 1}
 
-\textcolor{red}{($\star$) Erklären, dass r mit mean approximiert werden musste.}
+
 
 
 Figures 2-5 in~\cite{Sundberg2001} are independent of the parametrisation of the exponential distribution. Indeed the censoring time $c$ is chosen dependent on $\theta$, i. e.
@@ -1354,14 +1352,14 @@ The simulations in \texttt{CensoPy} confirm that the non-coverage probability do
 \begin{figure}[h]
 	\centering
 	% First row
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/theta_comparison/non_coverage_two_sided_nu1_alpha0.1_theta0.5_Digits100}
 		\caption{$\theta = 0.5$}
 		\label{fig:theta_comparison0.5}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/theta_comparison/non_coverage_two_sided_nu1_alpha0.1_theta1_Digits100}
 		\caption{$\theta = 1$}
@@ -1371,14 +1369,14 @@ The simulations in \texttt{CensoPy} confirm that the non-coverage probability do
 	\vspace{0.3cm}
 	
 	% Second row
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/theta_comparison/non_coverage_two_sided_nu1_alpha0.1_theta2_Digits100}
 		\caption{$\theta = 2$}
 		\label{fig:theta_comparison2}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/theta_comparison/non_coverage_two_sided_nu1_alpha0.1_theta10_Digits100}
 		\caption{$\theta = 10$}
@@ -1401,14 +1399,14 @@ In Figure~\ref{fig:Digits_comparison} a comparison of \texttt{Digits} $\in \{50,
 	\centering
 	
 	% First row
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/Digits_comparison/non_coverage_two_sided_nu1_alpha0.01_theta1_Digits10}
 		\caption{\texttt{Digits = 10}}
 		\label{fig:Digits_comparison10}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/Digits_comparison/non_coverage_two_sided_nu1_alpha0.01_theta1_Digits50}
 		\caption{\texttt{Digits = 50}}
@@ -1418,14 +1416,14 @@ In Figure~\ref{fig:Digits_comparison} a comparison of \texttt{Digits} $\in \{50,
 	\vspace{0.3cm}
 	
 	% Second row
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/Digits_comparison/non_coverage_two_sided_nu1_alpha0.01_theta1_Digits100}
 		\caption{\texttt{Digits = 100}}
 		\label{fig:Digits_comparison100}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/Digits_comparison/non_coverage_two_sided_nu1_alpha0.01_theta1_Digits200}
 		\caption{\texttt{Digits = 200}}
@@ -1443,7 +1441,7 @@ In Figure~\ref{fig:Digits_comparison} a comparison of \texttt{Digits} $\in \{50,
 
 
 In Figures~\ref{fig:two_sided_comparison_alpha0.01} and~\ref{fig:two_sided_comparison_alpha0.1} the results for all combinations of $\nu \in \{0.5, 1, 2, \infty\}$, $\alpha \in \{0.01, 0.1\}$ are presented for two-sided CI, 
-In Figure \textcolor{red}{($\star$)} the results for one sided CIs for $\nu \in \{0.5, 1, 2, \infty\}$ and $\alpha = 0.05$ are presented.
+In Figure \textcolor{red}{($\star$) add Figures of non-cov prob for one sided CIs} the results for one sided CIs for $\nu \in \{0.5, 1, 2, \infty\}$ and $\alpha = 0.05$ are presented.
 
 % Oscillation explained
 In Figures~\ref{fig:two_sided_comparison_alpha0.01}
@@ -1463,7 +1461,7 @@ CDF for the constant argument $t = 1$. The oscillation is already visible there.
 
 Figures~2--5 from \cite{Sundberg2001} also show oscillations in the non-coverage probabilities although he uses a different method to calculate the non-coverage probabilities. 
 
-\begin{figure}[H]
+\begin{figure}[h]
 	\centering
 	\includegraphics[width=0.7\textwidth]{figures/Sundberg_figures/replicate_figure_2_5/oszillation_in_F/theta1_nu0.5_t1}
 	\caption{
@@ -1482,14 +1480,14 @@ Figures~2--5 from \cite{Sundberg2001} also show oscillations in the non-coverage
 	\centering
 	
 	% First row
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/replicate_figure_2_5/non_coverage_two_sided_nu0.5_alpha0.01_theta1_Digits100}
 		\caption{$\nu = 0.5$}
 		\label{fig:two_sided_comparison_alpha0.01_0.5}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/replicate_figure_2_5/non_coverage_two_sided_nu1_alpha0.01_theta1_Digits100}
 		\caption{$\nu = 1$}
@@ -1499,14 +1497,14 @@ Figures~2--5 from \cite{Sundberg2001} also show oscillations in the non-coverage
 	\vspace{0.3cm}
 	
 	% Second row
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/replicate_figure_2_5/non_coverage_two_sided_nu2_alpha0.01_theta1_Digits100}
 		\caption{$\nu = 2$}
 		\label{fig:two_sided_comparison_alpha0.01_2}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/replicate_figure_2_5/non_coverage_two_sided_nuinf_alpha0.01_theta1_Digits100}
 		\caption{$\nu = \infty$}
@@ -1525,7 +1523,7 @@ Figures~2--5 from \cite{Sundberg2001} also show oscillations in the non-coverage
 	\centering
 	
 	% First row
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		%\includegraphics[width=\textwidth]{figures/Sundberg_figures/replicate_figure_2_5/non_coverage_two_sided_nu0.5_alpha0.1_theta1_Digits100_larger_nrange}
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/replicate_figure_2_5/non_coverage_two_sided_nu0.5_alpha0.1_theta1_Digits100}
@@ -1533,7 +1531,7 @@ Figures~2--5 from \cite{Sundberg2001} also show oscillations in the non-coverage
 		\label{fig:two_sided_comparison_alpha0.1_0.5}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/replicate_figure_2_5/non_coverage_two_sided_nu1_alpha0.1_theta1_Digits100}
 		\caption{$\nu = 1$}
@@ -1543,14 +1541,14 @@ Figures~2--5 from \cite{Sundberg2001} also show oscillations in the non-coverage
 	\vspace{0.3cm}
 	
 	% Second row
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/replicate_figure_2_5/non_coverage_two_sided_nu2_alpha0.1_theta1_Digits100}
 		\caption{$\nu = 2$}
 		\label{fig:two_sided_comparison_alpha0.1_2}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}{0.48\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/replicate_figure_2_5/non_coverage_two_sided_nuinf_alpha0.1_theta1_Digits100}
 		\caption{$\nu = \infty$}

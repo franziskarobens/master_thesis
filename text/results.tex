@@ -5,7 +5,7 @@ In this chapter, we compare the different methods for deriving a CI for exponent
 this thesis with respect to three criteria:
 \begin{itemize}
 	\item non-coverage probability,
-	\item mean computation time per confidence interval and
+	\item mean computation time per CI and
 	\item mean width of the confidence interval.
 \end{itemize}
 We consider the following methods:
@@ -18,43 +18,14 @@ We consider the following methods:
 	\item $C6_{1-\alpha}$
 	\item $C7_{1-\alpha}$
 	\item the Monte Carlo method of Lindqvist (Theorem~\ref{theorem:lindqvist_monte_carlo})
-	with a small simulation size:
-	\begin{itemize}
-		\item for $\alpha = 0.1$: $k = 5$, $m = 99$,
-		\item for $\alpha = 0.01$: $k = 1$, $m = 199$,
-	\end{itemize}
+	with a small simulation size (for $\alpha = 0.1$: $k = 5$, $m = 99$),
 	\item the Monte Carlo method of Lindqvist (Theorem~\ref{theorem:lindqvist_monte_carlo})
-	with a great simulation size:
-	\begin{itemize}
-		\item for $\alpha = 0.1$: $k = 50$, $m = 999$,
-		\item for $\alpha = 0.01$: $k = 5$, $m = 999$.
-	\end{itemize}
+	with a great simulation size (for $\alpha = 0.1$: $k = 50$, $m = 999$)
 \end{itemize}
 
 For this, we perform a simulation study, which is implemented in
 \texttt{comparison.py}. For each method, we simulate $n_{\text{sim}} = 3000$
-CIs and record their coverage, width, and computation time. For the following discussion, we use the parameters $\theta = 1$, $\alpha = 0.1$, $\nu = 1$. There are also the same kind of plots for $\nu \in \{0.5, 2\}$ which can be seen in the Appendix in Figure~\ref{label} - \ref{label} 
-
-\begin{figure}[htbp]
-	\centering
-	\begin{subfigure}[b]{0.9\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{figures/comparison/n_vs_ms_per_ci_nonlogy.png_theta1p0_nu1_alpha0p1_nsim3000.png}
-		\caption{Linear scale}
-		\label{fig:comparison time non log nu1}
-	\end{subfigure}
-	
-	\vspace{1em}
-	
-	\begin{subfigure}[b]{0.9\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{figures/comparison/n_vs_ms_per_ci_logy.png_theta1p0_nu1_alpha0p1_nsim3000.png}
-		\caption{Logarithmic scale}
-		\label{fig:comparison time log nu1}
-	\end{subfigure}
-	\caption{Mean computation time per CI (in milliseconds) against the sample size $n$ for all methods}
-	\label{fig:comparison time nu1}
-\end{figure}
+CIs and record their coverage, width, and computation time. For the following discussion, we use the parameters $\theta = 1$, $\alpha = 0.1$, $\nu = 1$. There are also the same kind of plots for $\nu \in \{0.5, 2\}$ which can be seen in Appendix~\ref{appendix:simulation results}.
 
 
 
@@ -89,16 +60,57 @@ The methods can be divided into several groups with respect to their computation
 %There is a peak simulation time for the Monte Carlo interval with great simulation size at about $n = 45$. This is caused by an error in the simulation and can be disregarded.
 
 
+The interval width is very similar for all methods with ausnahme von $C2^{\text{Type-I}}_{1-\alpha}$ and $C2^{\text{Type-II}}_{1-\alpha}$. These intervals tend to be much wider for small sample sizes. We already noticed this in Figure~\ref{fig:C2 comparison Type-I II}.
 
-\begin{figure}[htbp]
+Also the non-coverage probability converges to $\alpha$ for all methods. We again see the oscillations  which we already observed in previous figures.
+
+
+% ---------- Page 1: computation time ----------
+\begin{figure}[p]
 	\centering
-	\includegraphics[width=\textwidth]{figures/comparison/n_vs_mean_width.png_theta1p0_nu1_alpha0p1_nsim3000.png}
-	\caption{Mean width of the CI against the sample size $n$ for all methods}
-	\label{fig:comparison width nu1}
+	\begin{subfigure}[b]{0.9\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figures/comparison/n_vs_ms_per_ci_nonlogy.png_theta1p0_nu1_alpha0p1_nsim3000.png}
+		\caption{Linear scale}
+		\label{fig:comparison time non log nu1}
+	\end{subfigure}
+	
+	\vspace{1em}
+	
+	\begin{subfigure}[b]{0.9\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figures/comparison/n_vs_ms_per_ci_logy.png_theta1p0_nu1_alpha0p1_nsim3000.png}
+		\caption{Logarithmic scale}
+		\label{fig:comparison time log nu1}
+	\end{subfigure}
+	\caption{Comparison of all methods against the sample size $n$ (using $\alpha = 0.1$, $\theta = 1$, $\nu = 1$, $n_{\text{sim}} = 3\,000$): mean computation time per CI (in milliseconds) on a linear and a logarithmic scale (a, b), mean width (c) and non-coverage probability (d).}
+	\label{fig:comparison nu1}
 \end{figure}
 
+\clearpage
 
-The interval width is very similar for all methods with ausnahme von $C2^{\text{Type-I}}_{1-\alpha}$ and $C2^{\text{Type-II}}_{1-\alpha}$. We already discussed that  
+% ---------- Page 2: width and non-coverage ----------
+\begin{figure}[p]
+	\ContinuedFloat
+	\centering
+	\begin{subfigure}[b]{0.9\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figures/comparison/n_vs_mean_width.png_theta1p0_nu1_alpha0p1_nsim3000.png}
+		\caption{Mean width}
+		\label{fig:comparison width nu1}
+	\end{subfigure}
+	
+	\vspace{1em}
+	
+	\begin{subfigure}[b]{0.9\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figures/comparison/n_vs_non_coverage.png_theta1p0_nu1_alpha0p1_nsim3000.png}
+		\caption{Non-coverage}
+		\label{fig:comparison non cov nu1}
+	\end{subfigure}
+	\caption[]{Comparison of all methods against the sample size $n$ (using $\alpha = 0.1$, $\theta = 1$, $\nu = 1$): mean computation time per CI (in milliseconds) on a linear and a logarithmic scale (a, b), mean width (c) and non-coverage probability (d).}
+\end{figure}
+
 
 
 

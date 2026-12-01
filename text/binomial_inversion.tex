@@ -1,0 +1,58 @@
+
+\section{Confidence Intervals for the Binomial Distribution: Binomial Inversion}
+\textcolor{red}{($\star$) was mit diesem Section machen? passt nicht ganz in die DGF Section}
+
+Let $N \sim \text{Bin}(n, p)$ with known $n \in \mathbb{N}$ and unknown $p \in [0, 1]$.
+In this section, we present two \textcolor{red}{($\star$)} methods for constructing a CI for the parameter $p$.
+Throughout, let $\alpha \in (0,1)$ be the significance level and let $k$ denote the observed value of $N$.
+
+
+The idea of binomial inversion is to find all parameter values $p$ for which the observed value $k$ is not too extreme.
+A value $p$ is rejected if the observed $k$ lies in one of the tails of the $\text{Bin}(n,p)$ distribution with probability at most $\alpha/2$.
+The CI consists of all values of $p$ that are not rejected.
+This is called ``inverting'' the binomial distribution function, since we solve for the parameter $p$ and not for the data.
+
+For fixed $k$, the two tail probabilities
+\[
+\mathbb{P}_p(N \geq k) = \sum_{j=k}^{n} \binom{n}{j} p^j (1-p)^{n-j}
+\qquad \text{and} \qquad
+\mathbb{P}_p(N \leq k) = \sum_{j=0}^{k} \binom{n}{j} p^j (1-p)^{n-j}
+\]
+are continuous in $p$. 
+
+For an observed value $N = k$, define the lower bound $p_L(k)$ and the upper bound $p_U(k)$ as the solutions of
+\begin{align*}
+	\mathbb{P}_{p_L}(N \geq k) = \sum_{j=k}^{n} \binom{n}{j} p_L^{\,j} (1-p_L)^{n-j} &= \frac{\alpha}{2}, \\
+	\mathbb{P}_{p_U}(N \leq k) = \sum_{j=0}^{k} \binom{n}{j} p_U^{\,j} (1-p_U)^{n-j} &= \frac{\alpha}{2},
+\end{align*}
+with the conventions $p_L(0) = 0$ and $p_U(n) = 1$.
+The $(1-\alpha)$ CI is
+\[
+\text{CI}_{1-\alpha}(k) = \big[\, p_L(k),\; p_U(k) \,\big].
+\]
+This interval is also called the \emph{Clopper--Pearson interval}.
+
+
+The CI is exact in the sense that its coverage is at least $1-\alpha$ for all $p$ and all $n$.
+However, it is \emph{conservative}: since $N$ is discrete, the tail probabilities cannot be exactly equal to $\alpha/2$ for the observed data, and the true coverage is usually strictly larger than $1-\alpha$.
+As a consequence, the interval is often wider than necessary.
+
+\begin{example}
+	Let $n = 20$ and $p$ be very high, such that we get the realisation $k = 20$. 
+	\[
+	\mathbb{P}_{p_L} \left( N \geq 20 \right) 
+	=
+	\sum_{j = 20}^{20} \binom{20}{j} p_L^j (1- p_L)^{20-j} 
+	=
+	p_L^{20} 
+	\overset{!}{=}
+	\frac{\alpha}{2}
+	\]
+	so we can express $p_L = \left( \frac{\alpha}{2} \right)^{\frac{1}{20}}$ and $p_U = 1$ so 
+	\[
+	\text{CI}_{1- \alpha} (20) = \left[ \left( \frac{\alpha}{2} \right)^{\frac{1}{20}}, 1 \right]
+	\]
+	for example with $\alpha = 0.05$ is the CI given by $[0.83, 1]$ which is a good estimate for high $p$.
+	
+\end{example}
+
