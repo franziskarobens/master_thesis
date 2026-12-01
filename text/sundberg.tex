@@ -589,13 +589,13 @@ Again, we compare performance of $C2^{\text{Type-I}}_{1 - \alpha}$ and $C2^{\tex
 
 \begin{itemize}
 	\item
-	The non-coverage probabilities for small $n$, i.e.\ $n \leq 10$, are extremely high, but they converge to $\alpha$. The reason is the following. For $n = 4$, for example, the values $R_c = 0, 1, 2, 3, 4$ are possible, but we exclude all cases with $R_c \leq 2$. So the CI is constructed only from draws with $R_c \in \{3, 4\}$, although these draws are not very probable. We expect only $n (1 - \exp(-c \theta)) = 4 \cdot 0.39 \approx 1.57$ uncensored observations. Hence, we only keep draws with an above-average $R_c$, which are not a good indication of the true parameter $\theta$. The same happens for other small $n$ but the effect vanishes as $n$ increases, because teh proportion of draws with $R_c \leq 2$ becomes very small.
+	The non-coverage probabilities for small $n$, i.e.\ $n \leq 10$, are extremely high, but they converge to $\alpha$. The reason is the following. For $n = 4$, for example, the values $R_c = 0, 1, 2, 3, 4$ are possible, but we exclude all cases with $R_c \leq 2$. So the CI is constructed only from draws with $R_c \in \{3, 4\}$, although these draws are not very probable. We expect only $n (1 - \exp(-c \theta)) = 4 \cdot 0.39 \approx 1.57$ uncensored observations. Hence, we only keep draws with an above-average $R_c$, which are not a good indication of the true parameter $\theta$. The same happens for other small $n$ but the effect vanishes as $n$ increases, because the proportion of draws with $R_c \leq 2$ becomes very small.
 	\item
 	For small $n$, the width of $C2^{\text{Type-II}}_{1-\alpha}$ is much larger than the width of $C2^{\text{Type-I}}_{1-\alpha}$. The width of $C2^{\text{Type-II}}_{1-\alpha}$ is $\hat\theta \, \frac{2 z_{1-\alpha/2}/\sqrt{R_c}}{1 - z_{1-\alpha/2}^2 / R_c}$, which is very large if $R_c$ is close to $z_{1-\alpha/2}^2 \approx 2.7$. For larger $n$ the factor $1 / (1 - z_{1-\alpha/2}^2/R_c)$ goes to $1$, and both widths converge to the same value, but slowly.
 	\item
 	The non-coverage probability of $C2^{\text{Type-II}}_{1-\alpha}$ is slightly below $\alpha$ for $n \geq 27$ (for example $0.096$ for $n = 30$ and $0.091$ for $n = 50$), and it converges to $\alpha$ from below. For a fixed $r$ and Type-II censored data, the same interval has a non-coverage probability above $\alpha$. Under Type-I censoring, the number of failures $R_c$ is random, and plugging in $R_c$ for $r$ lowers the non-coverage probability.
 	\item 
-	Again there are oszillations in the non-coverage probability of $C2^{\text{Type-I}}_{1-\alpha}$ but much less than in Figure~\ref{fig:C1 comparison Type-I II}.
+	Again there are oscillations in the non-coverage probability of $C2^{\text{Type-I}}_{1-\alpha}$ but much less than in Figure~\ref{fig:C1 comparison Type-I II}.
 \end{itemize}
 
 
@@ -1199,7 +1199,7 @@ The function
 
 in \texttt{Sundberg\slash sundberg\_type\_II.py} combines all seven CI methods proposed by \cite{Sundberg2001} into a single function. 
 The argument \texttt{method\_nr} determines which method is used, so \texttt{method\_nr $\in \{1, \ldots , 7\}$}.
-Also, one can set \texttt{theta\_is\_rate = True} to use the rate parametrisation $\theta$, or \texttt{theta\_is\_rate = False} to use the parametrisation $1/\theta$. To stay consistent with the parametrisation used in~\cite{Sundberg2001} and \cite{Cramer2026a}, we set \texttt{theta\_is\_rate = False} in this section.
+Also, one can set \texttt{theta\_is\_rate = True} to use the rate parametrisation $\theta$, or for using the parametrisation $1/\theta$ set \texttt{theta\_is\_rate = False}. To stay consistent with the parametrisation used in~\cite{Sundberg2001} and \cite{Cramer2026a}, we set \texttt{theta\_is\_rate = False} in this section.
 
 The implementation of \texttt{CI()} is consistent with the implementation in
 \cite{Sundberg2001}, since we can reproduce the exact values of Table~1 in
@@ -1221,7 +1221,7 @@ and the results are the same as the results from \cite{Sundberg2001}.
 		\centering
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/constants/fig_1ab_sundberg_c.pdf}
-		\caption{$r$ vs constants $c_l$ (left) and $r$ vs $c_u$ (right) of the CIs $C1_{1 - \alpha}^{\text{Type-II}}, C2_{1 - \alpha}^{\text{Type-II}}, C3_{1 - \alpha}^{\text{Type-II}}, C4_{1 - \alpha}^{\text{Type-II}}, C5_{1 - \alpha}, C6_{1 - \alpha}$ and $C7_{1 - \alpha}$ for $\alpha = 0.025$. Figures are generated with \texttt{Sundberg/figure\_1.py}}
+		\caption{$r$ vs $c_l$ (left) and $r$ vs $c_u$ (right) of the CIs $C1_{1 - \alpha}^{\text{Type-II}}$, $C2_{1 - \alpha}^{\text{Type-II}}$, $C3_{1 - \alpha}^{\text{Type-II}}$, $C4_{1 - \alpha}^{\text{Type-II}}$, $C5_{1 - \alpha}$, $C6_{1 - \alpha}$ and $C7_{1 - \alpha}$ for $\alpha = 0.025$. Figures are generated with \texttt{Sundberg/figure\_1.py}}
 		\label{fig:sundberg_constant}
 \end{figure}
 
@@ -1390,7 +1390,7 @@ The simulations in \texttt{CensoPy} confirm that the non-coverage probability do
 \end{figure}
 
 
-The function \texttt{compute\_non\_coverage()} in \texttt{Sundberg/non\_coverage\_prob/ncp\_with\_censopy.py} 
+The function \texttt{compute\_non\_coverage()} in \texttt{Sundberg/non\_coverage\_prob/ncp\_with\_censopy.py}
 computes non-coverage probabilities of the CIs from~\cite{Sundberg2001}. 
 The parameter \texttt{Digits} specifies the numerical precision, i.e., the number of decimals used in the computation. A higher value of \texttt{Digits} 
 results in greater numerical precision.
