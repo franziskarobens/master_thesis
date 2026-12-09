@@ -14,7 +14,7 @@ of observed failures. However, \cite{Sundberg2001} proposes to use the same
 intervals for Type-I censored data. Since the constants defining the Type-II
 intervals depend only on the confidence level $\alpha$ and the number of observed
 failures $r$, the intervals can be applied to Type-I censored data by replacing
-the fixed number $r$ with the observed random number of failures $R_c$.
+the fixed number $r$ with the observed random number of failures $R_{\text{I}}$.
 
 The seven methods fall into three groups:
 \begin{itemize}
@@ -41,7 +41,7 @@ We will compare those confidence intervals with Monte Carlo simulation but also 
 \]
 where $F^{\hat \theta}$ is the CDF of the MLE. This can be numerically approximated by \texttt{CensoPy}, a Python librariy introduced in~\cite{Cramer2026a}. 
 We will observe, that the non-coverage probability oscillates in $n$, i. e. a confidence interval based on $n$ observations is not necessarily better than a confidence interval based on $n-1$ observations. 
-This is counterintuitive because we would expect, that the non-coverage probability decreases as the sample size grows. The reason for that is the discreteness of the number of observed observations $R_c$ in Type-I censoring.
+This is counterintuitive because we would expect, that the non-coverage probability decreases as the sample size grows. The reason for that is the discreteness of the number of observed observations $R_{\text{I}}$ in Type-I censoring.
 
 
 \begin{figure}[H]
@@ -196,7 +196,7 @@ We will proceed as follows.
 Chapter~\ref{section:Preliminaries} introduces the basic concepts used in the thesis. It explains confidence intervals and the difference between exact and asymptotic confidence intervals. It also defines censored data and describes Type-I, Type-II, hybrid Type-I, and hybrid Type-II censoring schemes.
 
 Chapter~\ref{section:sundberg} presents seven confidence interval methods, denoted by C1--C7, for exponentially distributed Type-II censored data, following \cite{Sundberg2001}. We also derive a confidence interval for Type-I censored data. 
-We then compare the Type-I and Type-II versions of the confidence intervals using Type-I censored data. For the Type-II methods, we can use the observed number of failures, $R_c$, in place of $r$.
+We then compare the Type-I and Type-II versions of the confidence intervals using Type-I censored data. For the Type-II methods, we can use the observed number of failures, $R_{\text{I}}$, in place of $r$.
 Next, we compare the methods in terms of their non-coverage probabilities. We derive a formula for the theoretical non-coverage probability and use CensoPy \cite{Cramer2026a} to calculate it.
 
 Chapter~\ref{section:data generating function} introduces the DGF, following \cite{Lindqvist2025simulated}, and gives basic examples. We then use the DGF to construct confidence intervals, first theoretically and then with a Monte Carlo approach. We will specifically look at exponentially distributed data which is censored also look at hybrid censoring schemes.

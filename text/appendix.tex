@@ -208,6 +208,43 @@
 \end{table}
 
 
+\newpage
+
+\begin{table}
+	\renewcommand{\arraystretch}{1.5}
+	\caption{Summary of the differences in the proofs of \ref{theorem_monte_carlo_a} and \ref{theorem_monte_carlo_b} from Theorem~\ref{theorem:lindqvist_monte_carlo}}
+	\label{tab:comparison a b monte carlo theorem}
+	\begin{center}
+		\begin{tabularx}{\textwidth}{|p{2.1cm}|Y|Y|}
+			\hline
+			& \textbf{Proof of \ref{theorem_monte_carlo_a}}
+			& \textbf{Proof of \ref{theorem_monte_carlo_b}}
+			\\
+			\hline
+			\textbf{Goal}
+			&  $\mathbb{P} \left( \theta > \bar \theta_{(m-k+1):m} \right) \leq \frac{k}{m+1}$
+			&  $\mathbb{P} \left( \theta < \bar \theta_{k:m} \right) \leq \frac{k}{m+1}$
+			\\
+			\hline
+			\textbf{Step (i)}
+			& Show $\theta > \bar \theta(\mathbf u, T) \implies \tau(\mathbf u, \theta) > T$
+			& Show $\theta < \underline \theta(\mathbf u, T) \implies \tau(\mathbf u, \theta) < T$
+			\\
+			\hline
+			\textbf{Step (ii)}
+			& $N_i := | \{j \in \{0, \ldots , m\} \backslash \{i\} : R_j \leq R_i\} |$
+			& $N_i' := | \{j \in \{0, \ldots , m\} \backslash \{i\} : R_j \geq R_i\} |$
+			\\
+			\hline
+			\textbf{Step (iii)}
+			& Show $ \theta > \bar \theta_{(m-k+1):m} \implies N_0 \leq k-1$
+			& Show $ \theta < \underline \theta_{k:m} \implies N_0' \leq k-1$
+			\\
+			\hline
+		\end{tabularx}
+	\end{center}
+\end{table}
+
 
 
 
@@ -216,8 +253,8 @@
 
 
 \begin{longtable}{cccccccc}
-%	\caption{Conditional non-coverage probabilities and their contributions by sample size $n$ and rank $j$. Here, $\mathbb{P} (R_c=j)$ is the proportion of valid simulations with rank $j$, $g_I(j)$ and $g_{II}(j)$ are the non-coverage probabilities for using $C1_{1-\alpha}^{\text{Type-I}}$ and $C1_{1-\alpha}^{\text{Type-II}}$ respectively, and $\mathrm{contr}_I$ and $\mathrm{contr}_{II}$ are their contributions, computed as $\mathbb{P}(R_c=j)g_I(j)$ and $\mathbb{P}(R_c=j)g_{II}(j)$. The number of valid simulations $n_{\mathrm{valid}}$, i. e. the number of observations with $R_c > 0$ is given once for each $n$. Values generated with the function \texttt{examine\_non\_cov()} in the file \texttt{Sundberg/compare.py} using the parameters \texttt{method\_nr=1, alpha=0.1, theta=1, nu=0.5, n\_sim=100\, 000, seed=2026}}}
-	\caption{Conditional non-coverage probabilities and their contributions by sample size $n$ and rank $j$. Here, $\mathbb{P}(R_c=j)$ is the proportion of valid simulations with rank $j$, $g_I(j)$ and $g_{II}(j)$ are the non-coverage probabilities of the confidence intervals $C1_{1-\alpha}^{\text{Type-I}}$ and $C1_{1-\alpha}^{\text{Type-II}}$, respectively, and $\mathrm{contr}_I$ and $\mathrm{contr}_{II}$ are their contributions, computed as $\mathbb{P}(R_c=j)\,g_I(j)$ and $\mathbb{P}(R_c=j)\,g_{II}(j)$. The number of valid simulations $n_{\mathrm{valid}}$, i.\,e.\ the number of simulations with $R_c > 0$, is given once for each $n$. The values were generated with the function \texttt{examine\_non\_cov()} in the file \texttt{Sundberg/compare.py} using the parameters \texttt{method\_nr=1}, \texttt{alpha=0.1}, \texttt{theta=1}, \texttt{nu=0.5}, \texttt{n\_sim=100000} and \texttt{seed=2026}.}
+%	\caption{Conditional non-coverage probabilities and their contributions by sample size $n$ and rank $j$. Here, $\mathbb{P} (R_{\text{I}}=j)$ is the proportion of valid simulations with rank $j$, $g_I(j)$ and $g_{II}(j)$ are the non-coverage probabilities for using $C1_{1-\alpha}^{\text{Type-I}}$ and $C1_{1-\alpha}^{\text{Type-II}}$ respectively, and $\mathrm{contr}_I$ and $\mathrm{contr}_{II}$ are their contributions, computed as $\mathbb{P}(R_{\text{I}}=j)g_I(j)$ and $\mathbb{P}(R_{\text{I}}=j)g_{II}(j)$. The number of valid simulations $n_{\mathrm{valid}}$, i. e. the number of observations with $R_{\text{I}} > 0$ is given once for each $n$. Values generated with the function \texttt{examine\_non\_cov()} in the file \texttt{Sundberg/compare.py} using the parameters \texttt{method\_nr=1, alpha=0.1, theta=1, nu=0.5, n\_sim=100\, 000, seed=2026}}}
+	\caption{Conditional non-coverage probabilities and their contributions by sample size $n$ and rank $j$. Here, $\mathbb{P}(R_{\text{I}}=j)$ is the proportion of valid simulations with rank $j$, $g_I(j)$ and $g_{II}(j)$ are the non-coverage probabilities of the confidence intervals $C1_{1-\alpha}^{\text{Type-I}}$ and $C1_{1-\alpha}^{\text{Type-II}}$, respectively, and $\mathrm{contr}_I$ and $\mathrm{contr}_{II}$ are their contributions, computed as $\mathbb{P}(R_{\text{I}}=j)\,g_I(j)$ and $\mathbb{P}(R_{\text{I}}=j)\,g_{II}(j)$. The number of valid simulations $n_{\mathrm{valid}}$, i.\,e.\ the number of simulations with $R_{\text{I}} > 0$, is given once for each $n$. The values were generated with the function \texttt{examine\_non\_cov()} in the file \texttt{Sundberg/compare.py} using the parameters \texttt{method\_nr=1}, \texttt{alpha=0.1}, \texttt{theta=1}, \texttt{nu=0.5}, \texttt{n\_sim=100000} and \texttt{seed=2026}.}
 	\label{tab:simulation-details} \\
 	\toprule
 	$n$ & $n_{\mathrm{valid}}$ & $j$ & $P(R=j)$ & $g_I(j)$ & $g_{II}(j)$
@@ -227,7 +264,7 @@
 	
 	\multicolumn{8}{c}{\tablename\ \thetable{} -- continued from previous page} \\
 	\toprule
-	$n$ & $n_{\mathrm{valid}}$ & $j$ & $\mathbb{P}(R_c=j)$ & $g_I(j)$ & $g_{II}(j)$
+	$n$ & $n_{\mathrm{valid}}$ & $j$ & $\mathbb{P}(R_{\text{I}}=j)$ & $g_I(j)$ & $g_{II}(j)$
 	& $\mathrm{contr}_I$ & $\mathrm{contr}_{II}$ \\
 	\midrule
 	\endhead

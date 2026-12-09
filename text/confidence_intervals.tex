@@ -1,19 +1,35 @@
 \chapter{Preliminaries} \label{section:Preliminaries}
 
+
 \section{Confidence Intervals}
+
+In this section, we introduce the concept of confidence intervals. A confidence
+interval is a random set that contains the unknown parameter with a prescribed
+(high) probability. If the parameter to be estimated is real-valued, we look for a
+connected subset of $\mathbb R$, i.e., an interval. We first define confidence
+bounds, which are the endpoints of confidence intervals, and then two-sided
+confidence intervals. We illustrate these concepts with concrete examples and
+distinguish between exact and asymptotic confidence intervals. We follow
+Definition~D~4.1 in \cite{cramer2008grundlagen} and Definition~9.1.1 in
+\cite{casella2002statistical}.
 
 
 \begin{definition}[Upper (lower) confidence bound]
-	Let $\mathbf X = (X_1, \ldots, X_n)$ be a random sample from a distribution that depends on an unknown parameter $\theta \in \Theta$.
-	An upper (lower) $1-\alpha$ confidence bound (CB) for $\theta$ is a statistic $U(\mathbf X)$ ($L(\mathbf X)$) such that
+	Let $\alpha \in (0, 1)$ be fixed and let $(\mathbb P_\vartheta)_{\vartheta \in \Theta}$
+	be a parametric family of distributions with unknown parameter
+	$\vartheta \in \Theta \subseteq \mathbb R$. Let $X_1, \ldots, X_n$ be independent
+	and identically distributed random variables with distribution $\mathbb P_\vartheta$,
+	and let $\mathbf X = (X_1, \ldots, X_n)$ denote the random sample.
+	
+	An upper (lower) $(1-\alpha)$-confidence bound (CB) for $\vartheta$ is a statistic $U(\mathbf X)$ ($L(\mathbf X)$) such that
 	\[
-	\mathbb{P}_\theta\left(\theta \leq U(\mathbf X)\right) \geq 1-\alpha
+	\mathbb{P}_\vartheta\left(\vartheta \leq U(\mathbf X)\right) \geq 1-\alpha
 	\qquad
 	\left(
-	\mathbb{P}_\theta\left(L(\mathbf X) \leq \theta\right) \geq 1-\alpha
+	\mathbb{P}_\vartheta\left(L(\mathbf X) \leq \vartheta\right) \geq 1-\alpha
 	\right),
 	\]
-	for all $\theta \in \Theta$.
+	for all $\vartheta \in \Theta$.
 	The corresponding one-sided upper (lower) CI is
 	\[
 	CI_{\text{upper}} = (-\infty, U(\mathbf X)]
@@ -25,8 +41,8 @@
 \end{definition}
 
 
-The quantity $1-\alpha$ is called the confidence level. It describes the probability with which the CI is required to contain the true parameter.
-Thus, a CB gives an upper or lower limit for an unknown parameter $\theta$.
+The quantity $1-\alpha$ is called confidence level. It describes the probability with which the CI is required to contain the true parameter.
+Thus, a CB gives an upper or lower limit for an unknown parameter $\vartheta$.
 
 
 If the parameter space $\Theta$ is a strict subset of $\mathbb{R}$, a one-sided CI does not need to extend all the way to $\pm\infty$. Since $\theta \in \Theta$ is already known from the beginning, it is natural to intersect the interval with $\Theta$
@@ -37,36 +53,99 @@ CI_{\text{lower}} = \big[ L(\mathbf X),\, \infty \big) \cap \Theta,
 \]
 for the one-sided lower and upper CI, respectively. This intersection does not affect the coverage probability because $\mathbb{P}_\theta\big(\theta \ge L(\mathbf X)\big) \ge 1-\alpha$ and $\mathbb{P}_\theta\big(\theta \le U(\mathbf X)\big) \ge 1-\alpha$ are only required to hold for $\theta \in \Theta$, so excluding values outside $\Theta$ removes no outcome and hence leaves the coverage probability unchanged.
 
-For example, if $\theta$ denotes the rate parameter of an exponential distribution, so that $\Theta = (0, \infty)$, the one-sided upper CI becomes
+For example, the upper CI for the rate parameter of an exponential distribution becomes
 \[
-	CI_{\text{upper}} = \big( 0,\, U(\mathbf X) \big].
+	CI_{\text{upper}} = \big( 0,\, U(\mathbf X) \big]
 \]
+since $\Theta = (0, \infty)$.
+
+
+One approach for finding a CB is called 'pivoting' and is introduced in Definition 9.2.6 in \cite{casella2002statistical}, \cite{balakrishnan2014method} and in the following definition.
+
+\begin{definition}[Pivot] \label{def:pivot}
+	Let $\mathbf X = (X_1, \ldots , X_n)$ be a random sample where $X_1, \ldots , X_n$ follow a distribution $\mathbb{P}_\vartheta$ from the parametric family $\left( \mathbb{P}_\vartheta \right)_{\vartheta \in \Theta}$.
+	A random variable $$Q(\mathbf X, \vartheta)$$ is a pivot if the distribution of $Q(\mathbf X, \vartheta)$ is independent of $\vartheta$.
+\end{definition}
+
+Since the distribution of a pivot $Q(\mathbf X, \vartheta)$ is known, the quantiles $q_{\alpha}$ of its distribution can be obtained and do not depend on $\vartheta$. 
+
+\cite{balakrishnan2014method} state two conditions under which a pivot $Q$ can
+be used to obtain a CB.
+\begin{itemize}
+	\item 
+	The pivot $Q$ is \textbf{stochastically increasing or decreasing} in $\vartheta$, i. e. for all $\mathbf X$ and $\vartheta_1 < \vartheta_2$ it holds $Q(\mathbf X, \vartheta_1) \leq Q(\mathbf X, \vartheta_2)$ (or $Q(\mathbf X, \vartheta_1) \geq Q(\mathbf X, \vartheta_2)$).
+	\item
+	The equation $Q(\mathbf X, \vartheta)  = q_{1 - \alpha}$ for stochastically increasing $Q$ (or $Q(\mathbf X, \vartheta)  = q_{\alpha}$ if $Q$ is stochastically decreasing) is solvable in $\vartheta$ for all possible values of $\mathbf X$.
+\end{itemize}
+
+To find an upper CB, we have to solve the following inequalities for $\vartheta$.
+
+If $Q$ is increasing in $\vartheta$, the solution set of the inequality
+$Q(\mathbf X, \vartheta) \leq q_{1-\alpha}$ is an interval that is bounded from
+above by some $U(\mathbf X)$. Then
+\begin{align*}
+	1 - \alpha
+	&= \mathbb P\left( Q(\mathbf X, \vartheta) \leq q_{1-\alpha} \right) \\
+	&= \mathbb P\left( \vartheta \leq U(\mathbf X) \right).
+\end{align*}
+
+On the other hand, if $Q$ is decreasing in $\vartheta$, the solution set of the
+inequality $Q(\mathbf X, \vartheta) \geq q_\alpha$ is also an interval that is
+bounded from above by some $U(\mathbf X)$ and
+\begin{align*}
+	1 - \alpha
+	&= 1 - \mathbb P\left( Q(\mathbf X, \vartheta) < q_\alpha \right) \\
+	&= \mathbb P\left( Q(\mathbf X, \vartheta) \geq q_\alpha \right) \\
+	&= \mathbb P\left( \vartheta \leq U(\mathbf X) \right).
+\end{align*}
+
+
+Analogously, a lower CB is obtained from the same pivot with the roles of the
+quantiles interchanged. 
+Table~\ref{tab:pivot bounds} summarizes which inequality yields which bound.
+
+\begin{table}[htbp]
+	\centering
+	\begin{tabular}{@{}lcc@{}}
+		\toprule
+		& $Q$ increasing in $\vartheta$ & $Q$ decreasing in $\vartheta$ \\
+		\midrule
+		$Q \leq q_{1-\alpha}$ gives & upper bound & lower bound \\
+		$Q \geq q_{\alpha}$ gives   & lower bound & upper bound \\
+		\bottomrule
+	\end{tabular}
+	\caption{CB obtained from the inequality for the pivot $Q$,
+		depending on its stochastic monotonicity in $\vartheta$.}
+	\label{tab:pivot bounds}
+\end{table}
+
+
+The following example shows how to get a CB using a pivot.
+
+
 
 \begin{example} \label{example:one sided CI}
-	Let $\mathbf X = (X_1, \ldots, X_n)$ be independent and identically exponentially distributed random variables with rate parameter $\lambda \in (0,\infty)$. Thus, the parameter space is
+	
+	Let $X_1, \ldots, X_n \overset{\text{iid}}{\sim} \mathrm{Exp}(\lambda)$. Thus, the parameter space is
 	\(
-	\Theta = (0,\infty),
+	\Theta = (0,\infty).
 	\)
-	since the rate parameter of an exponential distribution must be positive.
-	
 	To obtain information about the unknown value of $\lambda$, we can construct an upper CB $U(\mathbf X)$.
-	
-	It is a standard result that
+	It holds that 
 	\begin{align} \label{chi squared distributed}
 	2\lambda\sum_{i=1}^n X_i \sim \chi^2_{2n},
 	\end{align}
-	where $\chi^2_{2n}$ denotes a chi-square distribution with $2n$ degrees of freedom (see e.g. Model D 4.2. in \cite{cramer2008grundlagen}). Therefore,
+    (see e.g. Model D 4.2. in \cite{cramer2008grundlagen}). Therefore, we can use the $(1-\alpha)$-quantile of the $\chi^2_{2n}$-distribution to obtain
 	\[
 	\mathbb{P}\left(
 	2\lambda\sum_{i=1}^n X_i
 	\leq
 	\chi^2_{2n,1-\alpha}
 	\right)
-	= 1-\alpha,
+	= 1-\alpha.
 	\]
-	where $\chi^2_{2n,1-\alpha}$ denotes the $(1-\alpha)$-quantile of the chi-square distribution with $2n$ degrees of freedom.
 	
-	Since $\sum_{i=1}^n X_i > 0$, we can divide both sides of the inequality by $2\sum_{i=1}^n X_i$ and obtain
+	Since $\sum_{i=1}^n X_i > 0$ almost surely for every $n\geq 1$, we can divide both sides of the inequality by $2\sum_{i=1}^n X_i$ and obtain
 	\[
 	\mathbb{P}\left(
 	\lambda
@@ -84,7 +163,7 @@ For example, if $\theta$ denotes the rate parameter of an exponential distributi
 	\frac{\chi^2_{2n,1-\alpha}}
 	{2\sum_{i=1}^n X_i}.
 	\]
-	This statistic satisfies the definition of an upper $(1-\alpha)$-CB for $\lambda$. Therefore, the corresponding one-sided upper CI is
+	This statistic satisfies the definition of an upper $(1-\alpha)$-CB for $\lambda$. Therefore, the corresponding one-sided upper CI is given by
 	\[
 		CI_{\text{upper}}
 		=
@@ -104,25 +183,17 @@ For example, if $\theta$ denotes the rate parameter of an exponential distributi
 		\right].
 	\]
 	
-	This method is called pivoting. The random variable
+	The random variable
 	\[
 	Q(\mathbf X, \lambda) = 2\lambda\sum_{i=1}^n X_i
 	\]
-	is called a pivot. It depends on both the data
+	is the pivot in the sense of Definition~\ref{def:pivot}. It depends on both the data
 	$\mathbf X$ and the unknown parameter $\lambda$, but its distribution
-	$\chi^2_{2n}$ is known and does not depend on $\lambda$. Because the
-	distribution of the pivot is free of $\lambda$, we can determine a quantile
-	$\chi^2_{2n,1-\alpha}$ such that
-	$\mathbb P\bigl(Q(\mathbf X,\lambda)\le\chi^2_{2n,1-\alpha}\bigr)=1-\alpha$
-	for every $\lambda$. The inequality inside the probability is then solved for the parameter, which turns a statement about the data into a
-	statement about $\lambda$.
-	We will see more instances of pivoting in Chapter~\ref{section:sundberg}.
+	$\chi^2_{2n}$ is known and does not depend on the unknown parameter.
 	
-	If we fix $\alpha = 0.05, n = 100$ and $\lambda = 2$. We can generate a random realisation of the sum
-	\(
-	\sum_{i=1}^{100} X_i
-	\)
-	in R using the code
+	Let $\alpha = 0.05$, $n = 100$ and $\lambda = 2$. We can generate a random
+	realization of the sum $\sum_{i=1}^{100} X_i$ in the statistical software R with
+	the code
 	
 	\begin{verbatim}
 		sum(rexp(n = 100, rate = 2))
@@ -133,8 +204,7 @@ For example, if $\theta$ denotes the rate parameter of an exponential distributi
 	\(
 	\sum_{i=1}^n x_i = 56.55463.
 	\)
-	
-	We can now calculate the upper CB
+	We can calculate the upper CB
 	\[
 	U(\mathbf x)
 	=
@@ -170,11 +240,19 @@ For example, if $\theta$ denotes the rate parameter of an exponential distributi
 \end{example}
 
 
+In Example~\ref{example:one sided CI}, we used the approach of pivoting. We will see more instances of pivoting in Chapter~\ref{section:sundberg}.
+
 
 If we want to bound the parameter $\theta$ from both sides, we can combine a lower and an upper CB. While a one-sided CI gives a bound for the parameter in one direction, a general CI gives both a lower and an upper limit.
 
-\begin{definition}[CI]
-	Let $\mathbf X = (X_1, \dots, X_n)$ be a random sample with a distribution depending on an unknown parameter $\theta \in \Theta$. A confidence interval (CI) for $\theta$ at confidence level $1-\alpha$, where $\alpha \in (0,1)$, is an interval
+\begin{definition}[Confidence Interval]
+	Let $\alpha \in (0, 1)$ be fixed and let $(\mathbb P_\vartheta)_{\vartheta \in \Theta}$
+	be a parametric family of distributions with unknown parameter
+	$\vartheta \in \Theta \subseteq \mathbb R$. Let $X_1, \ldots, X_n$ be independent
+	and identically distributed random variables with distribution $\mathbb P_\vartheta$,
+	and let $\mathbf X = (X_1, \ldots, X_n)$ denote the random sample.
+	
+	A confidence interval (CI) for $\vartheta$ at confidence level $1-\alpha$ is an interval
 	\[
 	CI = [L(\mathbf X), U(\mathbf X)],
 	\]
@@ -184,63 +262,58 @@ If we want to bound the parameter $\theta$ from both sides, we can combine a low
 	\]
 	and
 	\[
-	\mathbb{P}_\theta\big(
-	L(\mathbf X) \leq \theta \leq U(\mathbf X)
+	\mathbb{P}_\vartheta\big(
+	L(\mathbf X) \leq \vartheta \leq U(\mathbf X)
 	\big)
 	\geq 1-\alpha
 	\]
-	for all $\theta \in \Theta$.
+	for all $\vartheta \in \Theta$.
 \end{definition}
 
 
 \begin{example}
-For the scenario from Example~\ref{example:one sided CI}, we can also construct a two-sided CI
-\[
-	CI(\lambda) = [L(\mathbf X), U(\mathbf X)].
-\]
+For the scenario from Example~\ref{example:one sided CI}, we can also construct a two-sided CI.
 Again, we use the fact that $2\lambda\sum_{i=1}^n X_i$ is chi squared distributed as we saw in \eqref{chi squared distributed}
 Therefore,
 \begin{align*}
-	&\mathbb{P}\left(
-	\chi^2_{2n,\frac{\alpha}{2}}
+	\mathbb{P}\left(
+	\chi^2_{2n,\alpha / 2}
 	\leq
 	2\lambda\sum_{i=1}^n X_i
 	\leq
-	\chi^2_{2n,1-\frac{\alpha}{2}}
-	\right) \\
-	=&
+	\chi^2_{2n,1-\alpha/2}
+	\right)
+	&=
 	\mathbb{P}\left(
 	2\lambda\sum_{i=1}^n X_i
 	\leq
-	\chi^2_{2n,1-\frac{\alpha}{2}}
+	\chi^2_{2n,1-\alpha/2}
 	\right)
 	-
 	\mathbb{P}\left(
 	2\lambda\sum_{i=1}^n X_i
 	<
-	\chi^2_{2n,\frac{\alpha}{2}}
+	\chi^2_{2n,\alpha / 2}
 	\right) 
 	\\
-	=&
+	&=
 	\left(1-\frac{\alpha}{2}\right) - \frac{\alpha}{2}
 	\\
-	=&
+	&=
 	1-\alpha.
 \end{align*}
 
-Since
-\(
-2\sum_{i=1}^n X_i > 0,
-\)
-we can divide all parts of the inequality by it and this gives
+
+As in Example~\ref{example:one sided CI}, 
+we can divide all parts of the inequality by $2\sum_{i=1}^n X_i$ and this gives
 \[
 	\mathbb{P}\left(
-	\frac{\chi^2_{2n,\frac{\alpha}{2}}}
+	\frac{\chi^2_{2n,\alpha / 2 }}
 	{2\sum_{i=1}^n X_i}
 	\leq
 	\lambda
 	\leq
-	\frac{\chi^2_{2n,1-\frac{\alpha}{2}}}
+	\frac{\chi^2_{2n,1-\alpha / 2}}
 	{2\sum_{i=1}^n X_i}
 	\right)
 	=
@@ -251,12 +324,12 @@ Thus, the lower and upper CBs can be defined as
 \[
 	L(\mathbf X)
 	=
-	\frac{\chi^2_{2n,\frac{\alpha}{2}}}
+	\frac{\chi^2_{2n,\alpha / 2}}
 	{2\sum_{i=1}^n X_i}
 	\qquad\text{and}\qquad
 	U(\mathbf X)
 	=
-	\frac{\chi^2_{2n,1-\frac{\alpha}{2}}}
+	\frac{\chi^2_{2n,1- \alpha / 2}}
 	{2\sum_{i=1}^n X_i}.
 \]
 
@@ -265,9 +338,9 @@ Consequently, a $(1-\alpha)$-CI for $\lambda$ is given by
 	CI(\lambda)
 	=
 	\left[
-	\frac{\chi^2_{2n,\frac{\alpha}{2}}}
+	\frac{\chi^2_{2n,\alpha / 2}}
 	{2\sum_{i=1}^n X_i},
-	\frac{\chi^2_{2n,1-\frac{\alpha}{2}}}
+	\frac{\chi^2_{2n, 1 - \alpha / 2}}
 	{2\sum_{i=1}^n X_i}
 	\right].
 \]
@@ -315,7 +388,7 @@ split almost equally between the two sides.
 This aligns with our expectation because the probability that the true parameter $\lambda$ is left to the interval is given by
 \[
 \mathbb{P} (\lambda < L \left( \mathbf X \right))
-= \mathbb{P} \left( 2\lambda \sum_{i = 1}^n X_i < \chi^2_{2n;\,\frac{\alpha}{2}} \right)
+= \mathbb{P} \left( 2\lambda \sum_{i = 1}^n X_i < \chi^2_{2n; \,\alpha / 2} \right)
 = \frac{\alpha}{2},
 \]
 and the probability that $\lambda$ is to the right of the interval is
@@ -343,24 +416,23 @@ is also a CI for $\lambda$ with confidence level $1 - \alpha$.
 \subsection{Exact vs. Asymptotic Confidence Intervals}
 
 \begin{definition}[Exact Confidence Interval]
-	A CI for a parameter $\theta$ is called \textbf{exact}, if and only if
+	An interval $CI$ is called \textbf{exact} CI for a parameter $\vartheta$, if and only if
 	\[
-		\mathbb{P}_{\theta} \left( \theta \in CI \right) = 1 - \alpha
+		\mathbb{P}_{\vartheta} \left( \vartheta \in CI \right) = 1 - \alpha
 	\]
-	for all $\theta \in \Theta$.
+	for all $\vartheta \in \Theta$.
 \end{definition}
 
 \begin{definition}[Asymptotic CI]
-	A CI for a parameter $\theta$ is called \textbf{asymptotic}, if
+	An interval $CI$ is called \textbf{asymptotic} CI for a parameter $\vartheta$, if and only if
 	\[
-	\lim_{n \to \infty}  \mathbb{P}_{\theta} \left( \theta \in CI \right) = 1 - \alpha
+	\lim_{n \to \infty}  \mathbb{P}_{\vartheta} \left( \vartheta \in CI \right) = 1 - \alpha
 	\]
 	where $n$ is the sample size.
 \end{definition}
 
-The $CI = [L(\mathbf X), U(\mathbf X)]$ depends on $n$, since the statistics depend on the data $\mathbf X$.
-
-So the main difference between exact and asymtotic CIs is, that exact CIs guarantee a confidence level of $1 - \alpha$ even for a small sample size $n$, but asymptotic CIs only have confidence level $1 - \alpha$ in the limit $n \to \infty$, i.e. for large sample sizes.
+The $CI$ $[L(\mathbf X), U(\mathbf X)]$ depends on $n$, since the statistics depend on the data $\mathbf X$. 
+The main difference between exact and asymtotic CIs is, that exact CIs guarantee a confidence level of $1 - \alpha$ even for a small sample size $n$, but asymptotic CIs only have confidence level $1 - \alpha$ in the limit $n \to \infty$, i.e. for large sample sizes.
 
 	
 
@@ -370,11 +442,11 @@ So the main difference between exact and asymtotic CIs is, that exact CIs guaran
 	
 	\textbf{Case 1: Standard deviation $\sigma$ is known} \\
 	In this case, we can construct an exact CI the following way.
-	Observe that the arithmetic mean of the observations fulfils $\bar X = \frac{1}{n} \sum_{i=1}^n X_i \sim \mathcal N \left( \mu, \frac{\sigma^2}{n} \right)$ and by scaling this term, we get
+	Observe that the arithmetic mean of the observations fulfils $\bar X = \frac{1}{n} \sum_{i=1}^n X_i \sim \mathcal N \left( \mu, \frac{\sigma^2}{n} \right)$ (see e.g. Theorem~5.3.1~b in \cite{casella2002statistical}) and by scaling this term, we get
 	\[
 		\frac{\sqrt{n}(\bar X - \mu)}{\sigma} \sim \mathcal N (0, 1).
 	\]
-	This distribution holds for every sample size $n$ so it is not only asymptotic. 
+	This distribution holds for every sample size $n$. 
 	Let $\alpha \in (0, 1)$ be arbitrary. We can construct a CI by 
 	\begin{align}
 		1 - \alpha
@@ -383,38 +455,38 @@ So the main difference between exact and asymtotic CIs is, that exact CIs guaran
 		=&
 		\mathbb{P} \left(  
 		\frac{\sqrt{n}(\bar X - \mu)}{\sigma}
-		\leq z_{1 - \frac{\alpha}{2}} \right)
+		\leq z_{1 - \alpha / 2} \right)
 		-
 		\mathbb{P} \left( 
 		\frac{\sqrt{n}(\bar X - \mu)}{\sigma}
-		< z_{\frac{\alpha}{2}} \right) \notag \\
+		< z_{\alpha / 2} \right) \notag \\
 		=&
-		\mathbb{P} \left( z_{\frac{\alpha}{2}} \leq 
+		\mathbb{P} \left( z_{\alpha / 2} \leq 
 		\frac{\sqrt{n}(\bar X - \mu)}{\sigma}
-		\leq z_{1 - \frac{\alpha}{2}} \right) \notag \\
+		\leq z_{1 - \alpha / 2} \right) \notag \\
 		=&
 		\mathbb{P} 
 		\left( 
-		\bar X - \frac{\sigma}{\sqrt{n}} z_{\frac{\alpha}{2}} \geq  \mu \geq \bar X - \frac{\sigma}{\sqrt{n}} z_{1 - \frac{\alpha}{2}}		
+		\bar X - \frac{\sigma}{\sqrt{n}} z_{\alpha / 2} \geq  \mu \geq \bar X - \frac{\sigma}{\sqrt{n}} z_{1 - \alpha / 2}		
 		\right)
 	\end{align}
-	For the quantiles of the normal distribution it holds $z_p = - z_{1-p}$ for all $p \in (0, 1)$, so we can substitute the quantile $z_{\frac{\alpha}{2}}$ above. The $1- \alpha$ CI is given by
+	For the quantiles of the normal distribution it holds $z_p = - z_{1-p}$ for all $p \in (0, 1)$ because of the symmetry of the normal distribution (see Section 3.3 in \cite{casella2002statistical}). So we can substitute the quantile $z_{\alpha / 2}$ above and $(1- \alpha)$-CI is given by
 	\[
 		CI_{1 - \alpha}^{\sigma \text{ known}}
 		=
 		\left[ 
-		\bar X - \frac{\sigma}{\sqrt{n}} z_{1 - \frac{\alpha}{2}}
+		\bar X - \frac{\sigma}{\sqrt{n}} z_{1 - \alpha / 2}
 		,
-		\bar X + \frac{\sigma}{\sqrt{n}} z_{1 - \frac{\alpha}{2}}
+		\bar X + \frac{\sigma}{\sqrt{n}} z_{1 - \alpha / 2}
 		\right]
 	\]
-	We have shown that the probability that the real parameter $\mu$ is in $CI_{1 - \alpha}^{\sigma \text{ known}}$ is $1 - \alpha$ independently of the sample size $n$, so $CI_{1 - \alpha}^{\sigma \text{ known}}$ is an exact CI. 
-	
+	We have shown that the probability that the true parameter $\mu$ is in $CI_{1 - \alpha}^{\sigma \text{ known}}$ is $1 - \alpha$ independently of the sample size $n$, so $CI_{1 - \alpha}^{\sigma \text{ known}}$ is an exact CI. 
+
 	
 	\textbf{Case 2: Standard deviation $\sigma$ is unknown} \\
 	
 	
-	From the central limit theorem, we know that
+	From the central limit theorem (see, e.g. Theorem~5.5.14 in \cite{casella2002statistical}), we know that
 	\[
 		\frac{\sqrt{n} (\bar X - \mu)}{\sigma} \overset{n \to \infty}{\longrightarrow} \mathcal N (0, 1).
 	\]
@@ -433,13 +505,15 @@ So the main difference between exact and asymtotic CIs is, that exact CIs guaran
 		CI_{1 - \alpha}^{\sigma \text{ unknown}} 
 		=
 		\left[ 
-		\bar X - \frac{S_n}{\sqrt{n}} z_{1 - \frac{\alpha}{2}}
+		\bar X - \frac{S_n}{\sqrt{n}} z_{1 - \alpha / 2}
 		,
-		\bar X + \frac{S_n}{\sqrt{n}} z_{1 - \frac{\alpha}{2}}
+		\bar X + \frac{S_n}{\sqrt{n}} z_{1 - \alpha / 2}
 		\right].
 	\]
 	This CI is asymptotic because the pivot is normally distributed only in the limit, not in general.
 	
+	Note that there is also an exact CI for the case that $\sigma$ is unknown, which
+	uses the $t$-distribution (see, e.g. Procedure~D~5.8 in \cite{cramer2008grundlagen}).	
 	
 	In Figure~\ref{fig:exact_vs_asymptotic}, we can see the non-coverage probability of the intervals $CI_{1 - \alpha}^{\sigma \text{ known}}$ and $CI_{1 - \alpha}^{\sigma \text{ unknown}}$ dependent on the sample size. In the file \texttt{basics\_CIs/exact\_vs\_asymptotic.R} Figure~\ref{fig:exact_vs_asymptotic} is created. 
 	
