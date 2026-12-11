@@ -60,25 +60,40 @@ For example, the upper CI for the rate parameter of an exponential distribution 
 since $\Theta = (0, \infty)$.
 
 
-One approach for finding a CB is called 'pivoting' and is introduced in Definition 9.2.6 in \cite{casella2002statistical}, \cite{balakrishnan2014method} and in the following definition.
+One approach for finding a CB is called 'pivoting' and is introduced in \cite{balakrishnan2014method}, in Definition~9.2.6 in \cite{casella2002statistical} and in the following definition.
 
 \begin{definition}[Pivot] \label{def:pivot}
 	Let $\mathbf X = (X_1, \ldots , X_n)$ be a random sample where $X_1, \ldots , X_n$ follow a distribution $\mathbb{P}_\vartheta$ from the parametric family $\left( \mathbb{P}_\vartheta \right)_{\vartheta \in \Theta}$.
-	A random variable $$Q(\mathbf X, \vartheta)$$ is a pivot if the distribution of $Q(\mathbf X, \vartheta)$ is independent of $\vartheta$.
+	A random variable $$Q(\mathbf X, \vartheta)$$ is a pivot if the distribution of $Q(\mathbf X, \vartheta)$ does not depend on $\vartheta$.
 \end{definition}
-
-Since the distribution of a pivot $Q(\mathbf X, \vartheta)$ is known, the quantiles $q_{\alpha}$ of its distribution can be obtained and do not depend on $\vartheta$. 
 
 \cite{balakrishnan2014method} state two conditions under which a pivot $Q$ can
 be used to obtain a CB.
-\begin{itemize}
-	\item 
-	The pivot $Q$ is \textbf{stochastically increasing or decreasing} in $\vartheta$, i. e. for all $\mathbf X$ and $\vartheta_1 < \vartheta_2$ it holds $Q(\mathbf X, \vartheta_1) \leq Q(\mathbf X, \vartheta_2)$ (or $Q(\mathbf X, \vartheta_1) \geq Q(\mathbf X, \vartheta_2)$).
-	\item
-	The equation $Q(\mathbf X, \vartheta)  = q_{1 - \alpha}$ for stochastically increasing $Q$ (or $Q(\mathbf X, \vartheta)  = q_{\alpha}$ if $Q$ is stochastically decreasing) is solvable in $\vartheta$ for all possible values of $\mathbf X$.
-\end{itemize}
 
-To find an upper CB, we have to solve the following inequalities for $\vartheta$.
+
+\begin{assumption}[Assumptions to get a lower (upper) CB] \label{assumptions for CB}
+	Let $\alpha \in (0, 1)$ and $Q(\mathbf X, \vartheta)$ be a pivot as defined in Definiton~\ref{def:pivot}. If the following two conditions are fulfilled, a lower and upper $(1-\alpha)$-CB can be obtained.
+	\begin{enumerate}
+		\item 
+		The pivot $Q$ is \textbf{monotone} in $\vartheta$ for all $\mathbf X$, i.e. for all $\vartheta_1, \vartheta_2 \in \Theta$ with $\vartheta_1 < \vartheta_2$ holds 
+		\[
+			Q(\mathbf X, \vartheta_1) \leq Q(\mathbf X, \vartheta_2)
+			\quad \text{or} \quad 
+			Q(\mathbf X, \vartheta_1) \geq Q(\mathbf X, \vartheta_2).
+		\]
+		\item
+		Let $q_\beta$ be the $\beta$-quantile of $Q(\mathbf X, \vartheta)$.
+		The equation 
+		\begin{equation} \label{equations for pivot}
+			Q(\mathbf X, \vartheta)  = q_{1 - \alpha}
+			\quad \text{and} \quad 
+			Q(\mathbf X, \vartheta)  = q_{\alpha}
+		\end{equation}
+		are solvable in $\vartheta$ for all possible values of $\mathbf X$.
+	\end{enumerate}
+\end{assumption}
+
+Since the distribution of a pivot $Q(\mathbf X, \vartheta)$ is known and does not depend on $\vartheta$, the quantiles $q_{\beta}$ of its distribution can be obtained and do not depend on $\vartheta$. 
 
 If $Q$ is increasing in $\vartheta$, the solution set of the inequality
 $Q(\mathbf X, \vartheta) \leq q_{1-\alpha}$ is an interval that is bounded from
@@ -99,7 +114,7 @@ bounded from above by some $U(\mathbf X)$ and
 	&= \mathbb P\left( \vartheta \leq U(\mathbf X) \right).
 \end{align*}
 
-
+In both cases, $U(\mathbf X)$ is an upper $(1-\alpha)$-CB.
 Analogously, a lower CB is obtained from the same pivot with the roles of the
 quantiles interchanged. 
 Table~\ref{tab:pivot bounds} summarizes which inequality yields which bound.
@@ -133,7 +148,8 @@ The following example shows how to get a CB using a pivot.
 	To obtain information about the unknown value of $\lambda$, we can construct an upper CB $U(\mathbf X)$.
 	It holds that 
 	\begin{align} \label{chi squared distributed}
-	2\lambda\sum_{i=1}^n X_i \sim \chi^2_{2n},
+		Q(\mathbf X, \lambda) :=
+		2\lambda\sum_{i=1}^n X_i \sim \chi^2_{2n},
 	\end{align}
     (see e.g. Model D 4.2. in \cite{cramer2008grundlagen}). Therefore, we can use the $(1-\alpha)$-quantile of the $\chi^2_{2n}$-distribution to obtain
 	\[
@@ -183,13 +199,10 @@ The following example shows how to get a CB using a pivot.
 		\right].
 	\]
 	
-	The random variable
-	\[
-	Q(\mathbf X, \lambda) = 2\lambda\sum_{i=1}^n X_i
-	\]
-	is the pivot in the sense of Definition~\ref{def:pivot}. It depends on both the data
+	The random variable $Q(\mathbf X, \lambda)$	is the pivot in the sense of Definition~\ref{def:pivot}. It depends on both the data
 	$\mathbf X$ and the unknown parameter $\lambda$, but its distribution
 	$\chi^2_{2n}$ is known and does not depend on the unknown parameter.
+	Also $\lambda \mapsto Q(\mathbf X, \lambda)$ is monotone increasing and the equations \eqref{equations for pivot} are solvable so Assumption~\ref{assumptions for CB} is satisfied.
 	
 	Let $\alpha = 0.05$, $n = 100$ and $\lambda = 2$. We can generate a random
 	realization of the sum $\sum_{i=1}^{100} X_i$ in the statistical software R with
@@ -270,28 +283,35 @@ If we want to bound the parameter $\theta$ from both sides, we can combine a low
 	for all $\vartheta \in \Theta$.
 \end{definition}
 
+Note that for a two-sided CI, the pivoting approach requires the equations
+\[
+Q(\mathbf{X}, \vartheta) = q_{1-\alpha/2}
+\quad \text{and} \quad
+Q(\mathbf{X}, \vartheta) = q_{\alpha/2}
+\]
+to be solvable for $\vartheta$, as described in Section~1~II in \cite{balakrishnan2014method}.
 
 \begin{example}
 For the scenario from Example~\ref{example:one sided CI}, we can also construct a two-sided CI.
-Again, we use the fact that $2\lambda\sum_{i=1}^n X_i$ is chi squared distributed as we saw in \eqref{chi squared distributed}
+Again, we use the fact that the pivot $Q(\mathbf X, \lambda) = 2\lambda\sum_{i=1}^n X_i$ is chi squared distributed as we saw in \eqref{chi squared distributed}
 Therefore,
 \begin{align*}
 	\mathbb{P}\left(
 	\chi^2_{2n,\alpha / 2}
 	\leq
-	2\lambda\sum_{i=1}^n X_i
+	Q(\mathbf X, \lambda)
 	\leq
 	\chi^2_{2n,1-\alpha/2}
 	\right)
 	&=
 	\mathbb{P}\left(
-	2\lambda\sum_{i=1}^n X_i
+	Q(\mathbf X, \lambda)
 	\leq
 	\chi^2_{2n,1-\alpha/2}
 	\right)
 	-
 	\mathbb{P}\left(
-	2\lambda\sum_{i=1}^n X_i
+	Q(\mathbf X, \lambda)
 	<
 	\chi^2_{2n,\alpha / 2}
 	\right) 
@@ -305,7 +325,11 @@ Therefore,
 
 
 As in Example~\ref{example:one sided CI}, 
-we can divide all parts of the inequality by $2\sum_{i=1}^n X_i$ and this gives
+we can divide all parts of the inequality $\chi^2_{2n,\alpha / 2}
+\leq
+Q(\mathbf X, \lambda)
+\leq
+\chi^2_{2n,1-\alpha/2}$ by $2\sum_{i=1}^n X_i$ and this gives
 \[
 	\mathbb{P}\left(
 	\frac{\chi^2_{2n,\alpha / 2 }}

@@ -10,10 +10,10 @@ this thesis with respect to three criteria:
 \end{itemize}
 We consider the following methods:
 \begin{itemize}
-	\item $C1^{\text{Type-I}}_{1-\alpha}$ and $C1^{\text{Type-II}}_{1-\alpha}$
-	\item $C2^{\text{Type-I}}_{1-\alpha}$ and $C2^{\text{Type-II}}_{1-\alpha}$
-	\item $C3^{\text{Type-I}}_{1-\alpha}$ and $C3^{\text{Type-II}}_{1-\alpha}$
-	\item $C4^{\text{Type-I}}_{1-\alpha}$ and $C4^{\text{Type-II}}_{1-\alpha}$
+	\item $C1_{\text{I}}$ and $C1_{\text{II}}$
+	\item $C2_{\text{I}}$ and $C2_{\text{II}}$
+	\item $C3_{\text{I}}$ and $C3_{\text{II}}$
+	\item $C4_{\text{I}}$ and $C4_{\text{II}}$
 	\item $C5_{1-\alpha}$
 	\item $C6_{1-\alpha}$
 	\item $C7_{1-\alpha}$
@@ -45,10 +45,10 @@ The methods can be divided into several groups with respect to their computation
 \begin{itemize}
 	\item the Monte Carlo methods of Lindqvist (also with the smaller values of $k$
 	and $m$), which are very time-consuming,
-	\item $C3^{\text{Type-I}}_{1-\alpha}$ and $C4^{\text{Type-I}}_{1-\alpha}$, which
+	\item $C3_{\text{I}}$ and $C4_{\text{I}}$, which
 	need more time because the corresponding inequalities have to be solved
 	numerically,
-	\item $C1^{\text{Type-I}}_{1-\alpha}$ and $C2^{\text{Type-I}}_{1-\alpha}$,
+	\item $C1_{\text{I}}$ and $C2_{\text{I}}$,
 	\item all remaining methods, which are based on pivoting with quantiles from
 	the \texttt{scipy.stats} library,
 	\item $C6_{1-\alpha}$ and $C7_{1-\alpha}$. These are also pivoting approaches
@@ -60,7 +60,7 @@ The methods can be divided into several groups with respect to their computation
 %There is a peak simulation time for the Monte Carlo interval with great simulation size at about $n = 45$. This is caused by an error in the simulation and can be disregarded.
 
 
-The interval width is very similar for all methods with ausnahme von $C2^{\text{Type-I}}_{1-\alpha}$ and $C2^{\text{Type-II}}_{1-\alpha}$. These intervals tend to be much wider for small sample sizes. We already noticed this in Figure~\ref{fig:C2 comparison Type-I II}.
+The interval width is very similar for all methods with ausnahme von $C2_{\text{I}}$ and $C2_{\text{II}}$. These intervals tend to be much wider for small sample sizes. We already noticed this in Figure~\ref{fig:C2 comparison Type-I II}.
 
 Also the non-coverage probability converges to $\alpha$ for all methods. We again see the oscillations  which we already observed in previous figures.
 
