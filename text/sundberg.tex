@@ -40,7 +40,7 @@ Those sections provide detailed derivations of the CIs under the different censo
 		\mathbb{P} \left( L( \mathbf X) \leq \frac{1}{\theta} \leq U(\mathbf X) \right)
 		\\
 		&=
-		\mathbb{P} \left( \frac{1}{L(\mathbf X)} \geq \frac{1}{\theta} \geq \frac{1}{U(\mathbf X)} \right),
+		\mathbb{P} \left( \frac{1}{L(\mathbf X)} \geq \theta \geq \frac{1}{U(\mathbf X)} \right),
 	\end{align*}
 	so $[1 / U(\mathbf X), 1 / L(\mathbf X)]$ is a $(1-\alpha)$-CI for the scale $\theta$.
 	
@@ -145,7 +145,7 @@ Hence it is not random, and its expected value is the constant itself
 
 %We will use $\hat\theta$ and $\mathcal{I}(\theta)$ later to construct CIs.
 
-\subsection{Type-II censoring}
+\subsection{Type-II censoring} \label{section:type-II MLE}
 
 Surprisingly, Type-II censored data leads to results that are similar to those for uncensored data.
 The likelihood function is
@@ -178,6 +178,27 @@ the sample size $n$ is replaced by the number $r$ of observed failures, and the 
 
 For $r = n$ we have $TTT_{\text{II}} = TTT_0$, so the uncensored case is included in Type-II censoring as a special case.
 
+\subsubsection{Normalized Spacings}
+
+Define the normalized spacings for $i \in \{0, \ldots, n-1\}$ as
+\begin{equation}  \label{normalized spacings}
+	D_i := (n-i)\left( X_{(i+1):n} - X_{i:n} \right)
+\end{equation}
+where we set $X_{0:n} = 0$.
+By Theorem~3.1.1 in~\cite{galambos2006characterizations}, the normalized spacings $D_0, \ldots, D_{n-1}$ are independent identically $\text{Exp}(\lambda)$ distributed.
+Furthermore, an index shift in the sums shows that
+\[
+TTT_{\text{II}} = \sum_{i=0}^{r-1} D_i .
+\]
+Since a sum of independent exponentially distributed random variables is Gamma distributed (see Example C1.16. (i) in \cite{cramer2008grundlagen}), we obtain
+\[
+TTT_{\text{II}} \sim \Gamma(r, \lambda).
+\]
+Scaling by $2\lambda$ yields
+\begin{equation} \label{distn for C6}
+	2\lambda \, TTT_{\text{II}} \sim \Gamma\!\left(r, \tfrac{1}{2}\right) = \chi^2_{2r}.
+\end{equation}
+We will use this distribution for $\chi^2$-based CIs in Section~\ref{section:chi based CI}.
 
 \subsection{Type-I censoring}
 
@@ -193,10 +214,10 @@ p := \mathbb{P}(X_i \leq c) = 1 - \exp(-\lambda c),
 \]
 and the observations are independent. 
 Hence $R_{\text{I}}$ is binomially distributed
-\[
-R_{\text{I}} \sim \mathrm{Bin} \left( n,\, 1 - \exp(-\lambda c) \right).
-\]
-
+\begin{equation} \label{R is bin distn}
+	R_{\text{I}} \sim \mathrm{Bin} \left( n,\, 1 - \exp(-\lambda c) \right)
+\end{equation}
+as we also saw in Section 2.2 in \cite{Sundberg2001}.
 If $R_{\text{I}} = 0$, no failures are observed and the likelihood reduces to
 \[
 L_{\text{I}}(\lambda) = \exp(-n\lambda c),
@@ -510,12 +531,12 @@ So we have the same result as in \eqref{distn for C1}. With this knowledge, we g
 	\leq 
 	z_{1 - \alpha / 2} 
 	\right) \\
-\intertext{and solve it algebraically for $\theta$}
+\intertext{and solve it algebraically for $\lambda$}
 	&=
 	\mathbb{P} \left( 
 	\hat \lambda_{\text{I}} \left( 1 - \frac{z_{1 - \alpha / 2}}{\sqrt{n (1 - \exp(-c \hat \lambda_{\text{I}}))}} \right)
 	\leq
-	\theta
+	\lambda
 	\leq
 	\hat \lambda_{\text{I}} \left( 1 + \frac{z_{1 - \alpha / 2}}{\sqrt{n (1 - \exp(-c \hat \lambda_{\text{I}}))}} \right)
 	\right).
@@ -552,10 +573,8 @@ We use both intervals on Type-I censored data. For $C1_{\text{II}}$, we plug in 
 	The non-coverage probabilities oscillate in $n$. The oscillations are greater for small $n$ and become smaller as $n$ increases. 
 	We can observe this in Table~\ref{tab:oszilattion C1}. There is a jump for $n = 6$ and for $n = 10$ but the other values are decreasing.
 	The reason is that the number of observed failures 
-	\[
-	R_{\text{I}} \sim \mathrm{Bin}\left(n, 1 - \exp(-c\lambda)\right)
-	\]
-	is discrete (see Section~2.2 in \cite{Sundberg2001}). 
+	$R_{\text{I}}$
+	is discrete (see \eqref{R is bin distn}). 
 	Given $R_{\text{I}} = j$, for a $j \in \{1, \ldots , n\}$, an interval has a certain coverage probability that depends on $j$. Note that the case $j = 0$ is excluded, because we need to condition on the event $R_{\text{I}} > 0$ to obtain a MLE.
 	
 	Using the law of total probability, the non-coverage probability is
@@ -929,15 +948,15 @@ We can observe the following in Figure~\ref{fig:C3 comparison Type-I II}.
 \subsection{Method C4}
 
 \subsubsection{Type-II censored data}
-Again, we will use the delta method but this time with the mapping $g(x) = x^{-1/3}$. 
-Again, we will use the asymptotic normality of the MLE~\eqref{Sundberg C3 distn}.
-It holds $g(Z) =\left(  \frac{ \theta}{\hat\theta} \right)^{\frac{1}{3}}, g(1) = 1$ and $|g'(1)|^2 = \frac{1}{9}$. If we plug in these realisations of $g$ into \eqref{C3 delta method Sundberg} we obtain
+Again, we use the delta method, but this time with the mapping $g(x) = x^{-1/3}$, together with the asymptotic normality of the MLE~\eqref{Sundberg C3 distn}.
+With $Z := \hat\lambda_{\text{II}}/\lambda$, we have
+$g(Z) = ( \lambda /\hat\lambda_{\text{II}} )^{1 / 3}, g(1) = 1$ and $|g'(1)|^2 = 1 / 9$. If we plug in these realisations of $g$ into \eqref{C3 delta method Sundberg} we obtain
 \begin{align*}
-	\sqrt{r} \left( \frac{\theta^{1 / 3} - \hat \theta^{1 / 3}}{\hat \theta^{1 / 3}} \right) \overset{d}{\longrightarrow} \mathcal N \left( 0, \frac{1}{9} \right).
+	\sqrt{r} \left( \frac{\lambda^{1 / 3} - \hat \lambda_{\text{II}}^{1 / 3}}{\hat \lambda_{\text{II}}^{1 / 3}} \right) \overset{d}{\longrightarrow} \mathcal N \left( 0, \frac{1}{9} \right).
 \end{align*}
-To get the standard normal distribution, one can multiply by $3$ what gives us
+To get the standard normal distribution, one can multiply the expression by $3$ leading to
 \begin{align}
-	3 \sqrt{r} \left( \frac{\theta^{1 / 3} - \hat \theta^{1 / 3}}{\hat \theta^{1 / 3}} \right) \overset{d}{\longrightarrow} \mathcal N \left( 0, 1 \right). \label{distn for C4}
+	3 \sqrt{r} \left( \frac{\lambda^{1 / 3} - \hat \lambda_{\text{II}}^{1 / 3}}{\hat \lambda_{\text{II}}^{1 / 3}} \right) \overset{d}{\longrightarrow} \mathcal N \left( 0, 1 \right). \label{distn for C4}
 \end{align}
 
 Using \eqref{distn for C4} gives for large $r$
@@ -948,19 +967,19 @@ Using \eqref{distn for C4} gives for large $r$
 	\left( 
 	z_{\alpha / 2} 
 	\leq
-	3 \sqrt{r} \left( \frac{\theta^{1 / 3} - \hat \theta^{1 / 3}}{\theta^{1 / 3}} \right)
+	3 \sqrt{r} \left( \frac{\lambda^{1 / 3} - \hat \lambda_{\text{II}}^{1 / 3}}{\lambda^{1 / 3}} \right)
 	\leq
 	z_{1 - \alpha / 2}
 	\right)
-	\intertext{what can be rearranged to}
+	\intertext{which can be rearranged to}
 	&=
 	\mathbb{P} 
 	\left( 
-	\left( 1 - \frac{z_{1 - \alpha / 2}}{3\sqrt{r}} \right)^3 \, \hat \theta
+	\left( 1 - \frac{z_{1 - \alpha / 2}}{3\sqrt{r}} \right)^3 \, \hat \lambda_{\text{II}}
 	\leq
-	\theta
+	\lambda
 	\leq
-	\left( 1 + \frac{z_{1 - \alpha / 2}}{3\sqrt{r}} \right)^3 \, \hat \theta
+	\left( 1 + \frac{z_{1 - \alpha / 2}}{3\sqrt{r}} \right)^3 \, \hat \lambda_{\text{II}}
 	\right)
 \end{align}
 All in all, we get the approximate CI
@@ -968,16 +987,16 @@ All in all, we get the approximate CI
 C4_{\text{II}}
 =
 \left[
-\left( 1 - \frac{z_{1 - \alpha / 2}}{3\sqrt{r}} \right)^3 \, \hat \theta 
+\left( 1 - \frac{z_{1 - \alpha / 2}}{3\sqrt{r}} \right)^3 \, \hat \lambda_{\text{II}} 
 ,
-\left( 1 + \frac{z_{1 - \alpha / 2}}{3\sqrt{r}} \right)^3 \, \hat \theta
+\left( 1 + \frac{z_{1 - \alpha / 2}}{3\sqrt{r}} \right)^3 \, \hat \lambda_{\text{II}}
 \right].
 \]
 
 \subsubsection{Type-I censored data}
 Similarly to the construction of $C3_{\text{II}}$, we can derive the asymptotic distribution 
 \begin{equation}
-	3 \sqrt{n (1 - \exp(-c \theta))} \frac{\theta^{1/3} - \hat \theta^{1/3}}{\theta^{1/3}}
+	3 \sqrt{n (1 - \exp(-c \lambda))} \frac{\lambda^{1/3} - \hat \lambda_{\text{I}}^{1/3}}{\lambda^{1/3}}
 	\overset{d}{\longrightarrow}
 	\mathcal N (0, 1).
 \end{equation}
@@ -985,7 +1004,7 @@ We can solve the inequality
 \[
 	-z_{1 - \alpha / 2} 
 	\leq
-	3 \sqrt{n (1 - \exp(-c \theta))} \frac{\theta^{1/3} - \hat \theta^{1/3}}{\theta^{1/3}}
+	3 \sqrt{n (1 - \exp(-c \lambda))} \frac{\lambda^{1/3} - \hat \lambda_{\text{I}}^{1/3}}{\lambda^{1/3}}
 	\leq 
 	z_{1 - \alpha / 2}
 \]
@@ -997,7 +1016,7 @@ numerically. Find an implementation in \texttt{Sundberg/sundberg\_type\_I.py} in
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/compare_type_I_type_II/C4.png}
 	\caption{
 		Non-coverage probability (left) and CI width (right) of $C4_{\text{I}}$ (red) and $C4_{\text{II}}$ (blue) plotted against sample sizes $n \in \{4, \ldots , 50\}$.
-		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1,\theta = 1, c = 0.5$ with the code in \texttt{Sundberg/compare.py} with the function \texttt{compare\_CI()}.
+		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1, \lambda = 1, c = 0.5$ with the code in \texttt{Sundberg/compare.py} with the function \texttt{compare\_CI()}.
 	}
 	\label{fig:C4 comparison Type-I II}
 \end{figure}
@@ -1011,7 +1030,7 @@ numerically. Find an implementation in \texttt{Sundberg/sundberg\_type\_I.py} in
 %\end{itemize}
 
 
-\section{Likelihood Based Confidence Interval} \label{section:likelihood based CI}
+\section{Likelihood Based Confidence Intervals} \label{section:likelihood based CI}
 
 \subsection{Method C5}
 
@@ -1019,19 +1038,22 @@ numerically. Find an implementation in \texttt{Sundberg/sundberg\_type\_I.py} in
 
 \subsubsection{Type-II censored data}
 The log-likelihood function for Type-II censored data is given by~\eqref{log likelihood function Type-II censored}.
-According to Wilks' theorem (for details about Wilks Theorem see Theorem 10.3.1 in \cite{casella2002statistical}), the likelihood ratio statistic converges in distribution to a $\chi^2_1$ distribution as the sample size increases, i. e. 
+According to Wilks' theorem (for details about Wilks' Theorem see Theorem 10.3.1 in \cite{casella2002statistical}), the likelihood ratio statistic converges in distribution to a $\chi^2_1$-distribution as the sample size increases, i. e. 
 \begin{equation} \label{Wilks Theorem}
-	2\left(\ell(\hat{\theta})-\ell(\theta)\right)
+	2\left(\ell_{\text{II}}(\hat{\lambda}_{\text{II}})-\ell_{\text{II}}(\lambda)\right)
 	\overset{d}{\longrightarrow}
-	\chi^2_1
+	\chi^2_1.
 \end{equation}
-Using basic calculus and substituting the MLE, \(\hat{\theta}=r/TTT\), as derived in~\eqref{MLE for Type-II censored}, we obtain
+
+Note that Wilks' theorem cannot be applied directly to the observations $X_{1:n}, \ldots, X_{r:n}$, since they are not independent. However, the normalized spacings $D_0, \ldots, D_{r-1}$ from~\eqref{normalized spacings} are independent and identically $\mathrm{Exp}(\lambda)$-distributed, and their likelihood function coincides with $L_{\text{II}}$. Hence, both lead to the same MLE and the same likelihood ratio statistic. Since the exponential distribution satisfies the regularity conditions of Wilks' theorem (see Miscellanea~10.6.2 in \cite{casella2002statistical}), applying the theorem to $D_0, \ldots, D_{r-1}$ yields~\eqref{Wilks Theorem}.
+
+Using basic calculus and substituting the MLE \(\hat{\lambda}_{\text{II}}=r/TTT_{\text{II}}\), as derived in~\eqref{MLE for Type-II censored}, we obtain
 \begin{align} \label{log likelihood wilk}
-	2\left(\ell(\hat{\theta})-\ell(\theta)\right)
+	2\left(\ell_{\text{II}}(\hat{\lambda}_{\text{II}})-\ell_{\text{II}}(\lambda)\right)
 	=
 	2r\left(
-	\frac{\theta}{\hat{\theta}}-1
-	-\log\left(\frac{\theta}{\hat{\theta}}\right)
+	\frac{\lambda}{\hat{\lambda}_{\text{II}}}-1
+	-\log\left(\frac{\lambda}{\hat{\lambda}_{\text{II}}}\right)
 	\right) 
 	\overset{d}{\longrightarrow}
 	\chi^2_1
@@ -1043,8 +1065,8 @@ Therefore, for sufficiently large \(r\), we have
 	1-\alpha \approx
 	\mathbb{P}\left(
 	2r  \left(
-	\frac{\theta}{\hat\theta}-1
-	-\log\left(\frac{\theta}{\hat\theta}\right)
+	\frac{\lambda}{\hat\lambda_{\text{II}}}-1
+	-\log\left(\frac{\lambda}{\hat\lambda_{\text{II}}}\right)
 	\right)
 	\leq \chi^2_{1,1-\alpha}
 	\right),
@@ -1058,24 +1080,24 @@ We can use the identity
 instead (see e.g. Lemma~5.3.2 in \cite{casella2002statistical}). This identity allows us to rewrite the inequality observed in~\eqref{C5 prob} as
 \begin{equation} \label{inequality C5}
 	2 r \left(
-	\frac{\theta}{\hat{\theta}}-1
-	-\log\left(\frac{\theta}{\hat{\theta}}\right)
+	\frac{\lambda}{\hat{\lambda}_{\text{II}}}-1
+	-\log\left(\frac{\lambda}{\hat{\lambda}_{\text{II}}}\right)
 	\right)
 	\leq z_{1-\alpha/2}^2.
 \end{equation}
-The CI can be obtained by solving this inequality for \(\theta\).
-To solve the inequality, we define the function
+The CI can be obtained by solving this inequality for \(\lambda\).
+To solve the inequality, we define the mapping
 \[
-h(x)=x-1-\log(x).
+h: (0, \infty) \to \mathbb R, \quad x \mapsto x-1-\log(x).
 \]
-for $x \in (0, \infty)$.
-Furthermore, for simplicity, we set \(t^*=\theta/\hat{\theta}\). With this notation,~\eqref{inequality C5} becomes
+Furthermore, for simplicity, we set \(t^*=\lambda/\hat{\lambda}_{\text{II}}\). With this notation,~\eqref{inequality C5} becomes
 \begin{equation} \label{inequality C5 h}
 	h(t^*) \leq \frac{z_{1-\alpha/2}^2}{2r}.
 \end{equation}
 
-As we can see in Figure~\ref{fig:h function C5}, the function \(h\) is strictly convex and has a unique global minimum at \(1\), where \(h(1)=0\). Moreover, \(h\) tends to infinity as \(x\) approaches $0$ or infinity. Consequently, for every constant \(K>0\), the equation \(h(x)=K\) has exactly two solutions, one in the interval \((0,1)\) and the other in \((1,\infty)\).
-These two solutions can be expressed using the Lambert \(W\) function. More precisely, the inverse functions on the two intervals are given by
+The function $h$ is strictly convex since $h''(x) = 1 / x^2 > 0$ for all $x\in (0, \infty)$. Furthermore, $h$ has a global unique minimum at $x = 1$, since $h'(1) = 1 - 1 / 1 = 0$.
+In Figure~\ref{fig:h function C5}, the function \(h\) is illustrated and we can see that $h$ is strictly convex and has a unique global minimum at \(1\), where \(h(1)=0\). Moreover, \(h\) tends to infinity as \(x\) approaches $0$ or infinity. Consequently, for every constant \(K>0\), the equation \(h(x)=K\) has exactly two solutions, one in the interval \((0,1)\) and the other in \((1,\infty)\).
+These two solutions can be expressed using the Lambert \(W\) function (for details about the Lambert $W$ function, see \cite{veberic2010having}). More precisely, the inverse functions on the two intervals are given by
 \begin{equation} \label{inverse of h}
 	h^{-1}_{|(0,1)}(y)
 	=
@@ -1086,8 +1108,7 @@ These two solutions can be expressed using the Lambert \(W\) function. More prec
 	-W_{-1}\left(-\exp(-y-1)\right),
 \end{equation}
 where \(W_0\) and \(W_{-1}\) denote the principal and the lower real branch of the Lambert \(W\) function.
-The values of the Lambert \(W\) function can be calculated numerically in Python using \texttt{scipy.special.lambertw}.
-For more details about the Lambertz W function see \cite{veberic2010having}.
+The values of the Lambert \(W\) function can be calculated numerically in Python using the package \texttt{scipy.special.lambertw}.
 Applying these inverse functions to~\eqref{inequality C5 h}, we obtain
 \[
 t^* \in
@@ -1112,21 +1133,23 @@ Finally, we define the lower and upper constants as
 \end{align}
 Thus, we have
 \[
-c_l \leq \frac{\theta}{\hat{\theta}} \leq c_u.
+c_l \leq \frac{\lambda}{\hat{\lambda}_{\text{II}}} \leq c_u.
 \]
-Since the MLE \(\hat{\theta}\) is positive, we can multiply all parts of the inequality by \(\hat{\theta}\) without changing the direction of the inequalities. Therefore, the resulting CI for \(\theta\) is
+Since the MLE \(\hat{\lambda}_{\text{II}}\) is almost surely positive, we can multiply all parts of the inequality by \(\hat{\lambda}_{\text{II}}\) without changing the direction of the inequalities. Therefore, the resulting CI for \(\lambda\) is
 \begin{equation*}
-	C5_{1-\alpha}
+	C5
 	=
-	[c_l\hat{\theta},\,c_u\hat{\theta}]
+	[c_l \hat{\lambda}_{\text{II}},
+	\,
+	c_u \hat{\lambda}_{\text{II}}]
 \end{equation*}
 with $c_l$ and $c_u$ defined as in \eqref{C5 constants}.
-It holds $c_l < 1$ because the left bound of $C5_{\text{II}}$ is supposed to be smaller than the MLE $\hat \theta$ and the other constant $c_u > 1$ is greater than 1, such that the right bound is greater than $\hat \theta$. One can visualize that $c_l \in (0, 1)$ and $c_u \in (1, \infty)$ in Figure~\ref{fig:h function C5}.
+It holds $c_l < 1$ because the left bound of $C5$ is supposed to be smaller than the MLE $\hat{\lambda}_{\text{II}}$ and the other constant $c_u > 1$ is greater than 1, such that the right bound is greater than $\hat{\lambda}_{\text{II}}$. One can visualize that $c_l \in (0, 1)$ and $c_u \in (1, \infty)$ in Figure~\ref{fig:h function C5}.
 
 \begin{figure}[htbp]
 	\centering	
 	\includegraphics[width=0.5\textwidth]{figures/Sundberg_figures/sundberg_C5/plot_h_for_c5}
-	\caption{Function $h: (0, \infty)  \to [0, \infty), h(x)= x - 1- \log(x)$ used to solve inequality~\eqref{inequality C5}. If we fix a constant $K > 0$, then the interval $[c_l, c_u]$ has all solution to the inequality $h(x)\leq K$.}
+	\caption{Function $h: (0, \infty)  \to \mathbb R, h(x)= x - 1- \log(x)$ used to solve inequality~\eqref{inequality C5}. If we fix a constant $K > 0$, then the interval $[c_l, c_u]$ has all solution to the inequality $h(x)\leq K$.}
 	\label{fig:h function C5}
 \end{figure}
 
@@ -1134,16 +1157,17 @@ It holds $c_l < 1$ because the left bound of $C5_{\text{II}}$ is supposed to be 
 
 \subsubsection{Type-I censored data}
 
-The regularity conditions for Wilks Theorem are also fulfilled for the log likelihood function~\eqref{log likelihood Type-I censored} and with \eqref{Wilks Theorem}, we can derive 
+The regularity conditions of Wilks' theorem are also satisfied for the log-likelihood function~\eqref{log likelihood Type-I censored}. Indeed, the observations can be written as $Y_i = (T_i, \delta_i)$ with $T_i = \min(X_i, c)$ and $\delta_i = \mathds{1}(X_i \leq c)$, $i = 1, \ldots, n$. Since each $Y_i$ depends only on $X_i$, the random vectors $Y_1, \ldots, Y_n$ are independent and identically distributed, and the log-likelihood is the sum of the terms $\log f(T_i, \delta_i \mid \lambda) = \delta_i \log\lambda - \lambda T_i$. 
+Hence, Wilks' theorem yields, as $n \to \infty$ with $c$ fixed
 \begin{equation}
-	2 R_{\text{I}} \left( \frac{\theta}{\hat \theta} - 1- \log \left( \frac{\theta}{\hat \theta} \right) \right) 
+	2 R_{\text{I}} \left( \frac{\lambda}{\hat \lambda_{\text{I}}} - 1- \log \left( \frac{\lambda}{\hat \lambda_{\text{I}}} \right) \right) 
 	\overset{d}{\longrightarrow}
 	\chi^2_1.
 \end{equation}
 
-The random variable $R_{\text{I}}$ and the MLE $\hat \theta$ are both functions of the data and we can just plug in the observed values. We get the same CI as in the Type-II case but now $r$ depends on the data, i.e. use $R_{\text{I}} = \sum_{i = 1}^n \mathds{1}(X_i < c)$ instead of the fixed value $r$.
+The random variable $R_{\text{I}}$ and the MLE $\hat \lambda_{\text{I}}$ are both functions of the data and we can just plug in the observed values. We get the same CI as in the Type-II case but now $r$ depends on the data, i.e. use $R_{\text{I}} = \sum_{i = 1}^n \mathds{1}(X_i < c)$ instead of the fixed value $r$.
 Note that this is exactly what \cite{Sundberg2001} proposed, so the results of 
-\texttt{sundberg\_type\_II.C5()} and \texttt{sundberg\_type\_I.C5()} will deliver the same results.
+\texttt{sundberg\_type\_II.C5()} and \texttt{sundberg\_type\_I.C5()} will yield the same results.
 
 
 
@@ -1151,8 +1175,8 @@ Note that this is exactly what \cite{Sundberg2001} proposed, so the results of
 	\centering
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/compare_type_I_type_II/C5.png}
 	\caption{
-		Non-coverage probability (left) and CI width (right) of $C5_{1-\alpha}$ plotted against sample sizes $n \in \{4, \ldots , 50\}$.
-		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1,\theta = 1, c = 0.5$ with the code in \texttt{Sundberg/compare.py} with the function \texttt{compare\_CI()}.
+		Non-coverage probability (left) and CI width (right) of $C5$ plotted against sample sizes $n \in \{4, \ldots , 50\}$.
+		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1,\lambda = 1, c = 0.5$ with the code in \texttt{Sundberg/compare.py} with the function \texttt{compare\_CI()}.
 	}
 	\label{fig:C5 comparison Type-I II}
 \end{figure}
@@ -1164,136 +1188,132 @@ Note that this is exactly what \cite{Sundberg2001} proposed, so the results of
 
 
 \subsubsection{Type-II censored data}
-Define the normalized spacings for $i \in \{0, \ldots, n-1\}$ as
-\[
-D_i := (n-i)\left( X_{(i+1):n} - X_{i:n} \right)
-\]
-where we set $X_{0:n} = 0$.
-By Theorem~3.1.1 in~\cite{galambos2006characterizations}, the normalized spacings $D_0, \ldots, D_{n-1}$ are independent identically $\text{Exp}(\theta)$ distributed.
-Furthermore, an index shift in the sums shows that
-\[
-TTT = \sum_{i=0}^{r-1} D_i .
-\]
-Since a sum of independent exponentially distributed random variables is Gamma distributed (see Example C1.16. (i) in \cite{cramer2008grundlagen}), we obtain
-\[
-TTT \sim \Gamma(r, \theta).
-\]
-Scaling by $2\theta$ yields
-\begin{equation} \label{distn for C6}
-	2\theta \, TTT \sim \Gamma\!\left(r, \tfrac{1}{2}\right) = \chi^2_{2r}.
-\end{equation}
 
-Because the distribution in~\eqref{distn for C6} is known exactly, it holds for every $r \geq 1$ that
+In Section~\ref{section:type-II MLE}, we derived the exact distribution of $2\lambda \, TTT_{\text{II}}$ in \eqref{distn for C6} as
+\[
+	2\lambda \, TTT_{\text{II}} \sim \chi^2_{2r}.
+\]
+Therefore, it holds for every $r \geq 1$ that
 \begin{align*}
 	1 - \alpha
 	&=
 	\mathbb{P}\left( \chi^2_{2r,\,\alpha/2}
 	\leq
-	2\theta \, TTT
+	2\lambda \, TTT_{\text{II}}
 	\leq
 	\chi^2_{2r,\,1-\alpha/2}
 	\right) \\
 	&=
-	\mathbb{P}\left( \frac{\chi^2_{2r,\,\alpha/2}}{2 \, TTT}
+	\mathbb{P}\left( \frac{\chi^2_{2r,\,\alpha/2}}{2 \, TTT_{\text{II}}}
 	\leq
-	\theta
+	\lambda
 	\leq
-	\frac{\chi^2_{2r,\,1-\alpha/2}}{2 \, TTT}
+	\frac{\chi^2_{2r,\,1-\alpha/2}}{2 \, TTT_{\text{II}}}
 	\right) \\
-	\intertext{and substituting the MLE $\hat\theta = r / TTT$, we get}
+	\intertext{and substituting the MLE $\hat\lambda_{\text{II}} = r / TTT_{\text{II}}$, we get}
 	&=
 	\mathbb{P}\left(
-	\frac{\chi^2_{2r,\,\alpha/2}}{2r}\,\hat\theta
+	\frac{\chi^2_{2r,\,\alpha/2}}{2r}\,\hat\lambda_{\text{II}}
 	\leq
-	\theta
+	\lambda
 	\leq
-	\frac{\chi^2_{2r,\,1-\alpha/2}}{2r}\,\hat\theta
+	\frac{\chi^2_{2r,\,1-\alpha/2}}{2r}\,\hat\lambda_{\text{II}}
 	\right).
 \end{align*}
 
-Hence, an exact $(1-\alpha)$ CI for $\theta$ is given by
+Hence, an exact $(1-\alpha)$-CI for $\lambda$ is given by
 \[
-C6_{1-\alpha} = \left[
-\frac{\chi^2_{2r,\,\alpha/2}}{2r}\,\hat\theta,\;
-\frac{\chi^2_{2r,\,1-\alpha/2}}{2r}\,\hat\theta
+C6 = \left[
+\frac{\chi^2_{2r,\,\alpha/2}}{2r}\,\hat\lambda_{\text{II}},\;
+\frac{\chi^2_{2r,\,1-\alpha/2}}{2r}\,\hat\lambda_{\text{II}}
 \right].
 \]
 
 
 \subsubsection{Type-I censored data}
-For Type-I censored data the number of observed failures $R_{\text{I}}$ is random, and the statistic $2 \theta \, TTT$ is no longer $\chi^2$-distributed. 
-In the Type-II case the identity $TTT=\sum_{i=0}^{r-1}D_i$ holds with a fixed number of summands, whereas for Type-I censoring, we have a random number of summands.
 
-We can also see that the statistic is not $\chi^2$ distributed by analysing the support. A $\chi^2$ distribution has support $(0, \infty)$, but the total time of test in a Type-I setting can be bounded
+\textcolor{red}{($\star$) Hier nochmal arbeiten}
+
+For Type-I censored data the number of observed failures $R_{\text{I}}$ is random, and the statistic $2 \lambda \, TTT_{\text{I}}$ is no longer $\chi^2$-distributed. 
+In the Type-II case the identity $TTT_{\text{II}}=\sum_{i=0}^{r-1}D_i$ holds with a fixed number of summands, whereas for Type-I censoring, we have a random number of summands
 \[
-	2 \theta \, TTT \leq 2 \theta \, nc 
+	TTT_{\text{I}}=\sum_{i=0}^{R_{\text{I}}-1}D_i.
+\]
+
+We can also see that the statistic is not $\chi^2$-distributed by analysing the support. A $\chi^2$-distribution has support $(0, \infty)$, but $TTT_{\text{I}}$ can be bounded
+\[
+	2 \lambda \, TTT_{\text{I}} \leq 2 \lambda \, nc 
 \]
 because every observation must be smaller or equal to the censoring time $c$. 
 
-Still, \cite{Sundberg2001} proposes to plug in the observed $R_{\text{I}}$ into the CI $C6_{1-\alpha}$ and use it for Type-I censored data. In Figure~\ref{fig:C6 exact vs asymptotic}, one can see that $C6_{1-\alpha}$ is an exact CI for Type-II censored data, but it also seems to be an approximate CI for Type-I censored data. 
+Still, \cite{Sundberg2001} proposes to plug in the observed $R_{\text{I}}$ into the CI $C6$ and use it for Type-I censored data. In Figure~\ref{fig:C6 exact vs asymptotic}, one can see that $C6$ is an exact CI for Type-II censored data, but it also seems to be an approximate CI for Type-I censored data. 
 
 
-Interestingly, it holds that
+Interestingly, it holds for $r \to \infty$
 \[
-\frac{\chi^2_{2r,\alpha/2}}{2r} \,  \overset{r \to \infty}{\longrightarrow} \, 1 + \frac{z_{\alpha/2}}{\sqrt{r}}
+\frac{\chi^2_{2r,\alpha/2}}{2r} \,  \approx \, 1 + \frac{z_{\alpha/2}}{\sqrt{r}}
 \]
-which we can show by noting that $\chi^2_{2r}$ is a sum of $r$ iid $\chi^2_2$ random variables and using the central
-limit theorem and the convergence of quantiles (see, e.g. Lemma 21.2 in \cite{van2000asymptotic}).
-The left side is $c_l$ of $C6_{1-\alpha}$ and the right side is $c_l$ of $C2_{\text{II}}$. The same hols for the constants $c_u$.
+(see, e.g. Chapter 18 in \cite{johnson1994continuous} \textcolor{red}{($\star$) Nochmal nachschauen wo das genau steht in Medienbib??}).
+The left side is $c_l$ of $C6$ and the right side is $c_l$ of $C2_{\text{II}}$. The same holds for the constants $c_u$.
 
-Therefore it follows that $C6_{1-\alpha}$ is asymptotically
+Therefore it follows that $C6$ is asymptotically
 equal to $C2_{\text{II}}$, which is also an asymptotic CI for Type-I censored data.
 
 To see this, note that if we use $r = R_{\text{I}}$, the coverage probability of
 $C2_{\text{II}}$ is given by
 \begin{equation*}
-	\mathbb{P}\left( \theta \in C2_{\text{II}} \right)
+	\mathbb{P}\left( \lambda \in C2_{\text{II}} \right)
 	=
 	\mathbb{P}\left( -z_{1-\alpha/2} \leq
-	\sqrt{R_{\text{I}}}\left( \frac{\hat\theta}{\theta} - 1 \right) \leq z_{1-\alpha/2} \right).
+	\sqrt{R_{\text{I}}}\left( \frac{\hat\lambda_{\text{II}}}{\lambda} - 1 \right) \leq z_{1-\alpha/2} \right).
 \end{equation*}
-By the law of large numbers, $R_{\text{I}} / \mathbb{E}(R_{\text{I}}) \overset{P}{\longrightarrow} 1$.
+By the law of large numbers, $R_{\text{I}} / \mathbb{E}(R_{\text{I}}) \overset{n \to \infty}{\longrightarrow} 1$.
 Combined with the asymptotic normality of the MLE and Slutsky's theorem, this yields
 \[
-\sqrt{R_{\text{I}}}\left( \frac{\hat\theta}{\theta} - 1 \right)
+\sqrt{R_{\text{I}}}\left( \frac{\hat\lambda_{\text{II}}}{\lambda} - 1 \right)
 \overset{d}{\longrightarrow} \mathcal{N}(0, 1).
 \]
 Since $R_{\text{I}} \to \infty$ as $n \to \infty$, we conclude that the coverage probability
 satisfies
 \[
-\mathbb{P}\left( \theta \in C2_{\text{II}} \right) \approx 1 - \alpha .
+\mathbb{P}\left( \lambda \in C2_{\text{II}} \right) \overset{n \to \infty}{\longrightarrow} 1 - \alpha .
 \]
-Therefore, $C2_{\text{II}}$ is an asymptotic confidence interval for
-$\theta$ under Type-I censoring. Since $C6_{1-\alpha}$ is asymptotically equivalent
+Therefore, $C2_{\text{II}}$ is an asymptotic CI for
+$\theta$ under Type-I censoring. Since $C6$ is asymptotically equivalent
 to this interval, it is an asymptotic CI as well.
 
 
 
-The mean interval width of $C6_{1-\alpha}$ used on Type-II censored data does not have a smooth form. This is because we chose $r = \lfloor n / 2 \rfloor$ as the censoring parameter. For example, $r$ is the same for $n = 4$ and $n = 5$, so the mean interval widths are the same, since they only depend on $r$. Therefore, this phenomenon comes only from our choice of $r$.
+The mean interval width of $C6$ used on Type-II censored data does not have a smooth form. This is because we chose $r = \lfloor n / 2 \rfloor$ as the censoring parameter. For example, $r$ is the same for $n = 4$ and $n = 5$, so the mean interval widths are the same, since they only depend on $r$. Therefore, this phenomenon comes only from our choice of $r$.
 
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/C6_C7_exact_vs_asymptotic/C6_theta1_nu0.5_n_sim100000.png}
-	\caption{Sample size $n$ vs non-coverage probability (left) and CI width (right) for $C6_{1-\alpha}$ for Type-I censored data (red) and Type-II censored data (blue). Parameters are $\theta = 1, \alpha = 0.1$, for Type-I censoring $c = 0.5$ and for Type-II censoring $r = \lfloor n / 2 \rfloor$}
+	\caption{Sample size $n$ vs non-coverage probability (left) and CI width (right) for $C6$ for Type-I censored data (red) and Type-II censored data (blue). Parameters are $\lambda = 1, \alpha = 0.1$, for Type-I censoring $c = 0.5$ and for Type-II censoring $r = \lfloor n / 2 \rfloor$}
 	\label{fig:C6 exact vs asymptotic}
 \end{figure}
 
 
 
 \subsection{Method C7} \label{section:C7}
-\cite{Sundberg2001} proposes to use the $\chi^2_{2r+1}$ distribution instead of the $\chi^2_{2r}$ distribution.
-A heuristic motivation is the following. For Type-I censored data, the total time on test satisfies $S_{R_{\text{I}}} \leq TTT < S_{R_{\text{I}} +1}$ with $S_k = \sum_{i=0}^{k-1} D_i \sim \Gamma(k,\theta)$, so $2\theta\, TTT$ lies between a $\chi^2_{2R_{\text{I}}}$ and a $\chi^2_{2R_{\text{I}}+2}$ distributed random variable. Using $2r+1$ degrees of freedom corresponds to the midpoint of these two cases. This gives
+\cite{Sundberg2001} proposes to use the quantiles of the $\chi^2_{2r+1}$-distribution instead of those of the $\chi^2_{2r}$-distribution.
+A heuristic motivation is the following. 
+
+For Type-I censored data, the total time on test satisfies $S_{R_{\text{I}}} \leq TTT_{\text{I}} < S_{R_{\text{I}}+1}$ almost surely, where $S_k = \sum_{i=0}^{k-1} D_i$ and $2\lambda S_k \sim \chi^2_{2k}$ for fixed $k \in \{1, \ldots, n\}$ (see \eqref{distn for C6}). Since $\chi^2_{2k}$ is stochastically smaller than $\chi^2_{2k+2}$, this suggests, heuristically, that the distribution of $2\lambda\, TTT_{\text{I}}$ is stochastically bounded from below by $\chi^2_{2R_{\text{I}}}$ and from above by $\chi^2_{2R_{\text{I}}+2}$, i.e.\ it is stochastically ordered between these two distributions.
+
+%For Type-I censored data, the total time on test satisfies $S_{R_{\text{I}}} \leq TTT_{\text{I}} < S_{R_{\text{I}} +1}$ with $S_k = \sum_{i=0}^{k-1} D_i \sim \Gamma(k,\lambda)$ for fixed $k \in \{1, \ldots , n\}$, so $2\lambda\, TTT_{\text{I}}$ lies between a $\chi^2_{2R_{\text{I}}}$ and a $\chi^2_{2R_{\text{I}}+2}$-distributed random variable. 
+
+The degrees of freedom $2r$ and $2r+2$ of the two bounding distributions have the midpoint $2r+1$. Following \cite{Sundberg2001}, we therefore approximate the distribution of $2\lambda \, TTT$ by a $\chi^2_{2r+1}$-distribution, i.e.\ we use
 \[
-C7_{1 - \alpha} = \left[
-\frac{\chi^2_{2r+1,\, \alpha / 2}}{2r}\, \hat \theta,\;
-\frac{\chi^2_{2r+1,\, 1 - \alpha / 2}}{2r}\, \hat \theta
+C7 = \left[
+\frac{\chi^2_{2r+1,\, \alpha / 2}}{2r}\, \hat \lambda,\;
+\frac{\chi^2_{2r+1,\, 1 - \alpha / 2}}{2r}\, \hat \lambda
 \right],
 \]
-with $r$ replaced by the observed number of failures $R_{\text{I}}$ for Type-I censored data.
+with $r$ replaced by the observed number of failures $R_{\text{I}}$ for Type-I censored data and $\hat \lambda \in \{\hat \lambda _{\text{I}}, \hat \lambda _{\text{II}}\}$ depending on which censoring scheme is used.
 
-For Type-II censored data, $2\theta \cdot TTT \sim \chi^2_{2r}$ holds exactly. Thus $C7_{1-\alpha}$ is no longer an exact CI for Type-II censored data. 
-
-In Figure~\ref{fig:C7 exact vs asymptotic}, we can observe that $C7_{1 - \alpha}$ is not an exact CI for Type-II censored data anymore, but asymptotic in both cases. 
+For Type-II censored data, $2\lambda \, TTT_{\text{II}} \sim \chi^2_{2r}$ holds exactly. Thus $C7$ is no longer an exact CI for Type-II censored data. 
+In Figure~\ref{fig:C7 exact vs asymptotic}, we can observe that $C7$ is not an exact CI for Type-II censored data anymore, but asymptotic in both cases. 
 
 
 
@@ -1304,11 +1324,28 @@ In Figure~\ref{fig:C7 exact vs asymptotic}, we can observe that $C7_{1 - \alpha}
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/C6_C7_exact_vs_asymptotic/C7_theta1_nu0.5_n_sim100000.png}
-	\caption{Sample size $n$ vs non-coverage probability (left) and CI width (right) for $C7_{1-\alpha}$ for Type-I censored data (red) and Type-II censored data (blue). Parameters are $\theta = 1, \alpha = 0.1$, for Type-I censoring $c = 0.5$ and for Type-II censoring $r = \lfloor n / 2 \rfloor$}
+	\caption{Sample size $n$ vs non-coverage probability (left) and CI width (right) for $C7$ for Type-I censored data (red) and Type-II censored data (blue). Parameters are $\lambda = 1, \alpha = 0.1$, for Type-I censoring $c = 0.5$ and for Type-II censoring $r = \lfloor n / 2 \rfloor$}
 	\label{fig:C7 exact vs asymptotic}
 \end{figure}
 
 
+
+\section{One-Sided Confidence Intervals}
+
+One-sided CIs can also be constructed instead of the two-sided intervals C1--C7.
+
+Note that the intervals $C1_{\text{II}}, C2_{\text{II}}, C3_{\text{II}}, C4_{\text{II}}, C5, C6, C7$ all have the form $[c_l \hat{\lambda}, c_u \hat{\lambda}]$ and are constructed such that both tail probabilities are equal to $\alpha/2$, i.e.
+\begin{align*}
+	\mathbb{P} \left( \lambda < c_l \hat{\lambda} \right)
+	=
+	\mathbb{P} \left( \lambda > c_u \hat{\lambda} \right)
+	=
+	\alpha / 2.
+\end{align*}
+
+Therefore, the intervals $[c_l \hat{\lambda}, \infty)$ and $(0, c_u \hat{\lambda}]$ are $(1-\alpha/2)$-CIs.
+
+For example, to construct a one-sided $95\%$-CI, the corresponding bound from a two-sided $90\%$-CI $[c_l \hat{\lambda}, c_u \hat{\lambda}]$ can be used. Thus, $[c_l \hat{\lambda}, \infty)$ and $(0, c_u \hat{\theta}]$ are one-sided $95\%$-CIs.
 
 
 
@@ -1327,9 +1364,9 @@ as discussed in Remark~\ref{remark rate to scale}.
 
 In \cite{bartholomew1963sampling}, the exact distribution of $\hat \theta _{\text{I}}$ conditioned on $R_{\text{I}} > 0$ is given. Theorem 4.1.1 in \cite{lawless2011statistical} gives the distribution of $\hat \theta _{\text{II}}$ and  
 Corollary~2.2 and Corollary~3.2 in \cite{childs2003exact} give the CDFs of the MLEs $\hat\theta_{\text{HCS I}}$ and $\hat\theta_{\text{HCS II}}$. Hence, the distribution of the MLE under (hybrid) censoring is known explicitly, although it has a complicated form.
-By pivoting the CDF of the MLE, we can then construct a CI for the rate $\theta$.
+By pivoting the CDF of the MLE, we can then construct a CI for the scale $\theta$.
 
-
+Let $\hat \theta$ be a MLE of independent identically exponentially distributed censored data, i. e. we set $\hat \theta \in \{\hat \theta_0, \hat \theta_{\text{I}}, \hat \theta_{\text{II}}, \hat \theta_{\text{HCS I}}, \hat \theta_{\text{HCS II}}\}$ depending on the used censoring scheme.
 In this section, using the notation of Definition~\ref{def:pivot}, we consider the pivot
 \begin{equation} \label{pivot censopy}
 	Q(\mathbf X, \theta) := \mathbb{P}_{\theta} \left( \hat \theta \leq \hat \theta(\mathbf X) \right) 
@@ -1339,25 +1376,31 @@ In this section, using the notation of Definition~\ref{def:pivot}, we consider t
 where $\hat \theta(\mathbf X)$ is the observed value of the MLE and $F^{\hat \theta}_\theta$ the CDF of the MLE $\hat \theta$ under the parameter $\theta$.
 
 For a fixed observation, the mapping $\theta \mapsto Q(\mathbf{X}, \theta))$ is decreasing, as Figures~\ref{fig:pivoting with t = 1} and~\ref{fig:pivoting with t = 2} illustrate for $\hat\theta_{\text{obs}} \in \{1, 2\}$.
-In fact, \cite{balakrishnan2009stochastic} showed that $\theta \mapsto Q(\mathbf{X}, \theta))$ is decreasing for all values of fixed values of $\hat \theta(\mathbf X)$ under all censoring schemes considered in this thesis, i.e.\ the MLE $\hat\theta$ is stochastically increasing in $\theta$.
+In fact, \cite{balakrishnan2009stochastic} showed that $\theta \mapsto Q(\mathbf{X}, \theta))$ is decreasing for all fixed values of $\hat \theta(\mathbf X)$ under all censoring schemes considered in this thesis, i.e.\ the MLE $\hat\theta$ is stochastically increasing in $\theta$.
  Hence, the preliminaries from Assumption~\ref{assumptions for CB} are fulfilled.
  
 Note that the distribution of $Q(\mathbf X, \theta)$ is a standard uniform distribution $\mathcal U (0, 1)$ because of Theorem 2.1.10 in \cite{casella2002statistical}, so the quantiles are simply given by $q_\alpha = \alpha$ for $\alpha \in (0, 1)$.
 
 So since $\theta \mapsto Q(\mathbf X, \theta)$ is monotone decreasing, the equation
 \begin{align}
-	Q(\mathbf X, \theta) = 1 - \frac{\alpha}{2} \label{eq for pivoting 1} \\
+	Q(\mathbf X, \theta) = q_{1 - \alpha / 2} 
+	&\iff
+	F^{\hat \theta}_\theta(\hat \theta(\mathbf X)) = 1 - \frac{\alpha}{2}
+	\label{eq for pivoting 1} \\
 	\intertext{gives the lower bound and the equation}
-	Q(\mathbf X, \theta) = \frac{\alpha}{2} \label{eq for pivoting 2}
+	Q(\mathbf X, \theta) = q_{\alpha / 2} 
+	&\iff
+	F^{\hat \theta}_\theta(\hat \theta(\mathbf X)) = \frac{\alpha}{2}
+	\label{eq for pivoting 2}
 \end{align}
 gives the upper bound of a two-sided CI.
 
 In \cite{Cramer2026a}, a Python package named \texttt{CensoPy} is introduced which allows us to numerically approximate $F^{\hat \theta}_\theta$ for a wide range of censoring schemes. So the distribution of the pivot \eqref{pivot censopy} is available what enables us to find a CI by pivoting the CDF.
 
+Concretely, \texttt{CensoPy} approximates the CDF $F^{\hat \theta}_\theta$ using a B-Spline representation \textcolor{red}{($\star$) Kurz angeben, wie die representation von CensoPy mit B-Splines aussieht.}
 
 
-
-In \texttt{Sundberg/pivoting\_with\_censopy.py}, we can see the implementation of \texttt{find\_CI\_pivoting\_with\_censopy()} which allows us to obtain the solution of \eqref{eq for pivoting 1} and \eqref{eq for pivoting 2} for (hybrid) Type-I and (hybrid) Type-II censoring.
+In \texttt{Sundberg/pivoting\_with\_censopy.py}, we can see the implementation of a function named \texttt{find\_CI\_pivoting\_with\_censopy()} which allows us to obtain the solution of \eqref{eq for pivoting 1} and \eqref{eq for pivoting 2} for (hybrid) Type-I and (hybrid) Type-II censoring.
 
 
 Figure~\ref{fig:pivoting_example} shows an example of the pivoting approach with
@@ -1384,7 +1427,7 @@ For $\alpha = 0.05$ and a fixed censoring time $c > 0$, we apply the pivoting ap
 	\centering
 	\begin{tabular}{ccccc}
 		\toprule
-		$c$ & $R$ & $TTT$ & $\hat\theta(\mathbf X)$ & CI for $\theta$ \\
+		$c$ & $R_{\text{I}}$ & $TTT_{\text{I}}$ & $\hat\theta_{\text{I}}(\mathbf X)$ & CI for $\theta$ \\
 		\midrule
 		$50$ & $8$  & $252$ & $31.5$ &  $[17.16,\ 70.23]$\\
 		$75$ & $10$ & $288$ & $28.8$ &  $[16.47,\ 60.92]$\\
@@ -1442,27 +1485,6 @@ For $\alpha = 0.05$ and a fixed censoring time $c > 0$, we apply the pivoting ap
 \end{figure}
 
 
-\section{Deriving a One-Sided Confidence Interval}
-
-One-sided CIs can also be constructed instead of the two-sided intervals C1--C7.
-
-The intervals $[c_l \hat{\theta}, c_u \hat{\theta}]$ are constructed such that both tail probabilities are equal to $\alpha/2$, i.e.
-\begin{align*}
-	\mathbb{P} \left( \theta < c_l \hat{\theta} \right)
-	=
-	\mathbb{P} \left( \theta > c_u \hat{\theta} \right)
-	=
-	\alpha / 2.
-\end{align*}
-
-Therefore, the intervals $[c_l \hat{\theta}, \infty)$ and $(0, c_u \hat{\theta}]$ are $(1-\alpha/2)$-CIs.
-
-For example, to construct a one-sided $95\%$ CI, the corresponding bound from a two-sided $90\%$ CI $[c_l \hat{\theta}, c_u \hat{\theta}]$ can be used. Thus, $[c_l \hat{\theta}, \infty)$ and $(0, c_u \hat{\theta}]$ are one-sided $95\%$ CIs.
-
-In the file \texttt{Sundberg/non\_coverage\_prob/ncp\_with\_censopy.py}, one get set the global parameter \texttt{ci\_type = 1}, to get the non-coverage probabilities from the upper and lower $(1- \alpha)$-CIs.
-
-
-
 
 \section{Non-Coverage Probability}
 
@@ -1471,64 +1493,68 @@ In this section, we establish a method to calculate the theoretical non-coverage
 \[
 \text{CI} = [c_l \hat{\theta}, c_u \hat{\theta}]
 \]
-which we have in all methods from~\cite{Sundberg2001}, i.e. in the CIs
-$C1^{\text{Type-II}}_{1 - \alpha}$, 
-$C2^{\text{Type-II}}_{1 - \alpha}$, 
-$C3^{\text{Type-II}}_{1 - \alpha}$, 
-$C4^{\text{Type-II}}_{1 - \alpha}$, 
-$C5_{1 - \alpha}$, 
-$C6_{1 - \alpha}$ and
-$C7_{1 - \alpha}$.
+where $\hat \theta$ is a MLE of $\theta$ under the predetemined censoring scheme. All methods from~\cite{Sundberg2001}, i.e. in the CIs
+$C1_{\text{II}}$, 
+$C2_{\text{II}}$, 
+$C3_{\text{II}}$, 
+$C4_{\text{II}}$, 
+$C5$, 
+$C6$ and
+$C7$ have this form.
 
-The non-coverage probability of a two sided intercal can be expressed in terms of the CDF of the MLE as
+The non-coverage probability of a two sided interval can be expressed in terms of the CDF of the MLE as
 \begin{align} \label{non cover prob for uncensored}
 	\mathbb{P} \left( \text{non-coverage} \right)
 	&=
-	\mathbb{P} (\theta \notin \text{CI}) \notag \\
+	\mathbb{P}_\theta (\theta \notin \text{CI}) \notag \\
 	&=
-	\mathbb{P} \left( \theta < c_l \hat{\theta} \right)
+	\mathbb{P}_\theta \left( \theta < c_l \hat{\theta} \right)
 	+
-	\mathbb{P} \left( \theta > c_u \hat{\theta} \right) \notag \\
+	\mathbb{P}_\theta \left( \theta > c_u \hat{\theta} \right) \notag \\
 	&=
-	1 - F^{\hat{\theta}} \left( \frac{\theta}{c_l} \right)
-	+ F^{\hat{\theta}} \left( \frac{\theta}{c_u} \right).
+	1 - F_\theta^{\hat{\theta}} \left( \frac{\theta}{c_l} \right)
+	+ F_\theta^{\hat{\theta}} \left( \frac{\theta}{c_u} \right).
 \end{align}
 
-The CDF of the MLE $\hat{\theta}$ depends on the specific censoring scheme. We first consider the case without censoring and derive the corresponding CDF in Section~\ref{section:non cov for non-censored}. For the Type-I censoring schemes, we use the Python package \texttt{CensoPy} from~\cite{Cramer2026a}. We discuss using CensoPy to obtain the non-coverage probability in the case of Type-I censoring in Section~\ref{section:non cov for type 1}.
+The CDF of the MLE $\hat{\theta}$ depends on the specific censoring scheme. We first consider the case without censoring and derive the corresponding CDF in Section~\ref{section:non cov for non-censored}. For the Type-I censoring schemes, we use the Python package \texttt{CensoPy} from~\cite{Cramer2026a}. We discuss using \texttt{CensoPy} to obtain the non-coverage probability in the case of Type-I censoring in Section~\ref{section:non cov for type 1}.
 
 We then plot the non-coverage probabilities against the sample size $n$ for different degrees of censoring and different confidence levels $\alpha$.
 
 
 
 % Kritik an Sundberg
-The idea in~\cite{Sundberg2001} for deriving the non-coverage probability is to find the CDF $F^{\hat\theta}$ of the MLE. For the parameterisation $\mathrm{Exp}(1/\theta)$, it holds that
+The idea in~\cite{Sundberg2001} for deriving the non-coverage probability of Type-I censored independent identically $\mathrm{1 / \theta}$-distributed random variables $X_1, \ldots , X_n$ is to find the CDF $F^{\hat\theta}_\theta$ of the MLE $\hat \theta_{\text{I}}$. It holds that
 \begin{align*}
-	F^{\hat\theta}(t)
+	F^{\hat\theta_{\text{I}}}_\theta(t)
 	&=
-	\mathbb{P}\left(\hat\theta < t\right)
+	\mathbb{P}_\theta\left(\hat\theta_{\text{I}} < t\right)
 	=
-	\mathbb{P}\left(\frac{TTT}{R_{\text{I}}} < t\right). \\
-	\intertext{Conditionally on $R_{\text{I}} = k$ with $k \geq 1$, the $TTT$ can be written as $TTT \overset{d}{=} \sum_{i=1}^{k} Z_i + (n-k)\,c$, where $Z_1, \dots, Z_k$ are iid random variables with an exponential distribution truncated at $c$. Hence, by the law of total probability,}
+	\mathbb{P}_\theta\left(\frac{TTT_{\text{I}}}{R_{\text{I}}} < t\right). \\
+	\intertext{Conditionally on $R_{\text{I}} = k$ with $k \geq 1$, the total time on test can be written as $TTT_{\text{I}} \overset{d}{=} \sum_{i=1}^{k} Z_i + (n-k)\,c$, where $Z_1, \dots, Z_k$ are iid random variables with an exponential distribution truncated at $c$. Hence, by the law of total probability,}
 	&=
 	\sum_{k=1}^{n} \mathbb{P}(R_{\text{I}} = k)\,
 	\mathbb{P}\left(\sum_{i=1}^{k} Z_i < kt - (n-k)\,c\right).
 \end{align*}
-In~\cite{Sundberg2001}, the probability $\mathbb{P}\left(\sum_{i=1}^{k} Z_i < kt - (n-k)\,c\right)$ is obtained by Fourier inversion of the characteristic function of $\sum_{i=1}^{k} Z_i$. However, the resulting integral can not be solved analytically and has to be evaluated numerically. This is numerically unstable, as can be seen in the implementation in \texttt{Sundberg/non\_cov\_prob/calc\_integral\_F.py}.
+In~\cite{Sundberg2001}, the probability $\mathbb{P}\left(\sum_{i=1}^{k} Z_i < kt - (n-k)\,c\right)$ is obtained by Fourier inversion of the characteristic function $\varphi$ of $\sum_{i=1}^{k} Z_i$. The resulting integral is given by
+\[
+	F^{\hat\theta_{\text{I}}}_\theta (z \mid R_{\text{I}} = k) 
+	=
+	\lim_{T \to \infty} \frac{1}{\pi} \int_{-T}^T \frac{\sin(zt/2)}{t}\, \exp(-itz / 2) \,  \varphi(t)^k \; dt.
+\] However, this integral can not be solved analytically and has to be evaluated numerically. This is numerically unstable, as can be seen in \texttt{Sundberg/non\_cov\_prob/calc\_integral\_F.py}.
 
-\cite{bartholomew1963sampling} already calculated the distribution of the MLE $\hat \theta$  explicitly. Furthermore, in~\cite{Cramer2026a}, a Python library called \texttt{CensoPy} is introduced, which enables us to get the CDFs of the MLE or even the total time on test $TTT$.
+\cite{bartholomew1963sampling} already calculated the distribution of the MLE $\hat \theta_{\text{I}}$  explicitly. Furthermore, in~\cite{Cramer2026a}, \texttt{CensoPy} enables us to get the CDFs of the MLE or even the total time on test $TTT_{\text{I}}$. So in the following, we will proceed with calculating the non-coverage probabilities using \texttt{CensoPy}.
 
 
 
-In the code, one can choose whether to use the rate parametrisation $\theta$ or the rate parametrisation $1/\theta$.
+In the code, one can choose whether to use $\theta$ as a rate or as a scale parameter.
 The function 
-
 \begin{lstlisting}
 	CI(method_nr, r, alpha, theta_is_rate)
 \end{lstlisting}
 
 in \texttt{Sundberg\slash sundberg\_type\_II.py} combines all seven CI methods proposed by \cite{Sundberg2001} into a single function. 
-The argument \texttt{method\_nr} determines which method is used, so \texttt{method\_nr $\in \{1, \ldots , 7\}$}.
-Also, one can set \texttt{theta\_is\_rate = True} to use the rate parametrisation $\theta$, or for using the parametrisation $1/\theta$ set \texttt{theta\_is\_rate = False}. To stay consistent with the parametrisation used in~\cite{Sundberg2001} and \cite{Cramer2026a}, we set \texttt{theta\_is\_rate = False} in this section.
+The argument \texttt{method\_nr} determines which method is used, so we need to choose \texttt{method\_nr $\in \{1, \ldots , 7\}$}.
+Also, one can set \texttt{theta\_is\_rate = True} to use $\theta$ as the rate, or set \texttt{theta\_is\_rate = False} to use $\theta$ as the scale parameter of the exponential distribution. To stay consistent with the parametrisation used in~\cite{Sundberg2001} and \cite{Cramer2026a}, we will set \texttt{theta\_is\_rate = False}.
 
 The implementation of \texttt{CI()} is consistent with the implementation in
 \cite{Sundberg2001}, since we can reproduce the exact values of Table~1 in
@@ -1536,8 +1562,8 @@ The implementation of \texttt{CI()} is consistent with the implementation in
 used to obtain $95\%$-CIs for the scale parameter of
 exponentially distributed Type-I censored data with censoring time
 $c \in \{50, 75\}$. The file \texttt{Sundberg/table\_1.py} generates the CIs $C1_{\text{II}}$, $C2_{\text{II}}$,
-$C3_{\text{II}}$, $C4_{\text{II}}$, $C5_{1-\alpha}$,
-$C6_{1-\alpha}$, and $C7_{1-\alpha}$
+$C3_{\text{II}}$, $C4_{\text{II}}$, $C5$,
+$C6$, and $C7$
 and the results are the same as the results from \cite{Sundberg2001}.
 
 \cite{Sundberg2001} also plots the number of observations $R_{\text{I}}$ vs the constants $c_l$ and $c_u$. This is visualized in Figure~\ref{fig:sundberg_constant} and the results in this work are identical to the results from~\cite{Sundberg2001}. Only $C1$ and $C2$ are swapped since we were inconsistent with the parameterisation. 
@@ -1547,29 +1573,29 @@ and the results are the same as the results from \cite{Sundberg2001}.
 		\centering
 		\centering
 		\includegraphics[width=\textwidth]{figures/Sundberg_figures/constants/fig_1ab_sundberg_c.pdf}
-		\caption{$r$ vs $c_l$ (left) and $r$ vs $c_u$ (right) of the CIs $C1_{\text{II}}$, $C2_{\text{II}}$, $C3_{\text{II}}$, $C4_{\text{II}}$, $C5_{1 - \alpha}$, $C6_{1 - \alpha}$ and $C7_{1 - \alpha}$ for $\alpha = 0.025$. Figures are generated with \texttt{Sundberg/figure\_1.py}}
+		\caption{$r$ vs $c_l$ (left) and $r$ vs $c_u$ (right) of the CIs $C1_{\text{II}}$, $C2_{\text{II}}$, $C3_{\text{II}}$, $C4_{\text{II}}$, $C5$, $C6$ and $C7$ for $\alpha = 0.025$. Figures are generated with \texttt{Sundberg/figure\_1.py}}
 		\label{fig:sundberg_constant}
 \end{figure}
 
 \subsection{Non-Coverage Probability for Non-Censored Data} \label{section:non cov for non-censored}
 
-According to Model D 4.2 in \cite{cramer2008grundlagen}, the scaled MLE of uncensored exponentially distributed data follows a $\chi^2$ distribution
+According to Model D 4.2 in \cite{cramer2008grundlagen}, the scaled MLE of uncensored exponentially distributed data follows a $\chi^2$-distribution
 \[
-\frac{2n \hat{\theta}}{\theta} \sim \chi^2_{2n}.
+\frac{2n \hat{\theta}_0}{\theta} \sim \chi^2_{2n}.
 \]
 
 We can use this result to derive an expression for the CDF of the MLE
 \begin{align*}
-	F^{\hat{\theta}} (t)
+	F^{\hat{\theta}_0}_\theta (t)
 	=
-	\mathbb{P} \left( \hat{\theta} \leq t \right)
+	\mathbb{P} \left( \hat{\theta}_0 \leq t \right)
 	=
-	\mathbb{P} \left( \frac{2n }{\theta} \hat{\theta} \leq \frac{2n}{\theta} t \right)
+	\mathbb{P} \left( \frac{2n }{\theta} \hat{\theta}_0 \leq \frac{2n}{\theta} t \right)
 	=
 	F^{\chi^2_{2n}} \left( \frac{2nt}{\theta} \right).
 \end{align*}
 
-Therefore, the non-coverage probability in~\eqref{non cover prob for uncensored} can be calculated using the $\chi^2_{2n}$ distribution
+Therefore, the non-coverage probability in~\eqref{non cover prob for uncensored} can be calculated using the $\chi^2_{2n}$-distribution
 \begin{equation} \label{non-coverage with chi sq}
 \mathbb{P} \left( \text{non-coverage} \right)
 =
@@ -1577,25 +1603,26 @@ Therefore, the non-coverage probability in~\eqref{non cover prob for uncensored}
 =
 1
 - F^{\chi^2_{2n}} \left( \frac{2n}{c_l} \right)
-+ F^{\chi^2_{2n}} \left( \frac{2n}{c_u} \right).
++ F^{\chi^2_{2n}} \left( \frac{2n}{c_u} \right), 
+\quad t > 0.
 \end{equation}
 
-The parameter $\theta$ cancels out. Therefore, the non-coverage probability is independent of the rate parameter $1/ \theta$.
+The parameter $\theta$ cancels out. Therefore, the non-coverage probability does not depend on $\theta$.
 The CDF of a $\chi^2$ distribution can be easily calculated using \texttt{chi2} from the library \texttt{scipy.stats}.
 
 
 
 \subsection{Non-Coverage Probability for Type-I Censored Data} \label{section:non cov for type 1}
 
+The non-coverage probability $\mathbb{P}_\theta \big( \theta \notin [c_l \hat \theta _{\text{I}}, c_u \hat \theta _{\text{I}}] \big)$ generally depends on $\theta$ as one can see in \eqref{non cover prob for uncensored} since $\theta$ appears as an argument in the CDF $F^{\hat\theta _{\text{I}}}_\theta$.
 
-
-
-Figures 2-5 in~\cite{Sundberg2001} are independent of the parametrisation of the exponential distribution. Indeed the censoring time $c$ is chosen dependent on $\theta$, i. e.
+However, Figures 2-5 in~\cite{Sundberg2001} do not depend on $\theta$. Indeed the censoring time $c$ is chosen as
 \begin{align}
-	c = \nu \theta, \quad \nu \in \{0.5, 1, 2, \infty\}.
+	c = \nu \theta
 \end{align}
+with the scaling factor $ \nu \in (0, \infty) \cup \{\infty\}$.
 
-Four different values of $\nu$ are considered. These values determine the 
+In this work, four different values of $\nu$ are considered, namely $\nu \in \{0.5, 1, 2, \infty\}$. These values determine the 
 probability of censoring
 \begin{align*}
 	\mathbb{P} \left( X \text{ censored} \right)
@@ -1642,13 +1669,13 @@ For the non-censoring case, we saw in~\eqref{non-coverage with chi sq} that $\th
 	\begin{align*}
 		& R_{\text{I}}(\mathbf X) = \sum_{i = 1}^n \mathds{1}(X_i \leq c) , \\
 		& R_{\text{I}}(\mathbf Y) = \sum_{i = 1}^n \mathds{1}(Y_i \leq \nu) , \\
-		& TTT(\mathbf X) = \sum_{i = 1}^n \min(X_i, c) , \\
-		& TTT(\mathbf Y) = \sum_{i = 1}^n \min(Y_i, \nu).
+		& TTT_{\text{I}}(\mathbf X) = \sum_{i = 1}^n \min(X_i, c) , \\
+		& TTT_{\text{I}}(\mathbf Y) = \sum_{i = 1}^n \min(Y_i, \nu).
 	\end{align*}
 	
 	Since $c = \nu\theta$, we have
 	\[
-		TTT(\mathbf X) = \sum_{i = 1}^n \min\{X_i, c\} = \sum_{i = 1}^n \theta \min\{Y_i, \nu\} = \theta \, TTT(\mathbf Y)
+		TTT_{\text{I}}(\mathbf X) = \sum_{i = 1}^n \min\{X_i, c\} = \sum_{i = 1}^n \theta \min\{Y_i, \nu\} = \theta \, TTT_{\text{I}}(\mathbf Y)
 	\]
 	and 
 	\[
@@ -1656,21 +1683,23 @@ For the non-censoring case, we saw in~\eqref{non-coverage with chi sq} that $\th
 	\]
 	Hence
 	\[
-		\hat\theta(\mathbf X) 
+		\hat\theta_{\text{I}}(\mathbf X) 
 		=
-		\frac{TTT(\mathbf X)}{R_{\text{I}} (\mathbf X)} 
+		\frac{TTT_{\text{I}}(\mathbf X)}{R_{\text{I}} (\mathbf X)} 
 		=  
-		\frac{\theta \, TTT(\mathbf Y)}{R_{\text{I}} (\mathbf Y)}
+		\frac{\theta \, TTT_{\text{I}}(\mathbf Y)}{R_{\text{I}} (\mathbf Y)}
 		=
-		\theta \, \hat\theta(\mathbf Y),
+		\theta \, \hat\theta_{\text{I}}(\mathbf Y),
 	\]
 	and 
 	\[
 	\theta \in \text{CI}
-	\iff c_l \, \hat\theta(\mathbf X) \leq \theta \leq c_u \, \hat\theta(\mathbf X)
-	\iff c_l \leq \frac{1}{\hat\theta(\mathbf Y)} \leq c_u .
+	\quad \iff \quad
+	c_l \, \hat\theta_{\text{I}}(\mathbf X) \leq \theta \leq c_u \, \hat\theta_{\text{I}}(\mathbf X)
+	\quad \iff \quad
+	c_l \leq \frac{1}{\hat\theta_{\text{I}}(\mathbf Y)} \leq c_u .
 	\]
-	The event on the right is a function of $\mathbf Y$ alone, and the distribution of $\mathbf Y$ does not depend on $\theta$. Therefore $\mathbb{P}_\theta (\theta \notin \text{CI})$ does not depend on $\theta$.
+	The event on the right is a function of $\mathbf Y$ alone, and the distribution of $\mathbf Y$ does not depend on $\theta$. Therefore $\mathbb{P}_\theta (\theta \notin \text{CI})$ does not depend on $\theta$ if $c = \nu \theta$ for some $\nu > 0$.
 \end{proof}
 
 The simulations in \texttt{CensoPy} confirm that the non-coverage probability does not depend on \(\theta\). Figure~\ref{fig:theta_comparison} shows identical non-coverage probabilities for different values of \(\theta\) under the same settings. Therefore, the analysis focuses on \(\theta = 1\). The results also apply to every \(\theta \in (0,\infty)\), and the corresponding plots are identical.
@@ -1782,10 +1811,10 @@ oscillation.
 
 We use the representation \eqref{non cover prob for uncensored} of the
 non-coverage probability, which is expressed through the CDF of the MLE
-$\hat\theta$ evaluated at $\theta/c_l$ and $\theta/c_u$. As we saw in
+$\hat\theta_{\text{I}}$ evaluated at $\theta/c_l$ and $\theta/c_u$. As we saw in
 Figure~\ref{fig:sundberg_constant}, the oscillation does not originate from
 $\theta/c_l$ or $\theta/c_u$. Instead, it originates from the CDF
-$F^{\hat\theta}$ itself, which depends on $n$ and oscillates as a function of
+$F^{\hat\theta}_\theta$ itself, which depends on $n$ and oscillates as a function of
 $n$. Figure~\ref{fig:oscillation in CDF of MLE} shows the effect of $n$ on the
 CDF for the constant argument $t = 1$. The oscillation is already visible there.
 
@@ -1991,7 +2020,7 @@ There are some observations when comparing Figures 2--5 in \cite{Sundberg2001} a
 	\item 
 	The oscillations are stronger for $\nu = 0.5$, less strong for $\nu = 1$ and not much noticable for $\nu = 2$ in both resulting plots. 
 	\item 
-	The non-coverage probabilities for the uncensored case are mostly correct. For $\alpha = 0.01$, the values are not smaller than $\alpha$. However,~\cite{Sundberg2001} has non-coverage probability equal to zero for the CIs $C6$ and $C7$ whereas in Figure~\ref{fig:two_sided_comparison_alpha0.01_infty} one can see that the non-coverage of $C7$ is slightly greater than $\alpha$ for small $n$. Also, \cite{Sundberg2001} has a better result for $C5$. 
+	The non-coverage probabilities for the uncensored case are close to the nominal level. For $\alpha = 0.01$, the values are not smaller than $\alpha$. However,~\cite{Sundberg2001} has non-coverage probability equal to zero for the CIs $C6$ and $C7$ whereas in Figure~\ref{fig:two_sided_comparison_alpha0.01_infty} one can see that the non-coverage of $C7$ is slightly greater than $\alpha$ for small $n$. Also, \cite{Sundberg2001} has a better result for $C5$. 
 	\item 
 	For $\alpha = 0.1$, the method $C2$ in \cite{Sundberg2001} has in the uncensored case a non-coverage probability smaller than $\alpha$. In this thesis, we have the same for $C1$.
 	\item 
