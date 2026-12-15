@@ -4,7 +4,7 @@
 The following definitions are based on \cite{cramer2025structure} and Sections~3.2, 3.3, 4.3 and 4.4 in \cite{Balakrishnan2023}.
 
 \begin{definition}[Type-I Censored Data] \label{def:type_1}
-	Let $X_1, \dots, X_n$ be independent identically distributed random variables with CDF $F_X$, and let $c \in \mathbb R$ be a fixed censoring time. Define the observed random variables as
+	Let $X_1, \dots, X_n$ be iid random variables with CDF $F_X$, and let $c \in \mathbb R$ be a fixed censoring time. Define the observed random variables as
 	\[
 	Y_i = \min(X_i, c), \quad i = 1, \dots, n.
 	\]
@@ -54,7 +54,7 @@ Note that we can express the observed values of a Type-I censored sample with th
 
 
 \begin{definition}[Type-II Censored Data] \label{def:type_2}
-	Let $X_1, \dots, X_n$ be independent identically distributed random variables, and let $r \in \{1, \dots, n\}$ be a fixed number of observations. 
+	Let $X_1, \dots, X_n$ be iid random variables, and let $r \in \{1, \dots, n\}$ be a fixed number of observations. 
 	The data
 	\[
 		X_{1:n}, \ldots , X_{r:n}
@@ -85,7 +85,7 @@ On the other side, Type-II censored data guarantees a fixed number of observatio
 The censoring schemes in Definitions~\ref{def:type_1_hybrid} and~\ref{def:type_2_hybrid} combine the classical Type-I and Type-II censoring schemes from Definitions~\ref{def:type_1} and~\ref{def:type_2}. They are studied extensively in Chapter~4 of \cite{Balakrishnan2023}.
 
 \begin{definition}[Type-I-hybrid Censored Data] \label{def:type_1_hybrid}
-	Let $X_1, \ldots , X_n$ be independent identically distributed random variables and let $r \in \{1, \dots, n\}$ and $c > 0$ be fixed.
+	Let $X_1, \ldots , X_n$ be iid random variables and let $r \in \{1, \dots, n\}$ and $c \in \mathbb R$ be fixed.
 	The experiment is stopped after \textbf{one} of the following conditions is fulfilled.
 	\begin{itemize}
 		\item $X_{r:n}$ is observed
@@ -217,7 +217,7 @@ For hybrid Type-II censoring, there is a guaranteed minimum number of observatio
 
 
 \begin{definition}[Total Time on Test]
-	Let $X_1, \ldots, X_n$ be independent and identically distributed random variables, which are subject to a (hybrid) censoring scheme as in Definitions~\ref{def:type_1}--\ref{def:type_2_hybrid} with fixed censoring parameters $c \in \mathbb R$ and $r \in \{1, \ldots, n\}$.
+	Let $X_1, \ldots, X_n$ be iid random variables, which are subject to a (hybrid) censoring scheme as in Definitions~\ref{def:type_1}--\ref{def:type_2_hybrid} with fixed censoring parameters $c \in \mathbb R$ and $r \in \{1, \ldots, n\}$.
 	Let $R$ denote the number of observed failures and $W$ the stopping time of the experiment.
 	
 	The total time on test (TTT) is the total time all units spend on test, where each unit that is still running at the stopping time contributes $W$

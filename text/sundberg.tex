@@ -95,7 +95,7 @@ Those sections provide detailed derivations of the CIs under the different censo
 First, calculate the MLE of the rate parameter $\lambda$ and the Fisher information since we will need those values to construct the CIs C1 -- C7. For this we distinguish between the different censoring schemes. 
 
 
-Throughout this section, let $X_1, \ldots , X_n$ be independent identically distributed random variables with rate $\lambda \in (0, \infty)$, and $c>0$ be a censoring time and $r \in \{1, \ldots , n\}$ fix. 
+Throughout this section, let $X_1, \ldots , X_n \overset{\text{iid}}{\sim} \mathrm{Exp}(\lambda)$ with rate $\lambda \in (0, \infty)$, $c>0$ a censoring time and $r \in \{1, \ldots , n\}$ fix. 
 
 
 \subsection{No censoring}
@@ -185,7 +185,10 @@ Define the normalized spacings for $i \in \{0, \ldots, n-1\}$ as
 	D_i := (n-i)\left( X_{(i+1):n} - X_{i:n} \right)
 \end{equation}
 where we set $X_{0:n} = 0$.
-By Theorem~3.1.1 in~\cite{galambos2006characterizations}, the normalized spacings $D_0, \ldots, D_{n-1}$ are independent identically $\text{Exp}(\lambda)$ distributed.
+By Theorem~3.1.1 in~\cite{galambos2006characterizations}, for the normalized spacings holds
+\[
+D_0, \ldots, D_{n-1} \overset{\text{iid}}{\sim} \mathrm{Exp}(\lambda).
+\]
 Furthermore, an index shift in the sums shows that
 \[
 TTT_{\text{II}} = \sum_{i=0}^{r-1} D_i .
@@ -285,7 +288,7 @@ and the Fisher information in the sample by
 \end{equation*}
 
 
-\subsection{Hybrid Type-I censoring}
+\subsection{Hybrid Type-I censoring} \label{section:hybrid type I censoring}
 
 For a hybrid censoring scheme, the likelihood has the same form as under
 Type-I and Type-II censoring as we can see in Section 5.3.1 in \cite{Balakrishnan2023} and therefore the MLE can also be written as
@@ -365,7 +368,7 @@ Since we know the distribution of $R_{\text{I}}$ it is easy to calculate $\mathb
 \]
 which coincides with the results in Section 8.2.4.1 in \cite{Balakrishnan2023}.
 
-\subsection{Hybrid Type-II censoring}
+\subsection{Hybrid Type-II censoring} \label{section:hybrid type II censoring}
 
 
 In the case of hybrid Type-II censoring, the event $R_{\text{I}} = 0$ does not require special attention, since the experiment continues until at least the $r$-th failure is observed. Hence, the number of observed failures satisfies $R_{\text{HCS II}} = \max(R_{\text{I}}, r) \geq r \geq 1$, so that the MLE always exists.
@@ -404,7 +407,11 @@ This is in accordance with the results of Theorem~8.9. in \cite{Balakrishnan2023
 
 \section{Confidence Intervals Using Asymptotic Normality of the MLE} \label{section:asymptotic MLE CI}
 
-Let $X_1, \ldots, X_n$ be independent and identically distributed random variables with $X_i \sim \mathrm{Exp}(\lambda)$, $\lambda \in (0, \infty)$, which are censored according to one of the censoring schemes defined in Section~\ref{section:censored-data}. Let $\hat\lambda$ denote the MLE based on the censored data and $\mathcal{I}(\lambda)$ the corresponding Fisher information.
+Let 
+\[
+X_1, \ldots, X_n \overset{\text{iid}}{\sim} \mathrm{Exp}(\lambda)
+\]
+with $\lambda \in (0, \infty)$ and let the sample be censored according to one of the censoring schemes defined in Section~\ref{section:censored-data}. Let $\hat\lambda$ denote the MLE based on the censored data and $\mathcal{I}(\lambda)$ the corresponding Fisher information.
 By the asymptotic normality of the MLE (see e.g. Theorem~10.1.12 in \cite{casella2002statistical}), we have
 \begin{equation} \label{fisher info exp}
 	\sqrt{\mathcal{I}(\lambda)}\,\bigl(\hat\lambda - \lambda\bigr)
@@ -943,8 +950,6 @@ We can observe the following in Figure~\ref{fig:C3 comparison Type-I II}.
 	The non-coverage probability of $C3_{\text{II}}$ is smaller than $\alpha$ and converges to $\alpha$ from below.
 \end{itemize}
 
-\textcolor{red}{($\star$) Hier weiter machen, abend 11.12.2026. Ändere den namen von allen theta, schauen notizen von vorkorrektur an, Markos t1, t2}
-
 \subsection{Method C4}
 
 \subsubsection{Type-II censored data}
@@ -1045,7 +1050,7 @@ According to Wilks' theorem (for details about Wilks' Theorem see Theorem 10.3.1
 	\chi^2_1.
 \end{equation}
 
-Note that Wilks' theorem cannot be applied directly to the observations $X_{1:n}, \ldots, X_{r:n}$, since they are not independent. However, the normalized spacings $D_0, \ldots, D_{r-1}$ from~\eqref{normalized spacings} are independent and identically $\mathrm{Exp}(\lambda)$-distributed, and their likelihood function coincides with $L_{\text{II}}$. Hence, both lead to the same MLE and the same likelihood ratio statistic. Since the exponential distribution satisfies the regularity conditions of Wilks' theorem (see Miscellanea~10.6.2 in \cite{casella2002statistical}), applying the theorem to $D_0, \ldots, D_{r-1}$ yields~\eqref{Wilks Theorem}.
+Note that Wilks' theorem cannot be applied directly to the observations $X_{1:n}, \ldots, X_{r:n}$, since they are not independent. However, the normalized spacings $D_0, \ldots, D_{r-1}$ from~\eqref{normalized spacings} are iid $\mathrm{Exp}(\lambda)$-distributed, and their likelihood function coincides with $L_{\text{II}}$. Hence, both lead to the same MLE and the same likelihood ratio statistic. Since the exponential distribution satisfies the regularity conditions of Wilks' theorem (see Miscellanea~10.6.2 in \cite{casella2002statistical}), applying the theorem to $D_0, \ldots, D_{r-1}$ yields~\eqref{Wilks Theorem}.
 
 Using basic calculus and substituting the MLE \(\hat{\lambda}_{\text{II}}=r/TTT_{\text{II}}\), as derived in~\eqref{MLE for Type-II censored}, we obtain
 \begin{align} \label{log likelihood wilk}
@@ -1157,7 +1162,7 @@ It holds $c_l < 1$ because the left bound of $C5$ is supposed to be smaller than
 
 \subsubsection{Type-I censored data}
 
-The regularity conditions of Wilks' theorem are also satisfied for the log-likelihood function~\eqref{log likelihood Type-I censored}. Indeed, the observations can be written as $Y_i = (T_i, \delta_i)$ with $T_i = \min(X_i, c)$ and $\delta_i = \mathds{1}(X_i \leq c)$, $i = 1, \ldots, n$. Since each $Y_i$ depends only on $X_i$, the random vectors $Y_1, \ldots, Y_n$ are independent and identically distributed, and the log-likelihood is the sum of the terms $\log f(T_i, \delta_i \mid \lambda) = \delta_i \log\lambda - \lambda T_i$. 
+The regularity conditions of Wilks' theorem are also satisfied for the log-likelihood function~\eqref{log likelihood Type-I censored}. Indeed, the observations can be written as $Y_i = (T_i, \delta_i)$ with $T_i = \min(X_i, c)$ and $\delta_i = \mathds{1}(X_i \leq c)$, $i = 1, \ldots, n$. Since each $Y_i$ depends only on $X_i$, the random vectors $Y_1, \ldots, Y_n$ are iid, and the log-likelihood is the sum of the terms $\log f(T_i, \delta_i \mid \lambda) = \delta_i \log\lambda - \lambda T_i$. 
 Hence, Wilks' theorem yields, as $n \to \infty$ with $c$ fixed
 \begin{equation}
 	2 R_{\text{I}} \left( \frac{\lambda}{\hat \lambda_{\text{I}}} - 1- \log \left( \frac{\lambda}{\hat \lambda_{\text{I}}} \right) \right) 
@@ -1232,7 +1237,6 @@ C6 = \left[
 
 \subsubsection{Type-I censored data}
 
-\textcolor{red}{($\star$) Hier nochmal arbeiten}
 
 For Type-I censored data the number of observed failures $R_{\text{I}}$ is random, and the statistic $2 \lambda \, TTT_{\text{I}}$ is no longer $\chi^2$-distributed. 
 In the Type-II case the identity $TTT_{\text{II}}=\sum_{i=0}^{r-1}D_i$ holds with a fixed number of summands, whereas for Type-I censoring, we have a random number of summands
@@ -1253,7 +1257,7 @@ Interestingly, it holds for $r \to \infty$
 \[
 \frac{\chi^2_{2r,\alpha/2}}{2r} \,  \approx \, 1 + \frac{z_{\alpha/2}}{\sqrt{r}}
 \]
-(see, e.g. Chapter 18 in \cite{johnson1994continuous} \textcolor{red}{($\star$) Nochmal nachschauen wo das genau steht in Medienbib??}).
+(see, e.g. Chapter 18 in \cite{johnson1994continuous}).
 The left side is $c_l$ of $C6$ and the right side is $c_l$ of $C2_{\text{II}}$. The same holds for the constants $c_u$.
 
 Therefore it follows that $C6$ is asymptotically
@@ -1366,18 +1370,22 @@ In \cite{bartholomew1963sampling}, the exact distribution of $\hat \theta _{\tex
 Corollary~2.2 and Corollary~3.2 in \cite{childs2003exact} give the CDFs of the MLEs $\hat\theta_{\text{HCS I}}$ and $\hat\theta_{\text{HCS II}}$. Hence, the distribution of the MLE under (hybrid) censoring is known explicitly, although it has a complicated form.
 By pivoting the CDF of the MLE, we can then construct a CI for the scale $\theta$.
 
-Let $\hat \theta$ be a MLE of independent identically exponentially distributed censored data, i. e. we set $\hat \theta \in \{\hat \theta_0, \hat \theta_{\text{I}}, \hat \theta_{\text{II}}, \hat \theta_{\text{HCS I}}, \hat \theta_{\text{HCS II}}\}$ depending on the used censoring scheme.
+Let $\hat \theta$ be a MLE of iid exponentially distributed censored data, i. e. we set $\hat \theta \in \{\hat \theta_0, \hat \theta_{\text{I}}, \hat \theta_{\text{II}}, \hat \theta_{\text{HCS I}}, \hat \theta_{\text{HCS II}}\}$ depending on the used censoring scheme.
 In this section, using the notation of Definition~\ref{def:pivot}, we consider the pivot
 \begin{equation} \label{pivot censopy}
 	Q(\mathbf X, \theta) := \mathbb{P}_{\theta} \left( \hat \theta \leq \hat \theta(\mathbf X) \right) 
 	= 
 	F^{\hat \theta}_\theta (\hat \theta(\mathbf X))
 \end{equation}
-where $\hat \theta(\mathbf X)$ is the observed value of the MLE and $F^{\hat \theta}_\theta$ the CDF of the MLE $\hat \theta$ under the parameter $\theta$.
+where $\hat \theta(\mathbf X)$ is the observed value of the MLE and $F^{\hat \theta}_\theta$ the CDF of the MLE $\hat \theta$ under the parameter $\theta$. 
+Note that in the case of (hybrid) Type-I censoring, the MLEs of the scale $\hat\theta_{\text{I}}$ and $\hat\theta_{\text{HCS I}}$ do not exist if
+$R_{\text{I}} = 0$, so the pivot method cannot be applied. Therefore, for
+(hybrid) Type-I censoring, the CI obtained in the following is only a
+conditional CI, given $R_{\text{I}} > 0$.
 
-For a fixed observation, the mapping $\theta \mapsto Q(\mathbf{X}, \theta))$ is decreasing, as Figures~\ref{fig:pivoting with t = 1} and~\ref{fig:pivoting with t = 2} illustrate for $\hat\theta_{\text{obs}} \in \{1, 2\}$.
+For a fixed observation, the mapping $\theta \mapsto Q(\mathbf{X}, \theta)$ is decreasing, as Figures~\ref{fig:pivoting with t = 1} and~\ref{fig:pivoting with t = 2} illustrate for $\hat\theta_{\text{obs}} \in \{1, 2\}$.
 In fact, \cite{balakrishnan2009stochastic} showed that $\theta \mapsto Q(\mathbf{X}, \theta))$ is decreasing for all fixed values of $\hat \theta(\mathbf X)$ under all censoring schemes considered in this thesis, i.e.\ the MLE $\hat\theta$ is stochastically increasing in $\theta$.
- Hence, the preliminaries from Assumption~\ref{assumptions for CB} are fulfilled.
+ Hence, the conditions of Assumption~\ref{assumptions for CB} are fulfilled.
  
 Note that the distribution of $Q(\mathbf X, \theta)$ is a standard uniform distribution $\mathcal U (0, 1)$ because of Theorem 2.1.10 in \cite{casella2002statistical}, so the quantiles are simply given by $q_\alpha = \alpha$ for $\alpha \in (0, 1)$.
 
@@ -1395,9 +1403,9 @@ So since $\theta \mapsto Q(\mathbf X, \theta)$ is monotone decreasing, the equat
 \end{align}
 gives the upper bound of a two-sided CI.
 
-In \cite{Cramer2026a}, a Python package named \texttt{CensoPy} is introduced which allows us to numerically approximate $F^{\hat \theta}_\theta$ for a wide range of censoring schemes. So the distribution of the pivot \eqref{pivot censopy} is available what enables us to find a CI by pivoting the CDF.
+In \cite{Cramer2026a}, a Python package named \texttt{CensoPy} is introduced which allows us to numerically approximate $F^{\hat \theta}_\theta$ for a wide range of censoring schemes. So the distribution of the pivot \eqref{pivot censopy} is available which enables us to find a CI by pivoting the CDF.
 
-Concretely, \texttt{CensoPy} approximates the CDF $F^{\hat \theta}_\theta$ using a B-Spline representation \textcolor{red}{($\star$) Kurz angeben, wie die representation von CensoPy mit B-Splines aussieht.}
+Concretely, \texttt{CensoPy} approximates the CDF $F^{\hat \theta}_\theta$ using a B-Spline representation (see~\cite{Cramer2026a}).
 
 
 In \texttt{Sundberg/pivoting\_with\_censopy.py}, we can see the implementation of a function named \texttt{find\_CI\_pivoting\_with\_censopy()} which allows us to obtain the solution of \eqref{eq for pivoting 1} and \eqref{eq for pivoting 2} for (hybrid) Type-I and (hybrid) Type-II censoring.
@@ -1523,7 +1531,7 @@ We then plot the non-coverage probabilities against the sample size $n$ for diff
 
 
 % Kritik an Sundberg
-The idea in~\cite{Sundberg2001} for deriving the non-coverage probability of Type-I censored independent identically $\mathrm{1 / \theta}$-distributed random variables $X_1, \ldots , X_n$ is to find the CDF $F^{\hat\theta}_\theta$ of the MLE $\hat \theta_{\text{I}}$. It holds that
+The idea in~\cite{Sundberg2001} for deriving the non-coverage probability of Type-I censored iid $\mathrm{Exp}(1 / \theta)$-distributed random variables $X_1, \ldots , X_n$ is to find the CDF $F^{\hat\theta}_\theta$ of the MLE $\hat \theta_{\text{I}}$. It holds that
 \begin{align*}
 	F^{\hat\theta_{\text{I}}}_\theta(t)
 	&=

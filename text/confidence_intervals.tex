@@ -17,8 +17,7 @@ Definition~D~4.1 in \cite{cramer2008grundlagen} and Definition~9.1.1 in
 \begin{definition}[Upper (lower) confidence bound]
 	Let $\alpha \in (0, 1)$ be fixed and let $(\mathbb P_\vartheta)_{\vartheta \in \Theta}$
 	be a parametric family of distributions with unknown parameter
-	$\vartheta \in \Theta \subseteq \mathbb R$. Let $X_1, \ldots, X_n$ be independent
-	and identically distributed random variables with distribution $\mathbb P_\vartheta$,
+	$\vartheta \in \Theta \subseteq \mathbb R$. Let $X_1, \ldots, X_n \overset{\text{iid}}{\sim} \mathbb P_\vartheta$ (i.e. $X_1, \ldots , X_n$ are independent and identically distributed with distribution $\mathbb{P}_\vartheta$),
 	and let $\mathbf X = (X_1, \ldots, X_n)$ denote the random sample.
 	
 	An upper (lower) $(1-\alpha)$-confidence bound (CB) for $\vartheta$ is a statistic $U(\mathbf X)$ ($L(\mathbf X)$) such that
@@ -261,8 +260,7 @@ If we want to bound the parameter $\theta$ from both sides, we can combine a low
 \begin{definition}[Confidence Interval]
 	Let $\alpha \in (0, 1)$ be fixed and let $(\mathbb P_\vartheta)_{\vartheta \in \Theta}$
 	be a parametric family of distributions with unknown parameter
-	$\vartheta \in \Theta \subseteq \mathbb R$. Let $X_1, \ldots, X_n$ be independent
-	and identically distributed random variables with distribution $\mathbb P_\vartheta$,
+	$\vartheta \in \Theta \subseteq \mathbb R$. Let $X_1, \ldots, X_n \overset{\text{iid}}{\sim} \mathbb P_\vartheta$,
 	and let $\mathbf X = (X_1, \ldots, X_n)$ denote the random sample.
 	
 	A confidence interval (CI) for $\vartheta$ at confidence level $1-\alpha$ is an interval

@@ -1,68 +1,196 @@
-\chapter{Comparison of Confidence Interval Methods} \label{section:conclusion}
+\chapter{Comparison of Construction Methods for Confidence Intervals} \label{section:conclusion}
 
 
-In this chapter, we compare the different methods for deriving a CI for exponentially distributed Type-I censored data discussed in
+In this chapter, we compare the different methods for constructing an (approximate) CI for exponentially distributed Type-I censored data discussed in
 this thesis with respect to three criteria:
 \begin{itemize}
 	\item non-coverage probability,
 	\item mean computation time per CI and
 	\item mean width of the confidence interval.
 \end{itemize}
+Also we will see a small example based on the data from Table~\ref{tab:censoring-example}.
 We consider the following methods:
 \begin{itemize}
+	\item Pivoting the CDF using \texttt{CensoPy}
 	\item $C1_{\text{I}}$ and $C1_{\text{II}}$
 	\item $C2_{\text{I}}$ and $C2_{\text{II}}$
 	\item $C3_{\text{I}}$ and $C3_{\text{II}}$
 	\item $C4_{\text{I}}$ and $C4_{\text{II}}$
-	\item $C5_{1-\alpha}$
-	\item $C6_{1-\alpha}$
-	\item $C7_{1-\alpha}$
+	\item $C5$
+	\item $C6$ 
+	\item $C7$
 	\item the Monte Carlo method of Lindqvist (Theorem~\ref{theorem:lindqvist_monte_carlo})
 	with a small simulation size (for $\alpha = 0.1$: $k = 5$, $m = 99$),
 	\item the Monte Carlo method of Lindqvist (Theorem~\ref{theorem:lindqvist_monte_carlo})
-	with a great simulation size (for $\alpha = 0.1$: $k = 50$, $m = 999$)
+	with a larger simulation size (for $\alpha = 0.1$: $k = 50$, $m = 999$)
 \end{itemize}
 
-For this, we perform a simulation study, which is implemented in
-\texttt{comparison.py}. For each method, we simulate $n_{\text{sim}} = 3000$
-CIs and record their coverage, width, and computation time. For the following discussion, we use the parameters $\theta = 1$, $\alpha = 0.1$, $\nu = 1$. There are also the same kind of plots for $\nu \in \{0.5, 2\}$ which can be seen in Appendix~\ref{appendix:simulation results}.
+\subsubsection{Application of all methods based on data from Table~\ref{tab:censoring-example}}
 
+In Table~\ref{tab:censoring-example}, we generated a dataset $X_1, \ldots , X_{10} \overset{\text{iid}}{\sim} \mathrm{Exp}(1)$ with R and got 
+\begin{equation} \label{dataset}
+	\mathbf x = 
+		\left( 
+		0.01, \,
+		0.09, \,
+		0.20, \,
+		0.25, \,
+		0.39, \,
+		0.76, \,
+		0.82, \,
+		0.84, \,
+		1.74, \,
+		2.50
+		\right).
+\end{equation}
 
+Tables~\ref{tab:ci_type1}--\ref{tab:ci_hybrid2} show the CIs based on the
+data~\eqref{dataset} under the different censoring schemes. Observe that
+all CIs contain the true parameter $\theta = 1$. Moreover, for Type-II
+censoring and both hybrid censoring schemes, the CIs obtained by the
+Monte Carlo method of Lindqvist are shorter than the CI obtained by
+pivoting the CDF, so for this data set the Monte Carlo method yields
+more precise intervals. For Type-I censoring, on the other hand, the
+intervals $C1_{\text{I}}, C2_{\text{I}}, C3_{\text{I}}$ and $C4_{\text{I}}$ are considerably wider
+than the CIs obtained by the other methods. 
 
+The hybrid Type-I censored data stops at $x_{5:10}$, because $x_{5:10} = 0.39 < 1 = c$, and therefore the CI obtained with pivoting the CDF for hybrid Type-I censoring is equal to the CI for Type-II censoring (both are $[0.32,\, 1.47]$). 
 
-In Figure~\ref{fig:comparison time non log nu1}, we see that the intervals derived with
-Theorem~\ref{theorem:lindqvist_monte_carlo} require by far the most computation
-time. The Monte Carlo interval with great simulation size takes the longest, but the Monte Carlo interval with small simulation size also takes
-significantly more time than the pivoting methods of~\cite{Sundberg2001}. This is
-expected, since the Monte Carlo method has to simulate the random vector
-$\mathbf U$ a total of $m$ times. Figure~\ref{fig:comparison time log nu1} shows the
-computation time against $n$ on a logarithmic scale. We can see that the great simulation size 
-takes about a $1000$ times as long as the pivoting methods, and its computation
-time increases more strongly with the sample size $n$. The Monte Carlo interval with small simulation size takes
-about $100$ times as long as the most pivoting methods.
-
-The methods can be divided into several groups with respect to their computation time. In decreasing order of computation time, these are
-\begin{itemize}
-	\item the Monte Carlo methods of Lindqvist (also with the smaller values of $k$
-	and $m$), which are very time-consuming,
-	\item $C3_{\text{I}}$ and $C4_{\text{I}}$, which
-	need more time because the corresponding inequalities have to be solved
-	numerically,
-	\item $C1_{\text{I}}$ and $C2_{\text{I}}$,
-	\item all remaining methods, which are based on pivoting with quantiles from
-	the \texttt{scipy.stats} library,
-	\item $C6_{1-\alpha}$ and $C7_{1-\alpha}$. These are also pivoting approaches
-	and are the fastest, because their quantiles are computed more efficiently in
-	our implementation. Calling \texttt{gammaincinv} causes less Python overhead
-	than calling \texttt{norm.ppf}.
-\end{itemize}
-
-%There is a peak simulation time for the Monte Carlo interval with great simulation size at about $n = 45$. This is caused by an error in the simulation and can be disregarded.
-
-
-The interval width is very similar for all methods with ausnahme von $C2_{\text{I}}$ and $C2_{\text{II}}$. These intervals tend to be much wider for small sample sizes. We already noticed this in Figure~\ref{fig:C2 comparison Type-I II}.
-
-Also the non-coverage probability converges to $\alpha$ for all methods. We again see the oscillations  which we already observed in previous figures.
+The pivoting interval for hybrid Type-I data ($[0.32, \, 1.47]$) is wider than the CI for hybrid Type-II data ($[0.40, \, 1.31]$) because in the hybrid Type-I case we only have $5$ failures, whereas in the hybrid Type-II case we have $8$ failures and thus more information.
+ 
+  
+ \begin{table}[H]
+ 	\centering
+ 	\small
+ 	\begin{subtable}[t]{0.49\textwidth}
+ 		\centering
+ 		\caption{Type-I censoring ($c = 1$)}
+ 		\label{tab:ci_type1}
+ 		\begin{tabular}{lcc}
+ 			\toprule
+ 			Method & CI & Width \\
+ 			\midrule
+ 			$C1_{\text{I}}$  & $[0.61,\, 2.37]$ & $1.76$ \\
+ 			$C2_{\text{I}}$  & $[0.89,\, 3.18]$ & $2.29$ \\
+ 			$C3_{\text{I}}$  & $[0.72,\, 2.56]$ & $1.84$ \\
+ 			$C4_{\text{I}}$  & $[0.79,\, 2.70]$ & $1.91$ \\
+ 			\midrule
+ 			$C1_{\text{II}}$ & $[0.28,\, 1.06]$ & $0.78$ \\
+ 			$C2_{\text{II}}$ & $[0.42,\, 1.60]$ & $1.18$ \\
+ 			$C3_{\text{II}}$ & $[0.37,\, 1.20]$ & $0.82$ \\
+ 			$C4_{\text{II}}$ & $[0.35,\, 1.14]$ & $0.79$ \\
+ 			$C5$             & $[0.35,\, 1.14]$ & $0.79$ \\
+ 			$C6$             & $[0.33,\, 1.10]$ & $0.77$ \\
+ 			$C7$             & $[0.36,\, 1.16]$ & $0.79$ \\
+ 			\midrule
+ 			Pivoting CDF              & $[0.40,\, 1.31]$ & $0.91$ \\
+ 			DGF MC ($k=5$, $m=99$)    & $[0.39,\, 1.29]$ & $0.90$ \\
+ 			DGF MC ($k=50$, $m=999$)  & $[0.28,\, 1.30]$ & $1.02$ \\
+ 			\bottomrule
+ 		\end{tabular}
+ 	\end{subtable}
+ 	\hfill
+ 	\begin{subtable}[t]{0.49\textwidth}
+ 		\centering
+ 		\caption{Type-II censoring ($r = 5$)}
+ 		\label{tab:ci_type2}
+ 		\begin{tabular}{lcc}
+ 			\toprule
+ 			Method & CI & Width \\
+ 			\midrule
+ 			$C1_{\text{II}}$ & $[0.15,\, 1.00]$ & $0.85$ \\
+ 			$C2_{\text{II}}$ & $[0.33,\, 2.19]$ & $1.85$ \\
+ 			$C3_{\text{II}}$ & $[0.28,\, 1.21]$ & $0.93$ \\
+ 			$C4_{\text{II}}$ & $[0.25,\, 1.12]$ & $0.87$ \\
+ 			$C5$             & $[0.25,\, 1.11]$ & $0.86$ \\
+ 			$C6$             & $[0.23,\, 1.06]$ & $0.83$ \\
+ 			$C7$             & $[0.26,\, 1.14]$ & $0.87$ \\
+ 			\midrule
+ 			Pivoting CDF              & $[0.32,\, 1.47]$ & $1.15$ \\
+ 			DGF MC ($k=5$, $m=99$)    & $[0.29,\, 1.04]$ & $0.75$ \\
+ 			DGF MC ($k=50$, $m=999$)  & $[0.23,\, 1.08]$ & $0.85$ \\
+ 			\bottomrule
+ 		\end{tabular}
+ 	\end{subtable}
+ 	
+ 	\vspace{1.5em}
+ 	
+ 	\begin{subtable}[t]{0.49\textwidth}
+ 		\centering
+ 		\caption{Hybrid Type-I censoring ($c = 1$, $r = 5$)}
+ 		\label{tab:ci_hybrid1}
+ 		\begin{tabular}{lcc}
+ 			\toprule
+ 			Method & CI & Width \\
+ 			\midrule
+ 			Pivoting CDF              & $[0.32,\, 1.47]$ & $1.15$ \\
+ 			DGF MC ($k=5$, $m=99$)    & $[0.32,\, 1.19]$ & $0.88$ \\
+ 			DGF MC ($k=50$, $m=999$)  & $[0.25,\, 1.24]$ & $0.98$ \\
+ 			\bottomrule
+ 		\end{tabular}
+ 	\end{subtable}
+ 	\hfill
+ 	\begin{subtable}[t]{0.49\textwidth}
+ 		\centering
+ 		\caption{Hybrid Type-II censoring ($c = 1$, $r = 5$)}
+ 		\label{tab:ci_hybrid2}
+ 		\begin{tabular}{lcc}
+ 			\toprule
+ 			Method & CI & Width \\
+ 			\midrule
+ 			Pivoting CDF              & $[0.40,\, 1.31]$ & $0.91$ \\
+ 			DGF MC ($k=5$, $m=99$)    & $[0.35,\, 1.20]$ & $0.85$ \\
+ 			DGF MC ($k=50$, $m=999$)  & $[0.34,\, 1.11]$ & $0.78$ \\
+ 			\bottomrule
+ 		\end{tabular}
+ 	\end{subtable}
+ 	
+ 	\caption{$90\%$-CIs for $\theta$ based on the data~\eqref{dataset}
+ 		($n = 10$) under different censoring schemes.}
+ 	\label{tab:ci_all}
+ \end{table}
+ 
+ \subsubsection{Comparison of all construction methods}
+ 
+ We perform a simulation study, which is implemented in
+ \texttt{comparison.py}. For each method, we simulate $n_{\text{sim}} = 3000$
+ CIs and record their coverage, width, and computation time. For the following discussion, we use the parameters $\theta = 1$, $\alpha = 0.1$, $\nu = 1$. There are also the same kind of plots for $\nu \in \{0.5, 2\}$ which can be seen in Appendix~\ref{appendix:simulation results}.
+ 
+ 
+ 
+ 
+ In Figure~\ref{fig:comparison time non log nu1}, we see that the intervals derived with Theorem~\ref{theorem:lindqvist_monte_carlo} require by far the most computational time. The Monte Carlo interval with larger simulation size takes the longest, but the Monte Carlo interval with small simulation size also takes significantly more time than the pivoting methods proposed by~\cite{Sundberg2001}. This is
+ expected, since the Monte Carlo method has to simulate the random vector
+ $\mathbf U$ a total of $m$ times. Figure~\ref{fig:comparison time log nu1} shows the
+ computation time against $n$ on a logarithmic scale. We can see that the larger simulation size 
+ takes about a $1000$ times as long as the pivoting methods, and its computation
+ time increases more strongly with the sample size $n$. The Monte Carlo interval with small simulation size takes
+ about $100$ times as long as the most pivoting methods.
+ 
+ The methods can be divided into several groups with respect to their computation time. In decreasing order of computation time, these are
+ \begin{itemize}
+ 	\item the Monte Carlo methods of Lindqvist (also with the smaller values of $k$
+ 	and $m$), which are very time-consuming,
+ 	\item $C3_{\text{I}}$ and $C4_{\text{I}}$, which
+ 	need more time because the corresponding inequalities have to be solved
+ 	numerically,
+ 	\item $C1_{\text{I}}$ and $C2_{\text{I}}$,
+ 	\item all remaining methods, which are based on pivoting with quantiles from
+ 	the \texttt{scipy.stats} library,
+ 	\item $C6$ and $C7$. These are also pivoting approaches
+ 	and are the fastest, because their quantiles are computed more efficiently in
+ 	our implementation. Calling \texttt{gammaincinv} causes less Python overhead
+ 	than calling \texttt{norm.ppf}.
+ \end{itemize}
+ 
+ %There is a peak simulation time for the Monte Carlo interval with larger simulation size at about $n = 45$. This is caused by an error in the simulation and can be disregarded.
+ 
+ 
+ The interval width is very similar for all methods with ausnahme von $C2_{\text{I}}$ and $C2_{\text{II}}$. These intervals tend to be much wider for small sample sizes. We already noticed this in Figure~\ref{fig:C2 comparison Type-I II}.
+ 
+ Also the non-coverage probability converges to $\alpha$ for all methods. We again see the oscillations  which we already observed in previous figures.
+ 
+ 
 
 
 % ---------- Page 1: computation time ----------

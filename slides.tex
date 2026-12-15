@@ -42,14 +42,150 @@ sorting=none
 \begin{document}
 	
 	
-	
+	% Title Page
 	\begin{frame}
 		\titlepage
 		% Reduce spacing between author and date
 		\vspace{-1.5cm}  % Adjust this value to change the spacing
 	
+	\end{frame}
+	
+	% data generating functions
+	\begin{frame}
+		\begin{definition}[Data Generating Function]
+			Sei $T$ eine Zufallsvariable mit $T \sim \mathbb{P}_{\theta}, \theta \in \Theta$. Eine \textbf{Data Generating Function} von $T$ ist eine Funktion $\tau$, welche einen Zufallsvektor $\mathbf U$ (bekannte Verteilung und unabhängig von $\theta$) und ein $\theta \in \Theta$ als Argument nimmt und 
+			\[
+				T \overset{d}{=} \tau (\mathbf U, \theta)
+			\]
+			für alle $\theta \in \Theta$.
+		\end{definition}
+		
+		\only<1>{
+			\begin{example}
+				Sei $T \sim \mathrm{Exp}(\theta)$ mit $\theta \in (0, \infty) = \Theta$ unbekannt.
+				Dann ist 
+				\[
+				\tau(U, \theta) =  \frac{ U}{\theta}
+				\]
+				mit $U \sim \mathrm{Exp}(1)$ eine DGF von $T$.
+			\end{example}
+		}	
+	\end{frame}
+	
+	% DGF für Type-I
+	\begin{frame} 
+		Seien $X_1, \ldots , X_n \overset{iid}{\sim} \mathrm{Exp}(\theta)$ Typ-I zensiert mit $c > 0$. Definiere
+		\[
+		T := \hat \theta_{\text{I}} = \frac{R_{\text{I}}}{TTT_{\text{I}}} = \frac{\sum_{i = 1}^n \mathds{1}(X_i < c)}{\sum_{i = 1}^n \min(X_i, c)}.
+		\]
+		Seien $U_1, \ldots , U_n \overset{iid}{\sim} \mathrm{Exp}(1)$ und benutze $U_i / \theta \sim \mathrm{Exp}(\theta), i \in \{1, \ldots , n\}$. Dann ist 
+		\[
+		\tau(\mathbf U, \theta) = \frac{\sum_{i = 1}^n \mathds{1}(U_i / \theta < c)}{\sum_{i = 1}^n \min(U_i / \theta , c)}
+		\]
+		eine DGF von $T$.
+		
+		
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.5\textwidth]{figures/lindqvist/figure1auslindqvist.pdf}
+			\caption{$\tau(\mathbf U, \cdot)$ für \(n=2\)}
+			\label{fig:Figure 1 from Lindqvist}
+		\end{figure}
+	\end{frame}
+	
+	% Type-II und hybrid censoring: DGF
+	\begin{frame}
+		Seien $X_1, \ldots , X_n \overset{iid}{\sim} \mathrm{Exp}(\theta)$ Typ-II zensiert mit $c > 0$. Definiere
+		\[
+				T := \hat \theta_{\text{II}} = \frac{r}{TTT_{\text{II}}} = \frac{r}{\sum_{i = 1}^r X_{i:n} + (n-r) X_{r:n}}.
+		\]
+	\end{frame}
+	
+	
+	%
+	\begin{frame}
+		\begin{theorem}\label{theorem:dgf-upper bound}
+			\small
+			Sei $\alpha \in (0, 1)$ fest und sei $T$ eine Zufallsvariable mit Verteilung $\mathbb{P}_\theta, \theta \in \Theta$. Sei $\tau$ eine DGF von $T$.
+			Definiere 
+			\[
+			\bar \theta ( \mathbf u, t) = \sup \{ \theta: \tau (\mathbf u, \theta) \leq t \}, \quad t \in \mathbb R
+			\]
+			und sei $a: \mathbb R \to \mathbb R$ eine linksseitig stetige Funktion sodass
+			\begin{align*}
+				\mathbb{P} \left( \bar \theta (\mathbf U, t)  \geq a(t)\right) \leq \alpha
+			\end{align*}
+			für alle $t$. 
+			Dann ist $a(T)$ eine obere $(1-\alpha)$-Konfidenzschranke für $\theta$, also
+			\[
+			\mathbb{P} \left( \theta \geq a(T) \right) \leq \alpha.
+			\]
+		\end{theorem}
+		
+		\small{
+		Beispiel:
+		
+		Seien $T\sim \mathrm{Exp}(1 / \theta)$ und $U \sim \mathrm{Exp}(1)$ (DGF: $\tau(U, \theta) = U \cdot \theta$).
+		\[
+			\bar \theta ( u, t)
+			=
+			\sup \{ \theta: u \, \theta \leq t \}
+			=
+			\frac{t}{u}
+		\]
+		Finde Funktion $a$:
+		\[
+			\alpha 
+			\overset{!}{=}
+			\mathbb{P} \left( \frac{t}{U}  \geq a(t)\right)
+			=
+			\mathbb{P} \left(  \frac{t}{a(t)} \geq U \right)
+			=
+			1 - \exp \left( - \frac{t}{a(t)} \right)
+			\implies 
+			a(t) = \frac{-t}{\log(1-\alpha)}
+		\]
+		}
+	\end{frame}
+	
+	% lower Confidence Bound
+	\begin{frame}
+		\small
+		\begin{corollary}
+			Sei $\alpha \in (0, 1)$ fest und sei $T$ eine Zufallsvariable mit Verteilung $\mathbb{P}_\theta, \theta \in \Theta$. Sei $\tau$ eine DGF von $T$.
+			Definiere 
+			\[
+			\textcolor{red}{\underline \theta} ( \mathbf u, t) = \textcolor{red}{\inf} \{ \theta: \tau (\mathbf u, \theta) \textcolor{red}{\geq} t \}, \quad t \in \mathbb R
+			\]
+			und sei $\textcolor{red}{b}: \mathbb R \to \mathbb R$ eine \textcolor{red}{rechtsseitig} stetige Funktion sodass
+			\begin{align*}
+				\mathbb{P} \left( \underline \theta (\mathbf U, t)  \textcolor{red}{\leq b(t)} \right) \leq \alpha
+			\end{align*}
+			für alle $t$. 
+			Dann ist $b(T)$ eine \textcolor{red}{untere} $(1-\alpha)$-Konfidenzschranke für $\theta$, also
+			\[
+			\mathbb{P} \left( \theta \textcolor{red}{\leq b(T)} \right) \leq \alpha.
+			\]
+		\end{corollary}
+		
+		\begin{corollary}
+			Let $\tau(\mathbf u, \theta)$ be strictly increasing as a function of $\theta$. 
+			Then 
+			\[
+			\underline \theta (\mathbf u, t) = \bar \theta (\mathbf u, t)
+			\]
+			for all $\mathbf u, t$. Also if $ \bar \theta (\mathbf U, t)$ has a continuous distribution and $a(t)$ and $b(t)$ are chosen with equality in Theorem~\ref{theorem:dgf-upper bound} and Corollary~\ref{corollary:dgf-lower bound}, then 
+			\[
+			\mathbb{P} \left( \theta \geq a(T) \right)
+			=
+			\mathbb{P} \left( \theta \leq b(T) \right)
+			=
+			\alpha.
+			\]
+		\end{corollary}
 		
 	\end{frame}
+	
 	
 	
 \end{document}

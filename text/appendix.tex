@@ -380,21 +380,14 @@
 
 In the following, we will obtain the distribution of $\hat \theta_{\text{fid}} (\mathbf U, 2/3) = 2 U_{1:2} \; | \; 2 U_{1:2} \leq U_{2:2}$. 
 
-
-For easier notation, let us define $M = U_{1:2}$.
+Let $U_1, U_2 \overset{\text{iid}}{\sim} \mathrm{Exp}(1)$ and $U_{1:2}, U_{2:2}$ the corresponding order statistics.
+Let us define $M = U_{1:2}$.
 We can write
 \[
 U_{2:2} = M + E
 \]
-with $E \sim \text{Exp}(1)$ because of the memoryless property of the exponential distribution.
-The minimum $M = \min(U_1, U_2)$ is the time of the first event. 
-At this time, one of the two variables is "used up". 
-The other variable has not happened yet. 
-By the memoryless property, the remaining waiting time until it happens has the same $\text{Exp}(1)$ distribution as at the start, and it is independent of $M$.
-Therefore, the difference $E = U_{2:2} - U_{1:2}$ is $\text{Exp}(1)$-distributed and independent of $M$.
-
-We can also show this rigerously by applying the transformation theorem on the vector $(U_{1:2}, U_{2:2})$ and the function $T(x,y) = (x, y-x)$.
-Integrating out the first component gives $U_{2:2} - U_{1:2} = E \sim \text{Exp}(1)$.
+with $E \sim \mathrm{Exp}(1)$ because of the memoryless property of the exponential distribution.
+The difference $E = U_{2:2} - U_{1:2}$ is $\mathrm{Exp}(1)$-distributed and independent of $M$ as we saw in Section~\ref{section:type-II MLE}.
 
 Next, note that
 \[
@@ -406,7 +399,7 @@ So we can use this notation to describe the fiducial distribution as
 \[
 \hat{\theta}_{\text{fid}}(\mathbf{U}, 2/3) \sim 2M \;\big|\; M \leq E,
 \]
-where $M \sim \text{Exp}(2)$ and $E \sim \text{Exp}(1)$ are independent.
+where $M \sim \mathrm{Exp}(2)$ and $E \sim \mathrm{Exp}(1)$ are independent.
 
 
 \begin{align*}
@@ -420,7 +413,7 @@ where $M \sim \text{Exp}(2)$ and $E \sim \text{Exp}(1)$ are independent.
 		\mathbb{P} \left( M \leq E  \right)
 	}
 \end{align*}
-The denominator is
+The denominator is given by
 \begin{align*}
 	\mathbb{P} \left( M \leq E  \right) 
 	&=
@@ -428,20 +421,20 @@ The denominator is
 	&=
 	\int_0^\infty \mathbb{P} (m \leq E \;\big|\; M = m) f_M(m) \; dm \\
 	&=
-	\int_0^\infty \exp(-m) \cdot 2 \exp(-2m) \; dm \\
-	&=
+	\int_0^\infty \exp(-m) \cdot 2 \exp(-2m) \; dm 
+	=
 	\frac{2}{3}
 \end{align*}
 and for $x \geq 0$, the numerator is
 \begin{align*}
-	\mathbb{P} \left( 2M \leq x , M \leq E  \right)
+	\mathbb{P} \left( 2M \leq x , M \leq E  \right) 
 	&=
-	\mathbb{P} \left( M \leq \tfrac{x}{2} , M \leq E  \right) \\
-	&=
+	\mathbb{P} \left( M \leq \tfrac{x}{2} , M \leq E  \right) 
+	=
 	\int_0^{x/2} \mathbb{P} (m \leq E) \, f_M(m) \; dm \\
 	&=
-	\int_0^{x/2} \exp(-m) \cdot 2 \exp(-2m) \; dm \\
-	&=
+	\int_0^{x/2} \exp(-m) \cdot 2 \exp(-2m) \; dm 
+	=
 	\frac{2}{3} \left( 1 - \exp\!\left( -\frac{3x}{2} \right) \right).
 \end{align*}
 Putting both parts together, we get for $x \geq 0$
@@ -455,7 +448,7 @@ Putting both parts together, we get for $x \geq 0$
 For $x < 0$ the probability is $0$.
 This is the CDF of an exponential distribution with rate $3/2$, so
 \[
-\hat{\theta}_{\text{fid}}(\mathbf{U}, 2/3) \sim \text{Exp}\!\left( \tfrac{3}{2} \right).
+\hat{\theta}_{\text{fid}}(\mathbf{U}, 2/3) \sim \mathrm{Exp}\!\left( \tfrac{3}{2} \right).
 \]
 
 
@@ -515,37 +508,14 @@ f_{\bar{\theta}_{\text{full}}(\mathbf{U},2/3)}(x)
 \newpage
 
 \section{
-	$\bar \theta^\ast_{\text{hybrid I}}$ and $\bar \theta^\ast_{\text{hybrid II}}$
+	$\bar \theta_{\text{HCS I}}$ and $\bar \theta_{\text{HCS II}}$
 } \label{appendix:theta}
 
-
-For hybrid Type-II censoring:
-{\small
-\begin{align*}
-	\bar \theta^\ast_{\text{hybrid II}} (\mathbf u, t) =
-	\begin{cases}
-		\dfrac{t \left( \sum_{k=1}^{r} u_{k:n} + (n-r)\, u_{r:n} \right)}{r}
-		& \text{for } t \leq \dfrac{r \, u_{r:n}}{c \left( \sum_{k=1}^{r} u_{k:n} + (n-r)\, u_{r:n} \right)} \\[5ex]
-		\dfrac{u_{i:n}}{c}
-		& \begin{aligned}[t]
-			&\text{for } \dfrac{(i-1)\,u_{i:n}}{c \left( \sum_{k=1}^{i} u_{k:n} + (n-i)\, u_{i:n} \right)} < t \\
-			&\qquad \leq \dfrac{i \, u_{i:n}}{c \left( \sum_{k=1}^{i} u_{k:n} + (n-i)\, u_{i:n} \right)},\ i \in \{r+1, \ldots, n\}
-		\end{aligned} \\[5ex]
-		\dfrac{t \sum_{k=1}^{i} u_{k:n}}{i - (n-i)\,c\,t}
-		& \begin{aligned}[t]
-			&\text{for } \dfrac{i \, u_{i:n}}{c \left( \sum_{k=1}^{i} u_{k:n} + (n-i)\, u_{i:n} \right)} < t \\
-			&\qquad \leq \dfrac{i \, u_{i+1:n}}{c \left( \sum_{k=1}^{i+1} u_{k:n} + (n-i-1)\, u_{i+1:n} \right)},\ i \in \{r, \ldots, n-1\}
-		\end{aligned} \\[5ex]
-		\dfrac{t \sum_{k=1}^{n} u_{k:n}}{n}
-		& \text{for } t > \dfrac{n \, u_{n:n}}{c \sum_{k=1}^{n} u_{k:n}}
-	\end{cases}
-\end{align*}
-}
 
 For hybrid Type-I censoring:
 {\small
 \begin{align*}
-	\bar \theta^\ast_{\text{hybrid I}} (\mathbf u, t) =
+	\bar \theta_{\text{HCS I}} (\mathbf u, t) =
 	\begin{cases}
 		\dfrac{u_{1:n}}{c}
 		& \text{for } 0 \leq t \leq \dfrac{1}{n c} \\[3ex]
@@ -564,6 +534,32 @@ For hybrid Type-I censoring:
 	\end{cases}
 \end{align*}
 }
+
+
+
+For hybrid Type-II censoring:
+{\small
+	\begin{align*}
+		\bar \theta_{\text{HCS II}} (\mathbf u, t) =
+		\begin{cases}
+			\dfrac{t \left( \sum_{k=1}^{r} u_{k:n} + (n-r)\, u_{r:n} \right)}{r}
+			& \text{for } t \leq \dfrac{r \, u_{r:n}}{c \left( \sum_{k=1}^{r} u_{k:n} + (n-r)\, u_{r:n} \right)} \\[5ex]
+			\dfrac{u_{i:n}}{c}
+			& \begin{aligned}[t]
+				&\text{for } \dfrac{(i-1)\,u_{i:n}}{c \left( \sum_{k=1}^{i} u_{k:n} + (n-i)\, u_{i:n} \right)} < t \\
+				&\qquad \leq \dfrac{i \, u_{i:n}}{c \left( \sum_{k=1}^{i} u_{k:n} + (n-i)\, u_{i:n} \right)},\ i \in \{r+1, \ldots, n\}
+			\end{aligned} \\[5ex]
+			\dfrac{t \sum_{k=1}^{i} u_{k:n}}{i - (n-i)\,c\,t}
+			& \begin{aligned}[t]
+				&\text{for } \dfrac{i \, u_{i:n}}{c \left( \sum_{k=1}^{i} u_{k:n} + (n-i)\, u_{i:n} \right)} < t \\
+				&\qquad \leq \dfrac{i \, u_{i+1:n}}{c \left( \sum_{k=1}^{i+1} u_{k:n} + (n-i-1)\, u_{i+1:n} \right)},\ i \in \{r, \ldots, n-1\}
+			\end{aligned} \\[5ex]
+			\dfrac{t \sum_{k=1}^{n} u_{k:n}}{n}
+			& \text{for } t > \dfrac{n \, u_{n:n}}{c \sum_{k=1}^{n} u_{k:n}}
+		\end{cases}
+	\end{align*}
+}
+
 
 
 \chapter{Additional Simulation Results} \label{appendix:simulation results}

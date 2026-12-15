@@ -1,33 +1,37 @@
 \chapter{Data Generating Functions} \label{section:data generating function}
 
-The idea of a data generating function comes from \cite{Lindqvist2025simulated}.
+
+\cite{Lindqvist2025simulated} propose a simulation-based method to construct CIs. 
+The idea is to describe with a so called data generating function $\tau$ how the data are generated from random numbers with a known distribution $\mathbf U$ and the unknown parameter $\theta$, i.e.\ randomness and parameter are separated
+\[
+	\text{data} = \tau(\text{randomness}, \text{parameter}).
+\]
+In Section~\ref{section:monte carlo DGF}, we will see that by simulating many such random numbers and solving for the parameter, one obtains CIs without needing the exact distribution of the MLE. \cite{Lindqvist2025simulated} show that these CIs are exact under mild conditions.
+
 
 \section{Definition and Examples}
 
 \begin{definition}[Data Generating Function]
-	Let $T$ be a random variable whose distribution depends on an unknown
-	parameter $\theta$. A \textbf{Data Generating Function} (DGF) for $T$ is a
-	function $\tau$ together with a random vector $\mathbf U$ whose distribution
-	is known and does not depend on $\theta$, such that for every possible
-	value of $\theta$
+	Let $T$ be a random variable with values in $\mathcal T \subseteq \mathbb R^k$
+	and distribution $P_\theta$, $\theta \in \Theta$. A \textbf{data generating function} (DGF) for $T$ is a measurable function
+	\[
+	\tau : \mathcal U \times \Theta \to \mathcal T
+	\]
+	together with a random vector $\mathbf U$ with values in
+	$\mathcal U \subseteq \mathbb R^m$, whose distribution is known and does
+	not depend on $\theta$, such that for every $\theta \in \Theta$
 	\[
 	T \overset{d}{=} \tau(\mathbf U, \theta).
 	\]
 \end{definition}
 
-The random vector $\mathbf{U}$ must not depend on $\theta$. Thus, the randomness and the parameter $\theta$ are separated.
-Meaning the DGF is a transformation of a random vector $\mathbf U$ using $\theta$, such that 
-\[
-\mathbf{U} \overset{\tau(\cdot, \theta)}{\longrightarrow} T.
-\]
-
 Intuitively, one can say that the data $T$ comes from randomness $\mathbf U$ and the parameter $\theta$.
 To understand the concept of DGF, we will look at the Examples~\ref{example: DGF normal}--\ref{example: non invertible DGF}.
 
-\begin{example}[DGF for Normal Distribution] \label{example: DGF normal}
-	Let $T \sim \mathcal{N}(\theta, 1)$. Then we can write
+\begin{example}[DGF for normal distribution] \label{example: DGF normal}
+	Let $\theta \in \mathbb R$ be fixed and $T \sim \mathcal{N}(\theta, 1)$. Then we can write
 	\[
-	T \sim \theta + U,
+	T \overset{d}{=} \theta + U,
 	\]
 	where $U \sim \mathcal{N}(0, 1)$. Thus, $U$ does not depend on the parameter $\theta$. We can define the DGF as
 	\begin{equation*}
@@ -43,6 +47,16 @@ To understand the concept of DGF, we will look at the Examples~\ref{example: DGF
 	In this example, the inversion works perfectly because $\tau$, viewed as a function of $\theta$, is bijective and therefore invertible. However, there are also DGFs that cannot be inverted, as illustrated in Example \ref{example: non invertible DGF}.
 \end{example}
 
+\begin{remark}
+	A DGF is not unique. 
+	For instance with $U \sim \mathcal U (0, 1)$, the functions
+	\[
+		\tau_1(U, \theta) = \theta + U 
+		\quad \text{and} \quad
+		\tau_2(U, \theta) = \theta - U 
+	\]
+	are both DGFs of the statistic $T$ from Example~\ref{example: DGF normal}.
+\end{remark}
 
 \begin{example}[DGF with $n > 1$] \label{example:dgf with n large}
 	We can generalize Example \ref{example: DGF normal} by defining
@@ -105,9 +119,9 @@ To understand the concept of DGF, we will look at the Examples~\ref{example: DGF
 
 \begin{example}[Non invertible DGF] \label{example: non invertible DGF}
 	
-	Let \(T \sim \text{Bin}(n,\theta)\) with success probability $\theta \in \Theta = [0, 1]$.
+	Let \(T \sim \mathrm{Bin}(n,\theta)\) with success probability $\theta \in \Theta = [0, 1]$.
 	
-	Let \(\mathbf U=(U_1,\ldots,U_n)\) be a random vector whose components are independent and uniformly distributed on \([0,1]\). For each \(i \in \{1, \ldots , n\}\),  it holds
+	Let \(\mathbf U=(U_1,\ldots,U_n)\) be a random vector whose components are iid uniformly distributed on \([0,1]\). For each \(i \in \{1, \ldots , n\}\),  it holds
 	$U_i \leq \theta$ if and only if
 	$\mathds{1}(U_i\leq\theta)=1$
 	and therefore since \(U_i\) is uniformly distributed on \([0,1]\),
@@ -123,9 +137,9 @@ To understand the concept of DGF, we will look at the Examples~\ref{example: DGF
 	\[
 	\mathds{1}(U_i \leq \theta)\sim\operatorname{Bin}(1,\theta)
 	\]
-	for all \(i\in\{1,\ldots,n\}\). Since the random variables $U_1, \ldots , U_n$ are independent and therefore also their transformations $\mathds{1}(U_1 \leq \theta), \ldots ,  \mathds{1}(U_n \leq \theta)$, their sum is binomially distributed too. Hence,
+	for all \(i\in\{1,\ldots,n\}\). Since the random variables $U_1, \ldots , U_n$ are independent and therefore also their transformations $\mathds{1}(U_1 \leq \theta), \ldots ,  \mathds{1}(U_n \leq \theta)$, their sum is binomially distributed, too. Hence,
 	\[
-	\sum_{i=1}^n \underbrace{\mathds{1}(U_i \leq \theta)}_{\sim \text{Bin}(1, \theta)}
+	\sum_{i=1}^n \underbrace{\mathds{1}(U_i \leq \theta)}_{\sim \mathrm{Bin}(1, \theta)}
 	\sim \operatorname{Bin}(n,\theta).
 	\]
 	
@@ -169,10 +183,13 @@ To understand the concept of DGF, we will look at the Examples~\ref{example: DGF
 	Figure~\ref{fig:clopper_pearson_interval_dgf} shows this function schematically.
 	
 	For example if we observe $t = 1$, then $\hat \theta (\mathbf U, 1) \in (U_{1:2}, U_{2:2}]$, so there is no unique solution. For any observation $t \in \{0, 1, 2\}$, we have infinitely many solutions for the parameter $\hat \theta (\mathbf U, t)$. In particular, the DGF $\tau$ is not invertible.
-	\begin{figure}[h]
+	
+	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth]{figures/lindqvist/clopper_pearson_interval_dgf.pdf}
-		\caption{DGF $\tau(\mathbf U , \theta) = n \theta + \sum_{i = 1}^n U_i$ for fixed $\mathbf U$ and $n = 2$ (see \eqref{dgf for clopper pearson example})}
+		\includegraphics[width=0.75\textwidth]{figures/lindqvist/clopper_pearson_interval_dgf.pdf}
+		\caption{DGF $\tau(\mathbf U , \theta) 
+			=
+			\sum_{i=1}^n \mathds{1}(U_i\leq\theta)$ for fixed $\mathbf U$ and $n = 2$ (see \eqref{dgf for clopper pearson example})}
 		\label{fig:clopper_pearson_interval_dgf}
 	\end{figure}
 
@@ -185,36 +202,180 @@ To understand the concept of DGF, we will look at the Examples~\ref{example: DGF
 
 \subsection{Constructing a Confidence Bound}
 
-\cite{Lindqvist2025simulated} presents Theorem~1 in his paper, which provides a method for constructing an upper CB for the parameter $\theta$ based on a DGF.
+\cite{Lindqvist2025simulated} established Theorem~1 in his paper, which provides a method for constructing an upper CB for the parameter $\theta$ based on a DGF.
 \begin{theorem}\label{theorem:dgf-upper bound}
-	Let $T$ be a random variable with parameter $\theta \in \Theta$ and let $\tau$ be the corresponding DGF.
-	Define \[\bar \theta ( \mathbf u, t) = \sup \{ \theta: \tau (\mathbf u, \theta) \leq t \}\] and let $a(t)$ be a left-continuous function such that
+	Let $\alpha \in (0, 1)$ be fixed and $T$ be a random variable with parameter $\theta \in \Theta$ and let $\tau$ be a corresponding DGF.
+	Define 
+	\[
+		\bar \theta ( \mathbf u, t) = \sup \{ \theta: \tau (\mathbf u, \theta) \leq t \}, \quad t \in \mathbb R
+	\]
+	 and let $a: \mathbb R \to \mathbb R$ be a left-continuous function such that
 	\begin{align} \label{precondition theorem 1}
 		\mathbb{P} \left( \bar \theta (\mathbf U, t)  \geq a(t)\right) \leq \alpha
 	\end{align}
-	for all $t$ and $\alpha \in (0, 1)$. 
-	Then $a(T)$ is an upper $(1-\alpha)$-CB for $\theta$, that is 
+	for all $t$. 
+	Then, $a(T)$ is an upper $(1-\alpha)$-CB for $\theta$, that is 
 	\[
-	\mathbb{P} \left( \theta \geq a(T) \right) \leq \alpha 
+	\mathbb{P} \left( \theta \geq a(T) \right) \leq \alpha.
 	\]
-	for all $\alpha \in (0, 1)$.
 \end{theorem}
 
 
-This construction of a CB does not require the DGF \(\tau\) to be monotone or continuous, allowing the method to also address all DGFs.
+This construction of a CB does not require the DGF \(\tau\) to be monotone or continuous, so Theorem~\ref{theorem:dgf-upper bound} can be used with all DGFs. 
+
+
+
+Before presenting applications, we provide a proof of Theorem~\ref{theorem:dgf-upper bound}.
+
+\begin{proof}
+	Let $\alpha \in (0, 1)$ be arbitrary but fixed. Let $\bar \theta$ be defined as in Theorem~\ref{theorem:dgf-upper bound}, and let $a$ be a left-continuous function such that
+	\begin{align*}
+		\mathbb{P} \left( \bar \theta (\mathbf U, t) \geq a(t) \right) \leq \alpha
+	\end{align*}
+	for all $t$.
+	We need to show that $a(T)$ is an upper CB, i.\,e.\
+	\begin{align} \label{to show theorem 1}
+		\mathbb{P} \left( \theta \geq a(T) \right) \leq \alpha
+	\end{align}
+	for all $\theta \in \Theta$.
+	
+	Let us define the pseudoinverse of $a$ as
+	\[
+	a^{-1} (\theta ) = \sup \{ t : a(t) \leq \theta \}.
+	\]
+	
+	First, we show five statements in step i) to step v). Then, we use these statements in step vi) to prove the inequality \eqref{to show theorem 1}.
+	
+	\textbf{Step (i):} \\	
+	Assume $\theta \geq a(T)$. Then $T \in \{ t: a(t) \leq \theta \}$. Since $T$ is an element of this set, $T$ has to be smaller or equal to the supremum of this set, i.e. 
+	\[
+	T \leq \sup \{ t: a(t) \leq \theta \} = a^{-1}(\theta).
+	\]
+	This is a pure consequence of the definition of the supremum of a set. All in all, the inequality $\theta \geq a(T)$, implies $T \leq a^{-1}(T)$. 
+	So we can conclude that
+	\[
+	\{ \theta \geq a(T) \} \subseteq \{ T \leq a^{-1}(\theta) \}.
+	\]
+	and therefore 
+	\begin{align} \label{theorem 1: step i}
+		\mathbb{P} \left( \theta \geq a(T) \right) \leq 
+		\mathbb{P} \left( T \leq a^{-1} (\theta) \right).
+	\end{align}	
+	
+	
+	\textbf{Step (ii):} \\
+	
+	Since $T \overset{d}{=} \tau (\mathbf U, \theta)$ because $\tau$ is a DGF of $T$, the equality 
+	\begin{align} \label{theorem 1: step ii}
+		\mathbb{P} \left( T \leq a^{-1}(\theta) \right)
+		=
+		\mathbb{P} \left( \tau (\mathbf U, \theta) \leq a^{-1}(\theta) \right)
+	\end{align}
+	holds.
+	
+	\textbf{Step (iii):} \\
+	Assume $ \tau ( \mathbf U, \theta ) \leq a^{-1}(\theta)$. Define $t' := a^{-1}(\theta)$, then it holds $ \tau ( \mathbf U, \theta ) \leq t'$. So, we can observe that $\theta \in \{\theta' : \tau(\mathbf U, \theta') \leq t'\}$. Again, with the properties of the supremum, we get
+	\[
+	\theta \leq \sup \{\theta' : \tau(\mathbf U, \theta') \leq t'\}
+	= \bar \theta (\mathbf U, t').
+	\]
+	All in all, it holds that $\tau (\mathbf U, \theta) \leq t'$ implies that $\theta \leq \bar \theta (\mathbf U, t')$. We can use this to know that 
+	\[
+	\left\{ 
+	\tau (\mathbf U, \theta) \leq a^{-1} (\theta) 
+	\right\}
+	\subseteq
+	\left\{ 
+	\bar \theta \left( \mathbf U, a^{-1}(\theta) \right)  \geq \theta
+	\right\}.
+	\]
+	and obtain the inequality
+	\begin{align} \label{theorem 1: step iii}
+		\mathbb{P} \left( \tau (\mathbf U, \theta) \leq a^{-1} (\theta) \right)
+		\leq 
+		\mathbb{P} \left( \bar \theta \left( \mathbf U, a^{-1}(\theta) \right)  \geq \theta \right).
+	\end{align}
+	
+	
+	
+	
+	\textbf{Step (iv):} \\
+	We want to show that $a\big(a^{-1}(\theta)\big) \le \theta$.
+	This is where left-continuity of $a$ is used. Let
+	\[
+	t^\ast := a^{-1}(\theta) = \sup\{t : a(t) \le \theta\}.
+	\]
+	If the defining set $\{t : a(t) \le \theta\}$ has a maximum, i.e. contains $t^\ast$ itself, then trivially $a(t^\ast) \le \theta$ and we are done.
+	
+	Otherwise, $t^\ast$ is only a limit point of the set. There is a sequence $t_n \nearrow t^\ast$ with $a(t_n) < \theta$ for every $n$. Left-continuity of $a$ means
+	\[
+	a(t_n) \longrightarrow a(t^\ast) \quad
+	\]
+	as $t_n \nearrow t^\ast$.
+	Since $a(t_n) \le \theta$ for all $n$, and the limit of a sequence bounded above by $\theta$ is itself smaller or equal to $\theta$ and we obtain
+	\(
+	a(t^\ast) \le \theta,
+	\)
+	so
+	\(
+	a\big(a^{-1}(\theta)\big) \le \theta.
+	\)
+	So we can conclude that 
+	\begin{align} \label{theorem 1: step iv}
+		\mathbb{P} \left( \bar \theta (\mathbf U, a^{-1}(\theta)) \geq \theta \right)
+		\geq 
+		\mathbb{P} \left( \bar \theta (\mathbf U, a^{-1}(\theta)) \geq a \left( a^{-1} (\theta) \right) \right).
+	\end{align}
+	
+	
+	\textbf{Step (v):} \\
+	As a last step, we show a direct instance of the hypothesis~\eqref{precondition theorem 1}
+	applied with the particular choice $t = a^{-1}(\theta)$.
+	We get 
+	\begin{align} \label{theorem 1: step v}
+		\mathbb{P}_U\Big( \theta\big(U, a^{-1}(\theta)\big) \ge a\big(a^{-1}(\theta)\big) \Big) \le \alpha.
+	\end{align}
+	
+	\textbf{Step (vi):} \\
+	In the end, we can combine the results derived in step (i) to step (v) to show that $a(T)$ is an upper CB. It holds
+	\begin{align*}
+		\mathbb{P} \left( \theta \geq a(T) \right)
+		&\overset{\eqref{theorem 1: step i}}{\leq}
+		\mathbb{P} \left( T \leq a^{-1}(\theta) \right) \\
+		&\overset{\eqref{theorem 1: step ii}}{=}
+		\mathbb{P} \left( \tau(\mathbf U, \theta) \leq a^{-1}(\theta) \right) \\
+		&\overset{\eqref{theorem 1: step iii}}{\leq}
+		\mathbb{P} \left[
+		\bar \theta (\mathbf U, a^{-1}(\theta)) \geq \theta
+		\right] \\
+		&\overset{\eqref{theorem 1: step iv}}{\leq}
+		\mathbb{P} \left[ 
+		\bar \theta (\mathbf U, a^{-1}(\theta)) \geq a^{-1}(a(\theta))
+		\right] \\
+		&\overset{\eqref{theorem 1: step v}}{\leq}
+		\alpha
+	\end{align*}
+	and this shows that $a(T)$ is an upper CB with confidence level $1 - \alpha$.
+	
+\end{proof}
+
+
+
 To illustrate the construction of the mapping $a$, we consider the following example.
 
 \begin{example}[Construction of $a$ from Theorem~\ref{theorem:dgf-upper bound}]\label{example:easy to find a}
-	Suppose $T \sim \text{Exp} \left( 1 / \theta \right)$ and $U \sim \text{Exp}(1)$. Then we can express $T$ in terms of the function $\tau$ if we define it as 
-	\[ \tau (U , \theta ) = \theta \cdot U\]
-	because then 
+	Suppose $T \sim \mathrm{Exp} \left( 1 / \theta \right)$ and $U \sim \mathrm{Exp}(1)$. Then we can express $T$ in terms of the function $\tau$ if we define $\tau$ as 
+	\[
+	\tau (U , \theta ) = \theta \cdot U.
+	\]
+	Then,
 	\begin{equation} \label{exp distn rescale}
 		\mathbb{P} (\tau (U , \theta ) \leq x) = 
 		\mathbb{P} \left( \theta \cdot U \leq x \right) =
 		\mathbb{P} \left( U \leq \frac{x}{\theta} \right) = 
 		1 - \exp \left( - \frac{x}{\theta} \right)
 	\end{equation}
-	which is the CDF of an exponentially distributed random variable with scale parameter $\theta$. So it holds $T \overset{d}{=} \tau (U, \theta)$. Now we calculate $\bar \theta (u, t)$ from Theorem~\ref{theorem:dgf-upper bound} as
+	which is the CDF of an exponentially distributed random variable with scale parameter $\theta$. Thus, it holds $T \overset{d}{=} \tau (U, \theta)$. Now we calculate $\bar \theta (u, t)$ from Theorem~\ref{theorem:dgf-upper bound} as
 	\[
 		\bar \theta (u, t) = 
 		\sup \left\{ \theta : \tau (u, \theta) \leq t \right\}
@@ -229,11 +390,13 @@ To illustrate the construction of the mapping $a$, we consider the following exa
 	The next objective is to find the function $a$ such that~\eqref{precondition theorem 1} holds for all $\alpha \in (0, 1)$. We can also find $a$ such that \eqref{precondition theorem 1} holds with equality by calculating
 	\begin{align} \label{theorem 1 finding 1 in example}
 		\alpha 
-		\overset{!}{=}
-		\mathbb{P} \left( \bar \theta (U, t) \geq a(t) \right)
-		=
-		\mathbb{P} \left( \frac{t}{U} \geq a(t) \right)
-		=
+		&\overset{!}{=}
+		\mathbb{P} \left( \bar \theta (U, t) \geq a(t) \right) \notag \\
+		&=
+		\mathbb{P} \left( \frac{t}{U} \geq a(t) \right) \notag \\
+		&=
+		\mathbb{P} \left( U \leq \frac{t}{a(t)} \right) \notag \\
+		&=
 		1 - \exp \left( - \frac{t}{a(t)} \right).
 	\end{align}
 	We can solve \eqref{theorem 1 finding 1 in example} for $a(t)$ and get
@@ -242,21 +405,32 @@ To illustrate the construction of the mapping $a$, we consider the following exa
 	\]
 	This is a left-continuous function because it is a linear function of \(t\). Therefore, the preconditions for Theorem~\ref{theorem:dgf-upper bound} are satisfied and we can apply it.
 	After observing $T$, one can say that 
-	\[
+	\begin{equation} \label{upper CB Exp 1}
 		\left( 0, a(T) \right] = \left( 0,  \frac{-T}{\log(1- \alpha)} \right]
+	\end{equation}
+	is a one-sided $(1-\alpha)$-CI for $\theta$. 
+	For example, for $\alpha = 0.1$, the upper $(1-\alpha)$-CB is given by $$\frac{-T}{\log(1 - 0.1)} \approx 9.49 \, T$$.
+	
+	Note that the CI derived in \eqref{upper CB Exp 1} is the standard CI for $\theta$ given one exponential distributed random variable. This is a special case of Example~\ref{example:one sided CI} with $n = 1$. Using the pivot $2 T / \theta \sim \chi_2^2$ (see \eqref{chi squared distributed}), one can get the CI
+	\[
+		1 - \alpha 
+		= 
+		\mathbb{P} \left(  \frac{2T}{\theta} \geq \chi^2_{2, \alpha} \right)
+		= 
+		\mathbb{P} \left( \theta \leq \frac{2T}{\chi^2_{2, \alpha}} \right).
 	\]
-	is a one-sided $(1-\alpha)$-CI for $\theta$. For example for $\alpha = 0.1$ the upper $(1-\alpha)$-confidence bound is given by $\frac{-T}{\log(1 - 0.1)} \approx 9.49 T$.
+	Substituting the quantile with $\chi^2_{2, \alpha} = -2 \log(1-\alpha)$ gives the CI \eqref{upper CB Exp 1}.
 \end{example}
 
 
-In Example~\ref{example:easy to find a}, it was straightforward to construct the mapping \(a\) required for Theorem~\ref{theorem:dgf-upper bound}. In general, however, finding an appropriate mapping \(a\) can be difficult, as Example~\ref{example:hard to find a} illustrates.
+In Example~\ref{example:easy to find a}, it was straightforward to construct the mapping \(a\) required to apply Theorem~\ref{theorem:dgf-upper bound}. In general, however, finding an appropriate mapping \(a\) can be difficult, as Example~\ref{example:hard to find a} illustrates.
 
 \begin{example}\label{example:hard to find a}
 	Assume that $T$ is a random variable with DGF
 	\[
 	\tau (\mathbf U, \theta) := \theta U_1 + \theta^2 U_2,
 	\]
-	where $U_1, U_2$ are independent and exponentially distributed with rate $1$, and $\theta \in (0, \infty)$.
+	where $U_1, U_2\overset{\text{iid}}{\sim} \mathrm{Exp}(1)$ and $\theta \in (0, \infty)$.
 	Then
 	\[
 	\bar \theta (\mathbf u, t)
@@ -283,140 +457,6 @@ A caveat of finding an upper CB with Theorem~\ref{theorem:dgf-upper bound} is th
 
 On the other hand, in contrast to the CIs defined in Section~\ref{section:sundberg}, this CB is always valid, i.e., it attains the nominal level for every $\alpha \in (0,1)$ without asymptotic arguments. In particular, if $T$ depends on a sample size $n$, the CB from Theorem~\ref{theorem:dgf-upper bound} also holds for small $n$. If $a$ is chosen such that \eqref{precondition theorem 1} holds with equality, the coverage is often exactly $1-\alpha$, as in Example~\ref{example:easy to find a}.
 
-Next, we proof Theorem~\ref{theorem:dgf-upper bound}.
-	
-\begin{proof}
-	Let $\alpha \in (0, 1)$ be arbitrary but fixed. Let $\bar \theta$ be defined as in Theorem~\ref{theorem:dgf-upper bound}, and let $a$ be a left-continuous function such that
-	\begin{align*}
-		\mathbb{P} \left( \bar \theta (\mathbf U, t) \geq a(t) \right) \leq \alpha
-	\end{align*}
-	for all $t$.
-	We need to show that $a(T)$ is an upper CB, i.\,e.\
-	\begin{align} \label{to show theorem 1}
-		\mathbb{P} \left( \theta \geq a(T) \right) \leq \alpha
-	\end{align}
-	for all $\theta \in \Theta$.
-	
-	Let us define
-	\[
-	a^{-1} (\theta ) = \sup \{ t : a(t) \leq \theta \}.
-	\]
-	
-	First, we show five statements in step i) to step v). Then, we use these statements in step vi) to prove the inequality \eqref{to show theorem 1}.
-	
-	\textbf{Step (i):} \\	
-	Assume $\theta \geq a(T)$. Then $T \in \{ t: a(t) \leq \theta \}$. Since $T$ is an element of this set, $T$ has to be smaller or equal to the supremum of this set, i.e. 
-	\[
-		T \leq \sup \{ t: a(t) \leq \theta \} = a^{-1}(\theta).
-	\]
-	This is a pure consequence of the definition of the supremum of a set. All in all, the inequality $\theta \geq a(T)$, implies $T \leq a^{-1}(T)$. 
-	So we can conclude that
-	\[
-		\{ \theta \geq a(T) \} \subseteq \{ T \leq a^{-1}(\theta) \}.
-	\]
-	and therefore 
-	\begin{align} \label{theorem 1: step i}
-		\mathbb{P} \left( \theta \geq a(T) \right) \leq 
-		\mathbb{P} \left( T \leq a^{-1} (\theta) \right).
-	\end{align}	
-	
-	
-	\textbf{Step (ii):} \\
-	
-	Since $T \overset{d}{=} \tau (\mathbf U, \theta)$ because $\tau$ is a DGF of $T$, we can say that the equality 
-	\begin{align} \label{theorem 1: step ii}
-		\mathbb{P} \left( T \leq a^{-1}(\theta) \right)
-		=
-		\mathbb{P} \left( \tau (\mathbf U, \theta) \leq a^{-1}(\theta) \right)
-	\end{align}
-	holds.
-	
-	\textbf{Step (iii):} \\
-	Assume $ \tau ( \mathbf U, \theta ) \leq a^{-1}(\theta)$. Define $t' := a^{-1}(\theta)$, then it holds $ \tau ( \mathbf U, \theta ) \leq t'$. So, we can observe that $\theta \in \{\theta' : \tau(\mathbf U, \theta') \leq t'\}$. Again, with the properties of the supremum, we get
-	\[
-		\theta \leq \sup \{\theta' : \tau(\mathbf U, \theta') \leq t'\}
-		= \bar \theta (\mathbf U, t').
-	\]
-	All in all, it holds that $\tau (\mathbf U, \theta) \leq t'$ implies that $\theta \leq \bar \theta (\mathbf U, t')$. We can use this to know that 
-	\[
-			\left\{ 
-				\tau (\mathbf U, \theta) \leq a^{-1} (\theta) 
-			\right\}
-		\subseteq
-			\left\{ 
-				\bar \theta \left( \mathbf U, a^{-1}(\theta) \right)  \geq \theta
-			\right\}.
-	\]
-	and obtain the inequality
-	\begin{align} \label{theorem 1: step iii}
-		\mathbb{P} \left( \tau (\mathbf U, \theta) \leq a^{-1} (\theta) \right)
-		\leq 
-		\mathbb{P} \left( \bar \theta \left( \mathbf U, a^{-1}(\theta) \right)  \geq \theta \right).
-	\end{align}
-	
-
-	
-	
-	\textbf{Step (iv):} \\
-	We want to show that $a\big(a^{-1}(\theta)\big) \le \theta$.
-	This is where left-continuity of $a$ is used. Let
-	\[
-	t^\ast := a^{-1}(\theta) = \sup\{t : a(t) \le \theta\}.
-	\]
-	If the defining set $\{t : a(t) \le \theta\}$ has a maximum, i.e. contains $t^\ast$ itself, then trivially $a(t^\ast) \le \theta$ and we are done.
-	
-	Otherwise, $t^\ast$ is only a limit point of the set. There is a sequence $t_n \nearrow t^\ast$ with $a(t_n) \le \theta$ for every $n$. Left-continuity of $a$ means
-	\[
-	a(t_n) \longrightarrow a(t^\ast) \quad
-	\]
-	as $t_n \nearrow t^\ast$.
-	Since $a(t_n) \le \theta$ for all $n$, and the limit of a sequence bounded above by $\theta$ is itself smaller or equal to$\theta$ and we obtain
-	\(
-	a(t^\ast) \le \theta,
-	\)
-	so
-	\(
-	a\big(a^{-1}(\theta)\big) \le \theta.
-	\)
-	So we can conclude that 
-	\begin{align} \label{theorem 1: step iv}
-		\mathbb{P} \left( \bar \theta (\mathbf U, a^{-1}(\theta)) \geq \theta \right)
-		\geq 
-		\mathbb{P} \left( \bar \theta (\mathbf U, a^{-1}(\theta)) \geq a \left( a^{-1} (\theta) \right) \right).
-	\end{align}
-	
-	
-	\textbf{Step (v):} \\
-	As a last step, we show a direct instance of the hypothesis~\eqref{precondition theorem 1}
-	applied with the particular choice $t = a^{-1}(\theta)$.
-	We get 
-	\begin{align} \label{theorem 1: step v}
-		\mathbb{P}_U\Big( \theta\big(U, a^{-1}(\theta)\big) \ge a\big(a^{-1}(\theta)\big) \Big) \le \alpha.
-	\end{align}
-	
-	\textbf{Step (vi):} \\
-	In the end, we can combine the knowledge derived in step (i) to step (v) to show that $a(T)$ is an upper CB. It holds
-	\begin{align*}
-		\mathbb{P} \left( \theta \geq a(T) \right)
-		&\overset{\eqref{theorem 1: step i}}{\leq}
-		\mathbb{P} \left( T \leq a^{-1}(\theta) \right) \\
-		&\overset{\eqref{theorem 1: step ii}}{=}
-		\mathbb{P} \left( \tau(\mathbf U, \theta) \leq a^{-1}(\theta) \right) \\
-		&\overset{\eqref{theorem 1: step iii}}{\leq}
-		\mathbb{P} \left[
-		\bar \theta (\mathbf U, a^{-1}(\theta)) \geq \theta
-		\right] \\
-		&\overset{\eqref{theorem 1: step iv}}{\leq}
-		\mathbb{P} \left[ 
-		\bar \theta (\mathbf U, a^{-1}(\theta)) \geq a^{-1}(a(\theta))
-		\right] \\
-		&\overset{\eqref{theorem 1: step v}}{\leq}
-		\alpha
-	\end{align*}
-	and this shows that $a(T)$ is an upper CB with confidence level $1 - \alpha$.
-	
-\end{proof}
-
 
 The following corollary presents a corresponding result to Theorem~\ref{theorem:dgf-upper bound}, but in this case, we aim to construct a lower CB.
 The proof works in the same way as the proof of Theorem~\ref{theorem:dgf-upper bound}.
@@ -431,7 +471,7 @@ The proof works in the same way as the proof of Theorem~\ref{theorem:dgf-upper b
 	\[
 	\mathbb{P} \left( \underline \theta (\mathbf U, t)  \leq b(t)\right) \leq \alpha
 	\]
-	for all $t$ and $\alpha \in (0, 1)$. 
+	for all $t$. 
 	Then $b(T)$ is a lower CB for $\theta$ that is $\mathbb{P} \left( \theta \leq b(T) \right) \leq \alpha $ for all $\alpha \in (0, 1)$.
 \end{corollary}
 
@@ -470,7 +510,6 @@ level holds with equality, what is summarized in the following corollary.
 
 \begin{proof}
 	Let $\tau$ be strictly increasing as a function of $\theta$.
-	
 	In the first part, we show that $\underline \theta (\mathbf u, t) = \bar \theta (\mathbf u, t)$.
 	
 	For easier notation, denote 
@@ -483,107 +522,107 @@ level holds with equality, what is summarized in the following corollary.
 	So the goal is to show that $\sup (A) = \inf (B)$.
 	
 	It holds $A \cup B = \Theta$ since for all $\theta \in \Theta$, it holds $\tau (\mathbf U, \theta) \leq t$ or $\tau (\mathbf U, \theta) \geq t$. 
-	Let $a \in A$ and $b \in B$, then $\tau (\mathbf U, a) \leq t \leq \tau (\mathbf U, b)$. Since $\tau$ is strictly increasing in $\theta$, it must holds $a \leq b$. $a$ and $b$ were arbitrary, so it holds $a \leq b$ for all $a \in A, b \in B$. Therefore $\sup (A) \leq \inf (B)$. To show that equality holds, we assume that $\sup (A) < \inf (B)$ and lead it to a contradiction. Assume $\sup (A) < \inf (B)$. Then there must be a $\theta' \in \Theta$ with $\sup (A) < \theta' < \inf (B)$. But this means that $\theta' \notin A$ and $\theta' \notin B$ what is a contradiction to $A \cup B = \Theta$. 
-	So we can follow that $\sup (A) = \inf (B)$ which is equivalent with $\underline \theta (\mathbf u, t) = \bar \theta (\mathbf u, t)$.
+	Let $a \in A$ and $b \in B$, then $\tau (\mathbf U, a) \leq t \leq \tau (\mathbf U, b)$. Since $\tau$ is strictly increasing in $\theta$, it must holds $a \leq b$. $a$ and $b$ were arbitrary, so it holds $a \leq b$ for all $a \in A, b \in B$. Therefore $\sup (A) \leq \inf (B)$. To show that equality holds, we assume that $\sup (A) < \inf (B)$ and lead it to a contradiction. Assume $\sup (A) < \inf (B)$. Then there must be a $\theta' \in \Theta$ with $\sup (A) < \theta' < \inf (B)$. But this means that $\theta' \notin A$ and $\theta' \notin B$ which is a contradiction to $A \cup B = \Theta$. 
+	So we can conclude that $\sup (A) = \inf (B)$ which is equivalent to $\underline \theta (\mathbf u, t) = \bar \theta (\mathbf u, t)$.
 	
 	The second part of the proof shows the exactness, i. e. $\mathbb{P} \left( \theta \geq a(T) \right) = \mathbb{P} \left( \theta \leq b(T) \right) = \alpha$. 
 	We first concentrate on $a$. The proof for $b$ is similar.
 	We will split the proof into seven steps.
 	
-	\textbf{Step (i):} Introduce $F^\vartheta$
+	\textbf{Step (i):} Introduce $F^\theta$
 	
 	Denote 
 	\[
-	F^{\vartheta}(t) = \mathbb{P} \left( \tau (\mathbf U, \vartheta) \leq t \right)
+	F^{\theta}(t) = \mathbb{P} \left( \tau (\mathbf U, \theta) \leq t \right)
 	\]
-	which is a CDF, so $F^{\vartheta}$ is right-continuous in $t$. Also $F^{\vartheta}$ is non-increasing in $\vartheta$. 
-	To see this, let $\vartheta_1 < \vartheta_2$. 
-	Since $\tau$ is strictly increasing in $\vartheta$, it holds 
+	which is a CDF, so $F^{\theta}$ is right-continuous in $t$. Also $F^{\theta}$ is non-increasing in $\theta$. 
+	To see this, let $\theta_1 < \theta_2$. 
+	Since $\tau$ is strictly increasing in $\theta$, it holds 
 	\[
-	\tau(\mathbf u, \vartheta_1) \leq \tau(\mathbf u, \vartheta_2), 
+	\tau(\mathbf u, \theta_1) \leq \tau(\mathbf u, \theta_2), 
 	\]
-	so for all $t$ holds
+	so that for all $t$
 	\[
-	\left\{ \tau(\mathbf u, \vartheta_2) \leq t \right\} \subseteq 
-	\left\{ \tau(\mathbf u, \vartheta_1) \leq t \right\}
+	\left\{ \tau(\mathbf u, \theta_2) \leq t \right\} \subseteq 
+	\left\{ \tau(\mathbf u, \theta_1) \leq t \right\}
 	\]
-	implying that
+	holds, implying that
 	\[
-	\mathbb{P} \left( \tau(\mathbf u, \vartheta_2) \leq t \right)
+	\mathbb{P} \left( \tau(\mathbf U, \theta_2) \leq t \right)
 	\leq 
-	\mathbb{P} \left( \tau(\mathbf u, \vartheta_1) \leq t \right).
+	\mathbb{P} \left( \tau(\mathbf U, \theta_1) \leq t \right).
 	\]
-	Using the notation of $F^{\vartheta}$ gives for $\vartheta_1 < \vartheta_2$  
+	Using the notation of $F^{\theta}$ gives for $\theta_1 < \theta_2$  
 	\[
-	F^{\vartheta_2} (t) \leq F^{\vartheta_1} (t)
+	F^{\theta_2} (t) \leq F^{\theta_1} (t)
 	\]
-	what concludes that $F^{\vartheta}$ is non-increasing in $\vartheta$.
+	which shows that $F^{\theta}$ is non-increasing in $\theta$.
 	Note that $F^\theta$ is the CDF of $T$, so $\mathbb{P} (T \leq t)  = F^\theta (t)$.
 	
 		
 	\textbf{Step (ii):} Show $F^{a(t)} (t) = \alpha$ for all $t$ \\
 	
-	Let $t$ be fix and $\vartheta = a(t)$.
+	Let $t$ be fixed and $\theta = a(t)$.
 	\begin{itemize}
 		\item 
-		Show $\bar \theta (\mathbf u, t) > \vartheta \implies t \geq \tau (\mathbf u, \vartheta)$ \\
-		Let $\bar \theta (\mathbf u, t) > \vartheta$. Then $\theta' \in A$ exists with $\theta' > \vartheta$. 
+		Show $\bar \theta (\mathbf u, t) > \theta \implies t \geq \tau (\mathbf u, \theta)$ \\
+		Let $\bar \theta (\mathbf u, t) > \theta$. Then $\theta' \in A$ exists with $\theta' > \theta$. 
 		Since $\tau$ is scrictly increasing in $\theta$, it holds 
 		\[
 		\tau (\mathbf u, \theta')
 		>
-		\tau (\mathbf u, \vartheta)
+		\tau (\mathbf u, \theta)
 		\]
 		Since $\theta' \in A$, it also holds $t \geq \tau (\mathbf u, \theta')$ resulting in 
 		\[
-		t \geq \tau (\mathbf u, \vartheta).
+		t \geq \tau (\mathbf u, \theta).
 		\]
 		\item 
-		Show $\tau (\mathbf u, \vartheta) \leq t \implies \vartheta \leq \bar \theta (\mathbf u, t)$ \\
-		Let $\tau (\mathbf u, \vartheta) \leq t$, then according to the definition of $A$, it holds $\vartheta \in A$, so $\vartheta$ is smaller than the supremum of the set $A$
+		Show $\tau (\mathbf u, \theta) \leq t \implies \theta \leq \bar \theta (\mathbf u, t)$ \\
+		Let $\tau (\mathbf u, \theta) \leq t$, then according to the definition of $A$, it holds $\theta \in A$, so $\theta$ is smaller than the supremum of the set $A$
 		\[
-		\vartheta \leq \sup(A) = \bar \theta (\mathbf u, t).
+		\theta \leq \sup(A) = \bar \theta (\mathbf u, t).
 		\]
 	\end{itemize}
 	We can summarize these results as
 	\[
 	\left\{ 
-	\bar \theta (\mathbf u, t) > \vartheta
+	\bar \theta (\mathbf u, t) > \theta
 	\right\}
 	\subseteq
 	\left\{ 
-	\tau (\mathbf u, \vartheta) \leq t
+	\tau (\mathbf u, \theta) \leq t
 	\right\}
 	\subseteq
 	\left\{ 
-	\bar \theta (\mathbf u, t) \geq \vartheta
+	\bar \theta (\mathbf u, t) \geq \theta
 	\right\}.
 	\]
 	We can observe the probabilities of these events and notice that 
 	\[
 	\mathbb{P}
 	\left(
-	\bar \theta (\mathbf u, t) > \vartheta
+	\bar \theta (\mathbf u, t) > \theta
 	\right) 
 	\leq
 	\mathbb{P}
 	\left(
-	\tau (\mathbf u, \vartheta) \leq t
+	\tau (\mathbf u, \theta) \leq t
 	\right) 
 	\leq
 	\mathbb{P}
 	\left(
-	\bar \theta (\mathbf u, t) \geq \vartheta
+	\bar \theta (\mathbf u, t) \geq \theta
 	\right) 
 	.
 	\]
-	The middle term is equal to $F^{\vartheta}(t)$ and regarding to the precondition on $a(t) = \vartheta$ it holds 
+	The middle term is equal to $F^{\theta}(t)$ and regarding to the precondition on $a(t) = \theta$ it holds 
 	$\mathbb{P}
 	\left(
 	\bar \theta (\mathbf u, t) \geq a(t)
 	\right) = \alpha$ and since $\bar \theta(\mathbf u, t)$ has a continuous distribution, also $\mathbb{P}
 	\left(
-	\bar \theta (\mathbf u, t) > \vartheta
+	\bar \theta (\mathbf u, t) > \theta
 	\right)  = \alpha$. So we can conclude that	for all $t$
 	\[
 	F^{a(t)} (t) 
@@ -595,16 +634,16 @@ level holds with equality, what is summarized in the following corollary.
 	
 	Define 
 	\[
-		S := \left\{ t : a(t) \leq \theta \right\}.
+		S := \left\{ x : a(x) \leq \theta \right\}.
 	\]
-	Let $t$ and $\theta \in \Theta$ be fix. Then there are two cases.
+	Let $t$ and $\theta \in \Theta$ be fixed. Then there are two cases.
 	\begin{enumerate}
 		\item 
 		$t \in S$: 
-		Then it holds $a(t) \leq \theta$ what implies $F^{a(t)}(t) \geq F^\theta(t)$ since $F^\theta$ is non-increasing in $\theta$. 
+		Then it holds $a(t) \leq \theta$ which implies $F^{a(t)}(t) \geq F^\theta(t)$ since $F^\theta$ is non-increasing in $\theta$. 
 		In step (ii), we showed that $F^{a(t)}(t) = \alpha$, so it holds $\alpha \geq F^\theta(t)$.
 		\item 
-		$t \notin S$: In this case, we have $a(t) > \theta$, what implies $\alpha \leq F^\theta(t)$.
+		$t \notin S$: In this case, we have $a(t) > \theta$, which implies $\alpha \leq F^\theta(t)$.
 	\end{enumerate}
 	Those cases are equivalent to 
 	\begin{align}
@@ -615,11 +654,11 @@ level holds with equality, what is summarized in the following corollary.
 	
 	Define 
 	\begin{align*}
-		q_1 := \inf \left\{ t : F^{\theta}(t) \geq \alpha \right\}
+		q_1 := \inf \left\{ x : F^{\theta}(x) \geq \alpha \right\}
 		\quad \text{and} \quad
-		q_2 := \inf \left\{ t : F^{\theta}(t) > \alpha \right\}.
+		q_2 := \inf \left\{ x : F^{\theta}(x) > \alpha \right\}.
 	\end{align*}
-	It holds $\left\{  F^{\theta}(t) \geq \alpha \right\} \supseteq \left\{  F^{\theta}(t) > \alpha \right\}$, so $q_1 \leq q_2$.
+	It holds $\left\{ t: F^{\theta}(t) \geq \alpha \right\} \supseteq \left\{ t: F^{\theta}(t) > \alpha \right\}$, so $q_1 \leq q_2$.
 	For proving the exactness, we need to show $\mathbb{P} \left( a(T) \leq \theta \right) = \alpha$ but the left side of this equation is the same as $\mathbb{P} \left( T \in S \right)$. We can split $S$ into three parts
 	\begin{align*}
 		S = 
@@ -656,21 +695,21 @@ level holds with equality, what is summarized in the following corollary.
 	\begin{enumerate}
 		\item 
 		$T < q_1$: \\
-		By the definition of the infimum, it must hold $T \notin \{t : F^\theta(t) \geq \alpha\}$. Otherwise $T$ would be the infimum of this set, not $q_1$. We can follow, that $F^\theta(T) < \alpha$ and with \eqref{cor 2 case 2}, we get $T \in S$, what means that $a(T) \leq \theta$.
+		By the definition of the infimum, it must hold $T \notin \{t : F^\theta(t) \geq \alpha\}$. Otherwise $T$ would be the infimum of this set, not $q_1$. We conclude, that $F^\theta(T) < \alpha$ and with \eqref{cor 2 case 2}, we get $T \in S$, which means that $a(T) \leq \theta$.
 		\item 
 		$T = q_1$: \\
-		Define the sequence $(t_n)_{n \in \mathbb N}$, with $t_n = q_1 - 1 / n$ for all $n \in \mathbb N$. Then $t_n \nearrow q_1$. For all $n \in \mathbb N$, holds $t_n < q_1$, so with the first case we can conclude for all $n \in \mathbb N$ that $a(t_n) \leq \theta$. Since $a$ is a left-continuous function, we also get that 
+		Define the sequence $(t_n)_{n \in \mathbb N}$, with $t_n = q_1 - 1 / n$ for all $n \in \mathbb N$. Then $t_n \nearrow q_1$. For all $n \in \mathbb N$, holds $t_n < q_1$, so with the first case, we can conclude for all $n \in \mathbb N$ that $a(t_n) \leq \theta$. Since $a$ is a left-continuous function, we also get that 
 		\begin{equation} \label{cor 2 a(q_1)}
-			a(q_1) \leq \theta.
+		a(q_1) = \lim_{n \to \infty} a(t_n) \leq \theta.
 		\end{equation}
 	\end{enumerate}
-	So we can say that in general
+	Therefore, we get in general that
 	\begin{equation} \label{cor 2 sets}
 		\left\{ T \leq q_1 \right\}
 		\subseteq
 		\left\{ a(T) \leq \theta \right\}.
 	\end{equation}
-	Intersecting both sides of~\eqref{cor 2 sets} with the set $\left\{ T \leq q_1 \right\}$ and considering that the left set is a subset of the right gives  
+	Intersecting both sides of~\eqref{cor 2 sets} with the set $\left\{ T \leq q_1 \right\}$ and considering that the left set is a subset of the right yields  
 	\begin{equation} \label{cor 2 mengen}
 		\left\{ T \leq q_1 \right\}
 		=
@@ -709,7 +748,7 @@ level holds with equality, what is summarized in the following corollary.
 	\begin{equation} \label{cor 2 step iv F}
 		F^\theta (t) = \alpha \text{ for all } t \in [q_1, q_2).
 	\end{equation}
-	We can follow that $\lim_{t \nearrow q_2} F^\theta (t) = \alpha$ and therefore we can use \eqref{cor 2 step iv prob} to obtain 
+	We conclude that $\lim_{t \nearrow q_2} F^\theta (t) = \alpha$ and therefore we use \eqref{cor 2 step iv prob} to obtain 
 	\begin{equation*}
 		\mathbb{P} \left( T \in S_2 \right)
 		\overset{\eqref{cor 2 step iv prob}}{\leq}
@@ -719,7 +758,7 @@ level holds with equality, what is summarized in the following corollary.
 		=
 		0.
 	\end{equation*}
-	what finally gives us 
+	which finally leads to
 	\begin{equation} \label{cor 2 S_2}
 		\mathbb{P} \left( T \in S_2 \right) = 0.
 	\end{equation}
@@ -734,62 +773,64 @@ level holds with equality, what is summarized in the following corollary.
 	\begin{align*}
 		F^\theta (q_2) \geq F^\theta (s)
 	\end{align*}
-	and since $s$ is in the set, it holds $F^\theta (s) > \alpha$. Combining these observations gives 
+	and since $s$ is in the set, it holds $F^\theta (s) > \alpha$. Combining these observations yields 
 	\begin{equation*}
 		F^\theta (t) \geq F^\theta (q_2) \geq F^\theta (s) > \alpha.
 	\end{equation*}
 	So $F^\theta (t) > \alpha$ holds.
-	With \eqref{cor 2 case 1}, we can follow that $t \notin S$. 
+	With \eqref{cor 2 case 1}, we conclude that $t \notin S$. 
 	Therefore $S_3 \subseteq \{q_2\}$. It holds $F^\theta (q_2) \geq \alpha$ because $F^\theta$ is monotone increasing and \eqref{cor 2 step iv F}. We can distinguish between two cases.
 	\begin{enumerate}
 		\item 
 		$F^\theta (q_2) > \alpha$: \\
-		Then with \eqref{cor 2 case 1} follows $q_2 \notin S$ and per construction of $S_3$ also $q_2 \notin S_3$. Therefore $S_3 = \varnothing$ and $\mathbb{P} \left( T \in S_3 \right) = 0$.
+		Then, with \eqref{cor 2 case 1}, it follows that $q_2 \notin S$ and, per construction of $S_3$, also $q_2 \notin S_3$. Therefore, $S_3 = \varnothing$ and $\mathbb{P} \left( T \in S_3 \right) = 0$.
 		\item 
 		$F^\theta (q_2) = \alpha$: \\
-		Then 
+		Then,
 		\begin{equation*}
 			\mathbb{P} (T \in S_3) = \mathbb{P} (T = q_2)
 			=
 			F^\theta (q_2) - \lim_{t \nearrow q_2} F^\theta (t).
 		\end{equation*}
-		It holds $F^\theta (q_2) = \alpha$ per construction and with \eqref{cor 2 step iv F}, we can follow that also in this case
+		It holds $F^\theta (q_2) = \alpha$ per construction and with \eqref{cor 2 step iv F}, we conclude that in this case
 		\begin{equation*}
 			\mathbb{P} (T \in S_3)
 			=
 			F^\theta (q_2) - \lim_{t \nearrow q_2} F^\theta (t)
 			=
-			\alpha - \alpha = 0.
+			\alpha - \alpha = 0
 		\end{equation*}
+		holds, too.
 	\end{enumerate}
-	So for all possible cases holds
+	So for all possible cases, we get
 	\begin{equation} \label{cor 2 S_3}
 		\mathbb{P} (T \in S_3) = 0.
 	\end{equation}
 	
 	\textbf{Step (vii):} Calculate $\mathbb{P} (T \in S)$ \\
 	
-	We split the probability $\mathbb{P} (T \in S)$ into three parts in \eqref{cor 2 aufteilung S} and calculated every part what gives us
-	\begin{align*}
-		\mathbb{P} \left( \theta \geq a(T) \right)
-		=&
-		\mathbb{P} (T \in S)  \\
-		\overset{\eqref{cor 2 aufteilung S}}{=} &
-		\mathbb{P} (T \in S_1) + \mathbb{P} (T \in S_2) + \mathbb{P} (T \in S_3) \\
-		\overset{\text{Step (iv) - (vi)}}{=} &
-		\alpha + 0 + 0
-		=
-		\alpha.
-	\end{align*}
-	This proves the exactness for the function $a$. We can show $\mathbb{P} \left( \theta \leq b(T) \right) = \alpha$ analogously. In Appendix~\ref{appendix:additional calc}, Table~\ref{tab:comparison a b} summarizes all major differences between the proofs of the exactness.
+	We split the probability $\mathbb{P} (T \in S)$ into three parts in \eqref{cor 2 aufteilung S} and calculated every part so that
+\begin{align*}
+	\mathbb{P}_\theta\bigl(\theta \geq a(T)\bigr)
+	&= \mathbb{P}_\theta(T \in S) \\
+	&\overset{\eqref{cor 2 aufteilung S}}{=}
+	\mathbb{P}_\theta(T \in S_1) + \mathbb{P}_\theta(T \in S_2) + \mathbb{P}_\theta(T \in S_3) \\
+	&\overset{\text{(iv)--(vi)}}{=}
+	\alpha + 0 + 0
+	= \alpha.
+\end{align*}
+	This proves the exactness for the function $a$. We can show analogously $\mathbb{P} \left( \theta \leq b(T) \right) = \alpha$. In Appendix~\ref{appendix:additional calc}, Table~\ref{tab:comparison a b} summarizes all major differences between the proofs of the exactness.
 \end{proof}	
 
 
 \subsection{Example: Binomial Distribution}
 
-The example from this section is discussed by~\cite{Lindqvist2025simulated} in Section 2.1.
+The following example from this section is discussed by~\cite{Lindqvist2025simulated} in Section 2.1.
 
-Let \(T \sim \mathrm{Bin}(n,\theta)\), and let \(t \in \{0,\ldots,n\}\) be the observed value of \(T\). The goal is to construct a CI for the success probability \(\theta \in \Theta=[0,1]\).
+\begin{example}[Using Theorem~\ref{theorem:dgf-upper bound} for the Binomial distribution]
+	
+
+Let $\theta \in [0, 1] = \Theta, n \in \mathbb N$ and \(T \sim \mathrm{Bin}(n,\theta)\) a statistic. Let \(t \in \{0,\ldots,n\}\) be the observed value of \(T\). The goal is to construct a CI for the success probability \(\theta\).
 
 We already analysed this situation in Example~\ref{example: non invertible DGF}, so we know that the function given in \eqref{dgf in clopper pearson case} is a valid DGF of $T$. 
 
@@ -828,17 +869,17 @@ To construct $a(t)$, we consider all possible values of $t$ and choose $a(t)$ ac
 	\right).
 	\label{criteria clopper pearson}
 \end{align}
-The order statistics of independent standard uniformly distributed random variables follow Beta distributions, i.e.,
+The order statistics of independent standard uniformly distributed random variables follow beta distributions, i.e.,
 \[
 U_{k:n}\sim\mathrm{Beta}(k,n-k+1),
 \]
 for all $k \in \{1, \ldots, n\}$. This is proven in Example 2.3. in \cite{david2004order}.
-We can use the quantiles of the Beta distribution to determine $a(t)$ for all $t \in \{0, \ldots, n\}$.
+We can use the quantiles of the beta distribution to determine $a(t)$ for all $t \in \{0, \ldots, n\}$.
 If we define
 \[
 a(t)=\beta_{1-\alpha}(t+1,n-t),
 \]
-the choice of $a(t)$ satisfies the criterion in~\eqref{criteria clopper pearson} for all $t \in \{0, \ldots , n-1\}$.
+with $\beta_{1-\alpha}(t+1,n-t)$ the $(1 - \alpha)$-quantile of the $\mathrm{Beta}(t+1, n-t)$-distribution, the choice of $a(t)$ satisfies the criterion in~\eqref{criteria clopper pearson} for all $t \in \{0, \ldots , n-1\}$.
 
 For $t = n$ we have $\bar\theta(\mathbf U, n) = 1$, which is deterministic, so
 $\mathbb P(\bar\theta(\mathbf U,n) \geq a(n)) \in \{0,1\}$ and equality with $\alpha$ is impossible.
@@ -958,6 +999,7 @@ By Corollary~\ref{corollary:dgf-lower bound}, for an observed value \(T=t\), the
 	\label{tab:CB-examples}
 \end{table}
 
+\end{example}
 
 
 \subsection{Example: Type-I Censored Exponentially Distributed Lifetimes}
@@ -965,58 +1007,21 @@ By Corollary~\ref{corollary:dgf-lower bound}, for an observed value \(T=t\), the
 
 The following example is discussed in Section 5 in~\cite{Lindqvist2025simulated}.
 
-Let $X_1 , \ldots , X_n$ be independent exponentially distributed random variables with unknown rate $\theta>0$. 
-%Let $Y_1, \ldots , Y_n$ be the zugehörigen Type-I censored data with fixed censoring time $c>0$, i. e. $Y_i = \min(X_i, c)$ for all $i \in \{1, \ldots , n\}$. Define the number of uncensored obervations as
-%\[
-%	R = \sum_{i = 1}^n \mathds{1} \left( Y_i = X_i \right) = \sum_{i = 1}^n \mathds{1} _{(0, c]} (X_i).
-%\] 
-%The MLE of $\theta$ is of interest and we can define $T$ such that $T$ matches the MLE.
-%The density of $Y_i$ for $i \in \{1 , \ldots , n\} $ is given by
-%\[
-%	f_{Y_i}(y) = 
-%	\begin{cases}
-%		\theta \exp(- \theta y),  & \text{ if } y \leq c \\
-%		\exp(- \theta c),  & \text{ if } y > c
-%	\end{cases}
-%\]
-%since if $Y_i$ is uncensored $\mathbb{P} \left( Y_i = y \right) = \mathbb{P} \left( X_i = y \right) = f_{X_i}(y)$ and if $Y_i$ is censored
-%$\mathbb{P} \left( Y_i = y \right) = \mathbb{P} \left( X_i > c \right) = 1 - F_{X_i}(c) = \exp(- \theta c)$.
-%The likelihood function of the censored sample is given by
-%\begin{align}
-%	L(\theta) = \prod_{i=1}^n f_{Y_i}(y_i)
-%	&=
-%	\underbrace{\prod_{i=1}^R \theta \exp(- \theta y_{i:n}) }_{\text{uncensored}} 
-%	\cdot 
-%	\underbrace{\prod_{i=R+1}^n \exp(- \theta c) }_{\text{censored}}  \\
-%	&=
-%	\theta^R \exp \left( - \theta \left[ \underbrace{\sum_{i = 1}^R y_{i:n} + (n - R) c}_{= \sum_{i = 1}^n y_i} \right] \right)
-%\end{align}
-%For simplicity, lets define 
-%\[
-%	S = \sum_{i = 1}^n y_i
-%\]
-%Then log likelihood is given by 
-%\begin{align*}
-%	l(\theta) = \log L(\theta) = R \log(\theta) - \theta S
-%\end{align*}
-%and we can determine the MLE if we set the derivate of $l$ equal to zero
-%\begin{align}
-%	l'(\theta) = 0 \Longleftrightarrow \frac{R}{\theta} - S = 0 \Longleftrightarrow \theta = \frac{R}{S}.
-%\end{align}
+\begin{example}[Using Theorem\ref{theorem:dgf-upper bound} for Type-I censored exponentially distributed lifetimes]
+
+Let $X_1 , \ldots , X_n \overset{\text{iid}}{\sim} \mathrm{Exp}(\theta)$  with unknown rate $\theta>0$. 
 We can define 
 \begin{align} \label{T for exp distn}
 	T 
 	:= 
-	%\hat \theta 
-	%\overset{\eqref{MLE for Type-I}}{=}
-	\frac{R}{TTT} = \frac{
+	\frac{R_{\text{I}}}{TTT_{\text{I}}} = \frac{
 	\sum_{i = 1}^n \mathds{1}(X_i \leq c)
 	}{
 	\sum_{i = 1}^n \min(X_i, c)}
 \end{align}
-which matches the MLE of $\theta$ as we derived in~\eqref{MLE for Type-I}.
-To seperate the randomness and the parameter $\theta$ which is now not seperated since $X_i$ is a random variable dependent on the parameter $\theta$, we can use a trick. Define $U_1, \ldots , U_n $ as independent standard exponentially distributed random variables. 
-We already saw in \eqref{exp distn rescale}, that $U_i / \theta$ is exponentially distributed with parameter $\theta$. So $X_i \overset{d}{=} U_i / \theta$ and we can substitute this into \eqref{T for exp distn}. 
+which matches the MLE derived in~\eqref{MLE for Type-I}.
+To separate the randomness and the parameter $\theta$ which is now not separated since $X_i$ is a random variable depending on the parameter $\theta$, we can use a trick. Let $U_1, \ldots , U_n \overset{\text{iid}}{\sim} \mathrm{Exp}(1)$. 
+We already saw in \eqref{exp distn rescale}, that $U_i / \theta$ is exponentially distributed with rate parameter $\theta$. So $X_i \overset{d}{=} U_i / \theta$ and we can substitute this into \eqref{T for exp distn}. 
 So if we define 
 \begin{align}
 	\tau(\mathbf U, \theta)
@@ -1026,10 +1031,10 @@ So if we define
 	}{
 	\sum_{i = 1}^n \min \left(\frac{U_i}{\theta}, c \right)}
 \end{align}
-it holds $T \overset{d}{=} \tau(\mathbf U, \theta)$, so $\tau$ is a DGF for the MLE.
+it holds $T \overset{d}{=} \tau(\mathbf U, \theta)$, so $\tau$ is a DGF for the MLE $\hat \theta _{\text{I}}$.
 
 
-Since $U_i / \theta < c$ if and only if $U_i / c < \theta$ for all $i \in \{1, \ldots , n\}$, and the ordering of the summands does not matter, we can use the order statistics
+Since $U_i / \theta < c$ if and only if $U_i / c < \theta$ for all $i \in \{1, \ldots , n\}$, and the ordering of the summands does not matter, we can use the order statistics instead of the original data
 \begin{align} 	\label{DGF for MLE of Exp distn}
 	\tau(\mathbf U, \theta) = \frac
 	{
@@ -1237,9 +1242,9 @@ For a fixed $\mathbf U = (U_1, U_2)$, we can plot $\tau (\mathbf U, \theta)$ as 
 
 
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 	\centering
-	\includegraphics[width=\textwidth]{figures/lindqvist/figure1auslindqvist.pdf}
+	\includegraphics[width=0.75\textwidth]{figures/lindqvist/figure1auslindqvist.pdf}
 	\caption{DGF as a function of \(\theta\) for fixed \(\mathbf U\), based on the MLE for Type-I censored exponential data with sample size \(n=2\); see \eqref{dgf for exp with cases}.}
 	\label{fig:Figure 1 from Lindqvist}
 \end{figure}
@@ -1308,7 +1313,7 @@ So the solution for the equation $\tau (\mathbf u, \theta) = t$ is given by
 \end{align}
 and there is no solution for $t \in \left( 0, \frac{1}{2c} \right] \cup \left( \frac{1}{c} \cdot \frac{u_{2:2}}{u_{1:2} + u_{2:2}}, \frac{2}{c} \cdot \frac{u_{2:2}}{u_{1:2} + u_{2:2}} \right]$.
 
-Theorem~\ref{theorem:dgf-upper bound} and Corollary~\ref{corollary:dgf-lower bound} deliver with $\bar \theta (\mathbf u, t)$ and $\underline \theta (\mathbf u, t)$ generalized versions of the inverse of the equation $\tau (u, \theta) = t$. 
+Theorem~\ref{theorem:dgf-upper bound} and Corollary~\ref{corollary:dgf-lower bound} yield with $\bar \theta (\mathbf u, t)$ and $\underline \theta (\mathbf u, t)$ generalized versions of the inverse of the equation $\tau (u, \theta) = t$. 
 Namely, 
 $\bar \theta (\mathbf u, t)$ is the largest value for $\theta$ for which $\tau$ has not yet exceeded $t$ and 
 $\underline \theta (\mathbf u, t)$ is the smallest value for $\theta$ for which $\tau$ has reached $t$.
@@ -1334,11 +1339,18 @@ They only differ in the point $t = 0$.
 	\label{fig:comparison_theorem_corollary}
 \end{figure}
 
+\end{example}
 
-In the following, we consider a more concrete example. Let $c = 1$ be given and suppose we observe $X_1 = 0.5$, while $X_2$ is censored.
-In this case, $R = 1$ and $TTT = 0.5 + 1 = 1.5$, and therefore we observe $T = 2/3$.
 
-We now try to find $\hat \theta (\mathbf u, 2/3)$.
+In the following, we consider an even more concrete example. 
+
+\begin{example}[Observing $T = 2 / 3$ for Type-I censored exponentially distributed lifetimes]
+
+
+Let $c = 1$ be given and suppose we observe $X_1 = 0.5$, while $X_2$ is censored.
+In this case, $R_{\text{I}} = 1$ and $TTT_{\text{I}} = 0.5 + 1 = 1.5$, and therefore we observe $T = 2/3$.
+
+Now, we find $\hat \theta (\mathbf u, 2/3)$.
 In Figure~\ref{fig:Figure 1 from Lindqvist}, we see that $\tau$ is a piecewise linear function, so we can perform a case distinction over all possible intervals where $T$ could be in.
 
 \textbf{A:} $\left[0, \frac{1}{2} \right]$ \\
@@ -1346,7 +1358,7 @@ The observed value $T = 2/3$ trivially does not lie in the first interval.
 
 \textbf{B:} $\left(\frac{1}{2}, \frac{u_{2:2}}{u_{1:2} + u_{2:2}} \right]$ \\
 This case is shown in Figure~\ref{fig:fiducial dist 2}. Basic algebraic transformations show that $T = 2/3$ lies in this interval if and only if $2 u_{1:2} \leq u_{2:2}$.
-Moreover, $T = 2/3$ lies in the region for $R = 1$, and with \eqref{solution for all cases} we obtain
+Moreover, $T = 2/3$ lies in the region for $R_{\text{I}} = 1$, and with \eqref{solution for all cases} we obtain
 \[
 \hat \theta \left(\mathbf u, 2 / 3 \right) = \frac{\frac{2}{3} u_{1:2}}{1 - 1 \cdot \frac{2}{3}} = 2 u_{1:2}.
 \]
@@ -1359,13 +1371,13 @@ In Figure~\ref{fig:fiducial dist 1}, we see that in this case the equation $\tau
 \]
 
 \textbf{D:} $\left(2 \frac{u_{2:2}}{u_{1:2} + u_{2:2}}, \infty \right)$ \\
-$T = 2/3$ cannot lie in this interval, because for the lower bound it holds that
+$T = 2/3$ cannot lie in this interval, because, for the lower bound, it holds that
 \[
 2 \frac{u_{2:2}}{u_{1:2} + u_{2:2}} \geq 2 \frac{u_{2:2}}{u_{2:2} + u_{2:2}} = 1 > \frac{2}{3}.
 \]
 Here, we used $u_{1:2} \leq u_{2:2}$, which holds by the definition of order statistics.
 
-All in all, we obtain
+Summarizing, we obtain
 \begin{equation} \label{full theta}
 	\bar \theta_{\text{full}} (\mathbf u, 2/3) =
 	\begin{cases}
@@ -1377,7 +1389,7 @@ Alternatively, we can set
 \begin{equation} \label{fiducial theta}
 	\hat \theta_{\text{fid}} (\mathbf u, 2/3) = 2 u_{1:2}
 \end{equation}
-conditional on $2 u_{1:2} \leq u_{2:2}$, if we want to ignore the case where $T = 2/3$ is not actually a realisation of the DGF $\tau$.
+conditionally on $2 u_{1:2} \leq u_{2:2}$, if we want to ignore the case where $T = 2/3$ is not actually a realisation of the DGF $\tau$.
 
 
 \begin{figure}[H] 
@@ -1421,9 +1433,9 @@ In Section 6 of~\cite{Lindqvist2025simulated}, those two methods for retrieving 
 	\centering
 	\includegraphics[width=\textwidth]{figures/lindqvist/lindqvist Figure 2.png}
 	\caption[Histograms of $\bar\theta_{\text{full}}$ and $\hat\theta_{\text{fid}}$ for $n = 2$ censored observations]{%
-		Histograms of two estimators of the parameter $\theta$, based on $n_{\text{sim}} = $ 100\,000 simulated pairs $U_1, U_2 \sim \text{Exp}(1)$ (see \texttt{Lindqvist/lindqvist\_section\_6.R}).
+		Histograms of two estimators of the parameter $\theta$, based on $n_{\text{sim}} = $ 100\,000 simulated pairs $U_1, U_2 \overset{\text{iid}}{\sim} \mathrm{Exp}(1)$ (see \texttt{Lindqvist/lindqvist\_section\_6.R}).
 		\emph{Left:} the estimator $\bar\theta_{\text{full}}(\mathbf{u}, 2/3)$ from~\eqref{full theta}, together with its theoretical density from~\eqref{theta full distn}.
-		\emph{Right:} the fiducial estimator $\hat\theta_{\text{fid}}(\mathbf{u}, 2/3)$ from~\eqref{fiducial theta}, together with the density of the $\text{Exp}\!\left(3 / 2\right)$ distribution.}
+		\emph{Right:} the fiducial estimator $\hat\theta_{\text{fid}}(\mathbf{u}, 2/3)$ from~\eqref{fiducial theta}, together with the density of the $\mathrm{Exp}\!\left(3 / 2\right)$ distribution.}
 		\label{fig:lindqvist Figure 2}
 \end{figure}
 
@@ -1434,9 +1446,9 @@ The reason is that $\hat\theta_{\text{fid}}(\mathbf U, 2 / 3)$ is conditioned on
 so the draws with $2u_{1:2} > u_{2:2}$ are discarded.
 These discarded draws tend to produce larger values of $\theta$, because in this case $\bar\theta_{\text{full}}(\mathbf U, 2 / 3) = U_{2:2}$ which tends to be larger since $U_{2:2}$ is the larger value of $U_1$ and $U_2$.
 
+\end{example}
 
-
-\section{Monte Carlo Construction of Confidence Intervals Using the Data Generating Function}
+\section{Monte Carlo Construction of Confidence Intervals Using the Data Generating Function} \label{section:monte carlo DGF}
 
 \cite{Lindqvist2025simulated} describe with Theorem~2 and Corollary~3 and 4 methods to find CBs and a CI using a Monte Carlo simulation. The advantage over the methods presented in Theorem~\ref{theorem:dgf-upper bound} and Corollary~\ref{corollary:dgf-lower bound} and~\ref{corollary:Corollary 2 Lindqvist} is that we do not need to know the distribution of $\bar \theta$ and $\underline \theta$ and do not need to find the functions $a$ and $b$.
 
@@ -1444,7 +1456,7 @@ These discarded draws tend to produce larger values of $\theta$, because in this
 
 \begin{theorem} \label{theorem:lindqvist_monte_carlo}
 	Let $T$ be a random variable with parameter $\theta \in \Theta$ and let $\tau$ be the corresponding DGF such that $T \overset{d}{=} \tau (\mathbf U, \theta)$ where $\mathbf U$ is a random variable independent of $\theta$.
-	Let $\mathbf U_1, \ldots , \mathbf U_m$ be independent with the same distribution as $\mathbf U$. 
+	Let $\mathbf U_1, \ldots , \mathbf U_m$ be iid with the same distribution as $\mathbf U$, i.e. $\mathbf{U}_i \overset{d}{=} \mathbf U$ for all $i \in \{1, \ldots , m\}$. 
 	Let $\bar \theta_{1:m}, \ldots , \bar \theta_{m:m}$ be the ordered values of $\bar \theta(U_j, t)$ for $j \in \{1, \ldots , m\}$ and 
 	$\underline \theta_{1:m}, \ldots , \underline \theta_{m:m}$ be the ordered values of $\underline \theta(U_j, t)$ for $j \in \{1, \ldots , m\}$.
 	Let $k \in \{1 , \ldots , \lfloor \frac{m+1}{2} \rfloor\}$.
@@ -1466,7 +1478,6 @@ These discarded draws tend to produce larger values of $\theta$, because in this
 
 \begin{proof}% [of \ref{theorem_monte_carlo_a}]
 	Firstly, we show \ref{theorem_monte_carlo_a}.
-	
 	The goal is to show 
 	\[
 		\mathbb{P} \left( \theta \leq \bar \theta_{(m-k+1):m} (\mathbf u, T) \right) \geq 1 - \frac{k}{m+1}.
@@ -1489,10 +1500,10 @@ These discarded draws tend to produce larger values of $\theta$, because in this
 	\]
 	This is a contradiction to the assumption $\theta > \bar \theta (\mathbf u, T)$, so it must hold that $\tau(\mathbf u, \theta) > T$.
 	
-	\textbf{Step (ii):} Introduce Notation
+	\textbf{Step (ii):} Introduce notation
 	
-	The probability $\mathbb{P} \left( \theta > \bar \theta_{(m-k+1):m} (\mathbf u, T) \right)$ depends on the random vectors $\mathbf U_1, \ldots , \mathbf U_m$ and $T$. If we set $\mathbf U = \mathbf U_0$, it holds 
-	$T = \tau (\mathbf U, \theta)$. Define 
+	The probability $\mathbb{P} \left( \theta > \bar \theta_{(m-k+1):m} (\mathbf U, T) \right)$ depends on both, the random vectors $\mathbf U_1, \ldots , \mathbf U_m$ and $T$. If we set $\mathbf U = \mathbf U_0$, it holds 
+	$T \overset{d}{=} \tau (\mathbf U_0, \theta)$. Define 
 	\[
 		R_j := \tau (\mathbf U_j, \theta)
 	\] 
@@ -1502,9 +1513,9 @@ These discarded draws tend to produce larger values of $\theta$, because in this
 	\[
 		N_i := \left| \{ j \in \{0, \ldots , m\} \backslash \{i\}  : R_j \leq R_i \} \right|
 	\]
-	what counts the number of $R_j$ which are smaller or equal to $R_i$.
+	which counts the number of $R_j$ which are smaller or equal to $R_i$.
 	
-	\textbf{Step (iii):} Show $\theta > \bar \theta _{(m-k+1):m} \implies N_0 \leq k-1$
+	\textbf{Step (iii):} Show: $\theta > \bar \theta _{(m-k+1):m} \implies N_0 \leq k-1$
 	
 	Let $\theta > \bar \theta _{(m-k+1):m}$. Then there are at least $m-k+1$ indices $j \in \{1, \ldots , m\}$ for which holds
 	\[
@@ -1546,7 +1557,7 @@ These discarded draws tend to produce larger values of $\theta$, because in this
 	\begin{equation} \label{rank proof uff}
 		\sum_{i = 0}^m \mathbb{P} (N_i \leq k-1) = (m+1) \mathbb{P} (N_0 \leq k-1).
 	\end{equation} 
-	The left side of \eqref{rank proof uff} is equal to $\mathbb E \left[ \sum_{i = 0}^m \mathds{1} (N_i \leq k-1) \right]$, which has to be bounded by k regarding to \eqref{rank proof uff 1}. We can combine 
+	The left side of \eqref{rank proof uff} is equal to $\mathbb E \left[ \sum_{i = 0}^m \mathds{1} (N_i \leq k-1) \right]$, which has to be bounded by k regarding to \eqref{rank proof uff 1}. We can combine these results to get
 	
 	\begin{align}
 		\mathbb{P} (N_0 \leq k-1) 
@@ -1605,8 +1616,9 @@ The non-coverage probability is
 and therefore 
 \[
 	\mathbb P\left(\theta \in \left[\bar\theta_{k:m}, \bar\theta_{(m-k+1):m}\right]\right)
-	\geq 1 - \frac{2k}{m+1}.
+	\geq 1 - \frac{2k}{m+1}
 \]
+what proves \ref{theorem_monte_carlo_c}.
 
 \end{proof}
 
@@ -1622,97 +1634,97 @@ and therefore
 
 In Sections~\ref{section:sundberg} and \ref{section:Type I Censored Exponentially Distributed Lifetimes}, we consider Type-I censored exponential lifetimes and construct CIs for the MLE of the rate parameter \(\theta\in\Theta=(0,\infty)\).
 
-In this section, we will use a hybrid censoring scheme instead. Just as in Section~\ref{section:Type I Censored Exponentially Distributed Lifetimes}, we will construct the DGF for the MLE $\hat \theta$ and use it with Theorem~\ref{theorem:dgf-upper bound} and~\ref{theorem:lindqvist_monte_carlo} to obtain CIs.
+In this section, we will use a hybrid censoring scheme instead. Just as in Section~\ref{section:Type I Censored Exponentially Distributed Lifetimes}, we will construct the DGF for the MLE $\hat \theta_{\text{HCS I}}$ and use it with Theorem~\ref{theorem:dgf-upper bound} and~\ref{theorem:lindqvist_monte_carlo} to obtain CIs.
 
 
 \subsection{Example: Hybrid Type-I Censored Exponentially Distributed Lifetimes}
 \label{section:hybrid Type-I}
 
 
-Assume $X_1, \ldots, X_n \overset{\text{iid}}{\sim} \text{Exp}(\theta)$ and $Y_1, \ldots, Y_n$ is the hybrid Type-I censored data with parameters $c> 0$ and $r \in \{1, \ldots , n\}$. We want to find the MLE of the parameter $\theta \in \Theta = (0, \infty)$ based on the censored data. 
+Assume the sample $X_1, \ldots, X_n \overset{\text{iid}}{\sim} \mathrm{Exp}(\theta)$ is hybrid Type-I censored with parameters $c> 0$ and $r \in \{1, \ldots , n\}$. 
 
 
-The experiment stops at the time
-\[
-C_{\text{stop}} = \min \left( X_{r:n}, c \right),
-\]
-that is as soon as either the $r$-th failure has occurred or the time $c$ has been reached. Recall the notation
-\[
-	R_{\text{I}} := \sum_{i = 1}^n \mathds{1}(X_i \leq c)
-\]
-from Section~\ref{section:censored-data}. 
-This gives two cases depending on whether $R_{\text{I}} \geq r$ or $R_{\text{I}} < r$.
 
-Recall that each observation contributes to the likelihood as follows
-\[
-f_{Y_i} (x) = 
-\begin{cases}
-	\theta \exp(- \theta x) & \text{ if } x \leq C_{\text{stop}}, \\
-	\exp(- \theta C_{\text{stop}}) & \text{ if } x > C_{\text{stop}}.
-\end{cases}
-\]
-For hybrid Type-I censoring we have $C_{\text{stop}} \in \{X_{r:n}, c\}$.
+%The experiment stops at the time
+%\[
+%W_{\text{HCS I}} = \min \left( X_{r:n}, c \right),
+%\]
+%that is as soon as either the $r$-th failure has occurred or the time $c$ has been reached. Recall the notation
+%\[
+%	R_{\text{I}} := \sum_{i = 1}^n \mathds{1}(X_i \leq c)
+%\]
+%from Section~\ref{section:censored-data}. 
+%This gives two cases depending on whether $R_{\text{I}} \geq r$ or $R_{\text{I}} < r$.
+%
+%Recall that each observation contributes to the likelihood as follows
+%\[
+%f_{Y_i} (x) = 
+%\begin{cases}
+%	\theta \exp(- \theta x) & \text{ if } x \leq W_{\text{HCS I}}, \\
+%	\exp(- \theta W_{\text{HCS I}}) & \text{ if } x > W_{\text{HCS I}}.
+%\end{cases}
+%\]
+%For hybrid Type-I censoring we have $W_{\text{HCS I}} \in \{X_{r:n}, c\}$.
+%
+%\textbf{Case 1:} $\mathbf{R_{\text{I}} \geq r}$
+%
+%
+%The condition $R_{\text{I}} \geq r$ means, that at least $r$ observations occur before time $c$. Then $X_{r:n} \leq c$ and therefore
+%\[
+%\min \left( X_{r:n}, c \right) = X_{r:n}.
+%\]
+%So we stop at the $r$-th observation, before time $c$. 
+%Then $r$ observations are uncensored and the remaining $n - r$ observations are censored at time $x_{r:n}$. 
+%In this case, the likelihood function is
+%\begin{align*}
+%	L(\theta) 
+%	&=
+%	\underbrace{ \prod_{i=1}^r \theta \exp \left( - \theta x_{i:n} \right)}_{\text{uncensored}} \cdot \underbrace{\exp(- \theta x_{r:n})^{n-r}}_{\text{censored}} \\
+%	&=
+%	\theta^r \exp \left( - \theta \left(  \sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n} \right) \right).
+%\end{align*}
+%Hence if $R_{\text{I}} \geq r$, the MLE is
+%\begin{align*}
+%	\theta^\ast_{\text{HCS I}} = \frac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}}.
+%\end{align*}
+%
+%\textbf{Case 2:} $\mathbf{R_{\text{I}} < r}$
+%
+%In this case fewer than $r$ observations occur before time $c$, what implies $X_{r:n} > c$ and therefore
+%\[
+%\min \left( X_{r:n}, c \right) = c.
+%\]
+%So we stop the experiment at time $c$. 
+%Then $R_{\text{I}}$ observations are uncensored and the remaining $n - R_{\text{I}}$ observations are censored at time $c$. 
+%In this case, the likelihood function is
+%\begin{align*}
+%	L(\theta) 
+%	&=
+%	\theta^{R_{\text{I}}} \exp \left( - \theta \left( \sum_{i = 1}^{R_{\text{I}}} x_{i:n} + (n-R_{\text{I}}) c \right) \right).
+%\end{align*}
+%
+%For $1 \leq R_{\text{I}} < r$, the same calculation as in Case 1 gives the MLE
+%\begin{align*}
+%	\theta^\ast_{\text{HCS I}} = \frac{R_{\text{I}}}{\sum_{i = 1}^{R_{\text{I}}} x_{i:n} + (n-R_{\text{I}}) c}.
+%\end{align*}
+%For $R_{\text{I}} = 0$, we have $L(\theta) = \exp(-\theta n c)$. This function is strictly decreasing in $\theta$, so it has no maximum on $(0, \infty)$. 
+%In this case the MLE does not exist.
 
-\textbf{Case 1:} $\mathbf{R_{\text{I}} \geq r}$
-
-
-The condition $R_{\text{I}} \geq r$ means, that at least $r$ observations occur before time $c$. Then $X_{r:n} \leq c$ and therefore
-\[
-\min \left( X_{r:n}, c \right) = X_{r:n}.
-\]
-So we stop at the $r$-th observation, before time $c$. 
-Then $r$ observations are uncensored and the remaining $n - r$ observations are censored at time $x_{r:n}$. 
-In this case, the likelihood function is
-\begin{align*}
-	L(\theta) 
-	&=
-	\underbrace{ \prod_{i=1}^r \theta \exp \left( - \theta x_{i:n} \right)}_{\text{uncensored}} \cdot \underbrace{\exp(- \theta x_{r:n})^{n-r}}_{\text{censored}} \\
-	&=
-	\theta^r \exp \left( - \theta \left(  \sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n} \right) \right).
-\end{align*}
-Hence if $R_{\text{I}} \geq r$, the MLE is
-\begin{align*}
-	\theta^\ast_{\text{hybrid I}} = \frac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}}.
-\end{align*}
-
-\textbf{Case 2:} $\mathbf{R_{\text{I}} < r}$
-
-In this case fewer than $r$ observations occur before time $c$, what implies $X_{r:n} > c$ and therefore
-\[
-\min \left( X_{r:n}, c \right) = c.
-\]
-So we stop the experiment at time $c$. 
-Then $R_{\text{I}}$ observations are uncensored and the remaining $n - R_{\text{I}}$ observations are censored at time $c$. 
-In this case, the likelihood function is
-\begin{align*}
-	L(\theta) 
-	&=
-	\theta^{R_{\text{I}}} \exp \left( - \theta \left( \sum_{i = 1}^{R_{\text{I}}} x_{i:n} + (n-R_{\text{I}}) c \right) \right).
-\end{align*}
-
-For $1 \leq R_{\text{I}} < r$, the same calculation as in Case 1 gives the MLE
-\begin{align*}
-	\theta^\ast_{\text{hybrid I}} = \frac{R_{\text{I}}}{\sum_{i = 1}^{R_{\text{I}}} x_{i:n} + (n-R_{\text{I}}) c}.
-\end{align*}
-For $R_{\text{I}} = 0$, we have $L(\theta) = \exp(-\theta n c)$. This function is strictly decreasing in $\theta$, so it has no maximum on $(0, \infty)$. 
-In this case the MLE does not exist.
-
-All in all, for hybrid Type-I censoring the MLE is given by
+The MLE $\hat\theta_{\text{HCS I}}$ is given by
 \begin{align} \label{MLE hybrid I}
-	\theta^\ast_{\text{hybrid I}} = 
+	\hat\theta_{\text{HCS I}} = 
 	\begin{cases}
-		\dfrac{R_{\text{I}}}{\sum_{i = 1}^{R_{\text{I}}} x_{i:n} + (n-{R_{\text{I}}}) c} & \text{for } {R_{\text{I}}} \in \{1, \ldots , r-1\}, \\[3ex]
-		\dfrac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}} & \text{for } {R_{\text{I}}} \in \{r, \ldots , n\},
+		\dfrac{R_{\text{I}}}{\sum_{i = 1}^{R_{\text{I}}} X_{i:n} + (n-{R_{\text{I}}}) c} & \text{for } {R_{\text{I}}} \in \{1, \ldots , r-1\}, \\[3ex]
+		\dfrac{r}{\sum_{i = 1}^r X_{i:n} + (n-r) X_{r:n}} & \text{for } {R_{\text{I}}} \in \{r, \ldots , n\},
 	\end{cases}
 \end{align}
-and it does not exist for $R_{\text{I}} = 0$. The problem that the MLE does not exist in the case $R_{\text{I}} = 0$ is solved by hybrid Type-II censoring.
+and it does not exist for $R_{\text{I}} = 0$ (see Section~\ref{section:hybrid type I censoring}).
 
-
-Similarly to Section~\ref{section:Type I Censored Exponentially Distributed Lifetimes}, we can substitute $X_i$ with $U_i / \theta$ where $U_i \sim \text{Exp}(1)$ to define the DGF of the MLE for the hybrid Type-I case as
+Similarly to Section~\ref{section:Type I Censored Exponentially Distributed Lifetimes}, we can substitute $X_i$ with $U_i / \theta$ where $U_i \sim \mathrm{Exp}(1)$ to define the DGF of the MLE for the hybrid Type-I case as
 
 
 \begin{align*}
-	\tau^\ast_{\text{hybrid I}} (\mathbf u, \theta) = 
+	\tau^\ast_{\text{HCS I}} (\mathbf u, \theta) = 
 	\begin{cases}
 		\dfrac{R_{\text{I}}}{\sum_{i = 1}^{R_{\text{I}}} \frac{u_{i:n}}{\theta} + (n-R_{\text{I}}) c} & \text{for } R_{\text{I}} \in \{1, \ldots , r-1\}, \\[3ex]
 		\dfrac{r}{\sum_{i = 1}^r \frac{u_{i:n}}{\theta} + (n-r) \frac{u_{r:n}}{\theta}} & \text{for } R_{\text{I}} \in \{r, \ldots , n\}.
@@ -1722,83 +1734,84 @@ Similarly to Section~\ref{section:Type I Censored Exponentially Distributed Life
 
 \subsection{Example: Hybrid Type-II Censored Exponentially Distributed Lifetimes}
 
-For a hybrid Type-II censoring scheme, we set 
-\[
-C_{\text{stop}} = \max \left( X_{r:n}, c \right),
-\]
-which means, that in the case of $R_{\text{I}} = 0$, we still need to continue observing $r$ observations. So the MLE exists in every case. 
+%For a hybrid Type-II censoring scheme, we set 
+%\[
+%W_{\text{HCS II}} = \max \left( X_{r:n}, c \right),
+%\]
+%which means, that in the case of $R_{\text{I}} = 0$, we still need to continue observing $r$ observations. So the MLE exists in every case. 
+%
+%\textbf{Case 1:} $\mathbf{R_{\text{I}} \geq r}$ \\
+%
+%As seen in the previous section, in this case at least $r$ observations occur before time $c$, so $X_{r:n} \leq c$.
+%Hence
+%\[
+%W_{\text{HCS II}} = \max \left( X_{r:n}, c \right) = c.
+%\]
+%So we stop at time $c$. 
+%Then $R$ observations are uncensored and the remaining $n - R$ observations are censored at time $c$.
+%
+%Analogously as before, we can conclude that the MLE is given by 
+%\begin{align*}
+%	\theta^\ast_{\text{HCS II}} = \frac{R_{\text{I}}}{\sum_{i = 1}^{R_{\text{I}}} x_{i:n} + (n-{R_{\text{I}}}) c}.
+%\end{align*}
+%
+%\textbf{Case 2:} $\mathbf{R_{\text{I}} < r}$ \\
+%In this case it holds $X_{r:n} > c$, meaning
+%\[
+%W_{\text{HCS II}} = \max \left( X_{r:n}, c \right) = X_{r:n}.
+%\]
+%resulting in the MLE 
+%\begin{align*}
+%	\theta^\ast_{\text{HCS II}} = \frac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}}.
+%\end{align*}
 
-\textbf{Case 1:} $\mathbf{R_{\text{I}} \geq r}$ \\
-
-As seen in the previous section, in this case at least $r$ observations occur before time $c$, so $X_{r:n} \leq c$.
-Hence
-\[
-C_{\text{stop}} = \max \left( X_{r:n}, c \right) = c.
-\]
-So we stop at time $c$. 
-Then $R$ observations are uncensored and the remaining $n - R$ observations are censored at time $c$.
-
-Analogously as before, we can conclude that the MLE is given by 
-\begin{align*}
-	\theta^\ast_{\text{hybrid II}} = \frac{R_{\text{I}}}{\sum_{i = 1}^{R_{\text{I}}} x_{i:n} + (n-{R_{\text{I}}}) c}.
-\end{align*}
-
-\textbf{Case 2:} $\mathbf{R_{\text{I}} < r}$ \\
-In this case it holds $X_{r:n} > c$, meaning
-\[
-C_{\text{stop}} = \max \left( X_{r:n}, c \right) = X_{r:n}.
-\]
-resulting in the MLE 
-\begin{align*}
-	\theta^\ast_{\text{hybrid II}} = \frac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}}.
-\end{align*}
-
-All in all, for hybrid Type-II censoring the MLE is given by
+For a hybrid Type-II censoring the MLE is given by
 \begin{align} \label{MLE hybrid II}
-	\theta^\ast_{\text{hybrid II}} = 
+	\hat\theta_{\text{HCS II}} = 
 	\begin{cases}
-		\dfrac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}} & \text{for } R_{\text{I}} \in \{0, \ldots , r-1\}, \\[3ex]
-		\dfrac{R_{\text{I}}}{\sum_{i = 1}^{R_{\text{I}}} x_{i:n} + (n-R_{\text{I}}) c} & \text{for } R_{\text{I}} \in \{r, \ldots , n\}.
+		\dfrac{r}{\sum_{i = 1}^r X_{i:n} + (n-r) X_{r:n}} & \text{for } R_{\text{I}} \in \{0, \ldots , r-1\}, \\[3ex]
+		\dfrac{R_{\text{I}}}{\sum_{i = 1}^{R_{\text{I}}} X_{i:n} + (n-R_{\text{I}}) c} & \text{for } R_{\text{I}} \in \{r, \ldots , n\}
 	\end{cases}
 \end{align}
+as we derived in Section~\ref{section:hybrid type II censoring}.
 
-Just as for the hybrid Type-I case in Section~\ref{section:hybrid Type-I}, we construct the DGF for the MLE $\hat \theta$ as
+Just as for the hybrid Type-I case in Section~\ref{section:hybrid Type-I}, we construct the DGF for the MLE as
 
 \begin{align*} 
-	\tau^\ast_{\text{hybrid II}} (\mathbf u, \theta) = 
+	\tau^\ast_{\text{HCS II}} (\mathbf u, \theta) = 
 	\begin{cases}
-		\dfrac{r}{\sum_{i = 1}^r \frac{u_{i:n}}{\theta} + (n-r) \frac{u_{r:n}}{\theta}} & \text{for } R \in \{0, \ldots , r-1\}, \\[3ex]
-		\dfrac{R}{\sum_{i = 1}^R \frac{u_{i:n}}{\theta} + (n-R) c} & \text{for } R \in \{r, \ldots , n\}.
+		\dfrac{r}{\sum_{i = 1}^r \frac{u_{i:n}}{\theta} + (n-r) \frac{u_{r:n}}{\theta}} & \text{for } R_{\text{I}} \in \{0, \ldots , r-1\}, \\[3ex]
+		\dfrac{R_{\text{I}}}{\sum_{i = 1}^{R_{\text{I}}} \frac{u_{i:n}}{\theta} + (n-R_{\text{I}}) c} & \text{for } R_{\text{I}} \in \{r, \ldots , n\}.
 	\end{cases}
 \end{align*}
 
-In Figure~\ref{fig:DGF for hybrid}, we can see DGF $\tau^\ast_{\text{hybrid I}}$ and $\tau^\ast_{\text{hybrid II}}$ for a fixed $\mathbf U$ as a function of $\theta$. The sample size is set to $n=6$ and the parameters used for censoring are $r = 3$ and $c= 1$. One can see that the DGFs are piecewise linear functions just as the DGF derived for the Type-I and Type-II case (see Section~\ref{section:Type I Censored Exponentially Distributed Lifetimes}). Just for hybrid Type-I censoring, the case $R_{\text{I}} = 0$ is pathologic because then the DGF equals zero in the interval $(0, U_{1:n} / c)$ and is not strictly monotone. 
-Note that in Figures~\ref{fig:DGF for hybrid I} and~\ref{fig:DGF for hybrid II}, the realisations of $U_1 / c , \ldots , U_n / c$ are marked with a vertical line. These are exactly the points where the DGF makes jumps. Since $\tau^\ast_{\text{hybrid I}}$ and $\tau^\ast_{\text{hybrid II}}$ are strictly increasing, we can use Corollary~\ref{corollary:Corollary 2 Lindqvist} and Theorem~\ref{theorem:lindqvist_monte_carlo} \ref{theorem_monte_carlo_c} so obtain CIs.
+In Figure~\ref{fig:DGF for hybrid}, we can see DGF $\tau^\ast_{\text{HCS I}}$ and $\tau^\ast_{\text{HCS II}}$ for a fixed $\mathbf U$ as a function of $\theta$. The sample size is set to $n=6$ and the parameters used for censoring are $r = 3$ and $c= 1$. One can see that the DGFs are piecewise linear functions just as the DGF derived for the Type-I and Type-II case (see Section~\ref{section:Type I Censored Exponentially Distributed Lifetimes}). Just for hybrid Type-I censoring, the case $R_{\text{I}} = 0$ is pathologic because then the DGF equals zero in the interval $(0, U_{1:n} / c)$ and is not strictly monotone. 
+Note that in Figures~\ref{fig:DGF for hybrid I} and~\ref{fig:DGF for hybrid II}, the realisations of $U_1 / c , \ldots , U_n / c$ are marked by a vertical line. These are exactly the points where the DGF makes jumps. Since $\tau^\ast_{\text{HCS I}}$ and $\tau^\ast_{\text{HCS II}}$ are strictly increasing (for $\tau^\ast_{\text{HCS I}}$ only from $\theta = U_{1:n} / c$ on), we can use Corollary~\ref{corollary:Corollary 2 Lindqvist} and Theorem~\ref{theorem:lindqvist_monte_carlo} \ref{theorem_monte_carlo_c} to obtain CIs.
 
 \begin{figure}[H] 
 	\centering
 	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[page=3, width=\textwidth]{figures/lindqvist/hybrid_DGF_of_MLE/hybrid1_n6_theta1_r3_c1}
-		\caption{Hybrid Type-I censoring $\tau^\ast_{\text{hybrid I}}(\mathbf u, \cdot)$}
+		\caption{$\tau^\ast_{\text{HCS I}}(\mathbf u, \cdot)$}
 		\label{fig:DGF for hybrid I}
 	\end{subfigure}
 	\hfill
 	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[page=2, width=\textwidth]{figures/lindqvist/hybrid_DGF_of_MLE/hybrid2_n6_theta1_r3_c1}
-		\caption{Hybrid Type-II censoring}
+		\caption{$\tau^\ast_{\text{HCS II}}(\mathbf u, \cdot)$}
 		\label{fig:DGF for hybrid II}
 	\end{subfigure}
-	\caption{DGF of hybrid censored $X_1, \ldots , X_6 \sim \mathrm{Exp}(\theta)$ with $r = 3$ and $c = 1$ (used \texttt{Lindqvist/plot\_dgf\_mle.py} with \texttt{scheme="hybrid1"} and \texttt{scheme="hybrid2"} to generate plots)}
+	\caption{DGF of hybrid censored $X_1, \ldots , X_6 \overset{\text{iid}}{\sim} \mathrm{Exp}(\theta)$ with $r = 3$ and $c = 1$ (used \texttt{Lindqvist/plot\_dgf\_mle.py} with \texttt{scheme="hybrid1"} and \texttt{scheme="hybrid2"} to generate plots)}
 	\label{fig:DGF for hybrid}
 \end{figure}
 
 
 
-Since we have the DGFs $\tau^\ast_{\text{hybrid I}}$ and $\tau^\ast_{\text{hybrid II}}$ explicitly, we can calculate $\bar \theta^\ast_{\text{hybrid I}}$ and $\bar \theta^\ast_{\text{hybrid II}}$, which can be found in the Appendix~\ref{appendix:theta}. Indeed, the DGFs of the hybrid censoring schemes are a mixture of the DGFs of Type-I and Type-II censoring, where the DGF in effect changes at the point $\theta = U_{r:n} / c$.
+Since we have the DGFs $\tau^\ast_{\text{HCS I}}$ and $\tau^\ast_{\text{HCS II}}$ explicitly, we can calculate $\bar \theta_{\text{HCS I}}$ and $\bar \theta_{\text{HCS II}}$, which can be found in the Appendix~\ref{appendix:theta}. Indeed, the DGFs of the hybrid censoring schemes are a mixture of the DGFs of Type-I and Type-II censoring, where the DGF in effect changes at the point $\theta = U_{r:n} / c$.
 
-$\tau^\ast_{\text{hybrid II}}$ is always strictly monotone increasing and $\tau^\ast_{\text{hybrid I}}$ if we condition on the event $R_{\text{I}} > 0$. Therefore, we can derive a both-sided CI with Theorem~\ref{theorem:lindqvist_monte_carlo}~\ref{theorem_monte_carlo_c}.
+$\tau^\ast_{\text{HCS II}}$ is always strictly monotone increasing and $\tau^\ast_{\text{HCS I}}$ if we condition on the event $R_{\text{I}} > 0$. Therefore, we can derive a both-sided CI with Theorem~\ref{theorem:lindqvist_monte_carlo}~\ref{theorem_monte_carlo_c}, whereas for hybrid Type-I censoring, it is only a CI conditional on the event $R_{\text{I}}>0$.
 
 In the file \texttt{Lindqvist/lindqvist\_monte\_carlo.py}, the function
  
