@@ -49,7 +49,7 @@ To understand the concept of DGF, we will look at the Examples~\ref{example: DGF
 
 \begin{remark}
 	A DGF is not unique. 
-	For instance with $U \sim \mathcal U (0, 1)$, the functions
+	For instance with $U \sim \mathcal N (0, 1)$, the functions
 	\[
 		\tau_1(U, \theta) = \theta + U 
 		\quad \text{and} \quad
@@ -241,7 +241,7 @@ Before presenting applications, we provide a proof of Theorem~\ref{theorem:dgf-u
 	
 	Let us define the pseudoinverse of $a$ as
 	\[
-	a^{-1} (\theta ) = \sup \{ t : a(t) \leq \theta \}.
+	a^{-1} ( \theta ) = \sup \{ t : a(t) \leq \theta \}.
 	\]
 	
 	First, we show five statements in step i) to step v). Then, we use these statements in step vi) to prove the inequality \eqref{to show theorem 1}.
@@ -251,7 +251,7 @@ Before presenting applications, we provide a proof of Theorem~\ref{theorem:dgf-u
 	\[
 	T \leq \sup \{ t: a(t) \leq \theta \} = a^{-1}(\theta).
 	\]
-	This is a pure consequence of the definition of the supremum of a set. All in all, the inequality $\theta \geq a(T)$, implies $T \leq a^{-1}(T)$. 
+	This is a pure consequence of the definition of the supremum of a set. All in all, the inequality $\theta \geq a(T)$, implies $T \leq a^{-1}(\theta)$. 
 	So we can conclude that
 	\[
 	\{ \theta \geq a(T) \} \subseteq \{ T \leq a^{-1}(\theta) \}.
@@ -350,7 +350,7 @@ Before presenting applications, we provide a proof of Theorem~\ref{theorem:dgf-u
 		\right] \\
 		&\overset{\eqref{theorem 1: step iv}}{\leq}
 		\mathbb{P} \left[ 
-		\bar \theta (\mathbf U, a^{-1}(\theta)) \geq a^{-1}(a(\theta))
+		\bar \theta (\mathbf U, a^{-1}(\theta)) \geq a(a^{-1}(\theta))
 		\right] \\
 		&\overset{\eqref{theorem 1: step v}}{\leq}
 		\alpha
@@ -507,6 +507,23 @@ level holds with equality, what is summarized in the following corollary.
 	\]
 \end{corollary}
 
+With Corollary~\ref{corollary:Corollary 2 Lindqvist}, we obtain a two-sided CI for $\theta$ by combining a lower and an upper CBs. To this
+end, we choose $a$ and $b$ such that equality holds with $\alpha/2$ instead
+of $\alpha$, i.e.
+\[
+\mathbb{P}\bigl(\bar\theta(\mathbf U, t) \geq a(t)\bigr)
+= \mathbb{P}\bigl(\underline\theta(\mathbf U, t) \leq b(t)\bigr)
+= \frac{\alpha}{2}
+\]
+for all $t$.
+Then $\mathbb{P}(\theta \geq a(T)) = \mathbb{P}(\theta \leq b(T)) = \alpha/2$,
+and hence
+\[
+\mathbb{P}\bigl(b(T) < \theta < a(T)\bigr)
+= 1 - \mathbb{P}\bigl(\theta \leq b(T)\bigr) - \mathbb{P}\bigl(\theta \geq a(T)\bigr)
+= 1 - \alpha,
+\]
+so $[b(T),\, a(T)]$ is a $(1-\alpha)$-CI for $\theta$.
 
 \begin{proof}
 	Let $\tau$ be strictly increasing as a function of $\theta$.
@@ -535,7 +552,7 @@ level holds with equality, what is summarized in the following corollary.
 	\[
 	F^{\theta}(t) = \mathbb{P} \left( \tau (\mathbf U, \theta) \leq t \right)
 	\]
-	which is a CDF, so $F^{\theta}$ is right-continuous in $t$. Also $F^{\theta}$ is non-increasing in $\theta$. 
+	which is a CDF, so $F^{\theta}$ is right-continuous in $t$ (see e.g. Theorem Theorem~1.5.3 (c) in \cite{casella2002statistical}). Also $F^{\theta}$ is non-increasing in $\theta$. 
 	To see this, let $\theta_1 < \theta_2$. 
 	Since $\tau$ is strictly increasing in $\theta$, it holds 
 	\[
@@ -562,7 +579,7 @@ level holds with equality, what is summarized in the following corollary.
 		
 	\textbf{Step (ii):} Show $F^{a(t)} (t) = \alpha$ for all $t$ \\
 	
-	Let $t$ be fixed and $\theta = a(t)$.
+	Let $t\in \mathbb R$ be fixed and $\theta = a(t)$.
 	\begin{itemize}
 		\item 
 		Show $\bar \theta (\mathbf u, t) > \theta \implies t \geq \tau (\mathbf u, \theta)$ \\
@@ -634,9 +651,10 @@ level holds with equality, what is summarized in the following corollary.
 	
 	Define 
 	\[
-		S := \left\{ x : a(x) \leq \theta \right\}.
+		S := \left\{ x : a(x) \leq \theta \right\}
 	\]
-	Let $t$ and $\theta \in \Theta$ be fixed. Then there are two cases.
+	which is a subset of $\mathbb R$.
+	Let $t \in \mathbb R$ and $\theta \in \Theta$ be fixed. Then there are two cases.
 	\begin{enumerate}
 		\item 
 		$t \in S$: 
@@ -1562,17 +1580,17 @@ These discarded draws tend to produce larger values of $\theta$, because in this
 	\begin{align}
 		\mathbb{P} (N_0 \leq k-1) 
 		\overset{\eqref{rank proof uff}}{=} &
-		\frac{1}{m+1} \cdot \sum_{i = 0}^m \mathbb{P} (N_i \leq k-1)
+		\frac{1}{m+1} \, \sum_{i = 0}^m \mathbb{P} (N_i \leq k-1)
 		\notag
 		\\
 		=&
-		\frac{1}{m+1} \cdot \mathbb E \left[ \sum_{i = 0}^m \mathds{1} (N_i \leq k-1) \right]
+		\frac{1}{m+1} \, \mathbb E \left[ \sum_{i = 0}^m \mathds{1} (N_i \leq k-1) \right]
 		\notag
 		\\
 		\overset{\eqref{rank proof uff 1}}{\leq}&
 		\frac{k}{m+1}. \label{rank proof uff 4}
 	\end{align}
-	
+	\newpage
 	\textbf{Step (v): Combine the results}
 	
 	Combining the results of Steps (iii) and (iv) yields
@@ -1626,7 +1644,7 @@ what proves \ref{theorem_monte_carlo_c}.
 
 
 
-
+\newpage
 
 
 \section{Data Generating Function for Hybrid censoring}
@@ -1724,7 +1742,7 @@ Similarly to Section~\ref{section:Type I Censored Exponentially Distributed Life
 
 
 \begin{align*}
-	\tau^\ast_{\text{HCS I}} (\mathbf u, \theta) = 
+	\tau_{\text{HCS I}} (\mathbf u, \theta) = 
 	\begin{cases}
 		\dfrac{R_{\text{I}}}{\sum_{i = 1}^{R_{\text{I}}} \frac{u_{i:n}}{\theta} + (n-R_{\text{I}}) c} & \text{for } R_{\text{I}} \in \{1, \ldots , r-1\}, \\[3ex]
 		\dfrac{r}{\sum_{i = 1}^r \frac{u_{i:n}}{\theta} + (n-r) \frac{u_{r:n}}{\theta}} & \text{for } R_{\text{I}} \in \{r, \ldots , n\}.
@@ -1778,29 +1796,29 @@ as we derived in Section~\ref{section:hybrid type II censoring}.
 Just as for the hybrid Type-I case in Section~\ref{section:hybrid Type-I}, we construct the DGF for the MLE as
 
 \begin{align*} 
-	\tau^\ast_{\text{HCS II}} (\mathbf u, \theta) = 
+	\tau_{\text{HCS II}} (\mathbf u, \theta) = 
 	\begin{cases}
 		\dfrac{r}{\sum_{i = 1}^r \frac{u_{i:n}}{\theta} + (n-r) \frac{u_{r:n}}{\theta}} & \text{for } R_{\text{I}} \in \{0, \ldots , r-1\}, \\[3ex]
 		\dfrac{R_{\text{I}}}{\sum_{i = 1}^{R_{\text{I}}} \frac{u_{i:n}}{\theta} + (n-R_{\text{I}}) c} & \text{for } R_{\text{I}} \in \{r, \ldots , n\}.
 	\end{cases}
 \end{align*}
 
-In Figure~\ref{fig:DGF for hybrid}, we can see DGF $\tau^\ast_{\text{HCS I}}$ and $\tau^\ast_{\text{HCS II}}$ for a fixed $\mathbf U$ as a function of $\theta$. The sample size is set to $n=6$ and the parameters used for censoring are $r = 3$ and $c= 1$. One can see that the DGFs are piecewise linear functions just as the DGF derived for the Type-I and Type-II case (see Section~\ref{section:Type I Censored Exponentially Distributed Lifetimes}). Just for hybrid Type-I censoring, the case $R_{\text{I}} = 0$ is pathologic because then the DGF equals zero in the interval $(0, U_{1:n} / c)$ and is not strictly monotone. 
-Note that in Figures~\ref{fig:DGF for hybrid I} and~\ref{fig:DGF for hybrid II}, the realisations of $U_1 / c , \ldots , U_n / c$ are marked by a vertical line. These are exactly the points where the DGF makes jumps. Since $\tau^\ast_{\text{HCS I}}$ and $\tau^\ast_{\text{HCS II}}$ are strictly increasing (for $\tau^\ast_{\text{HCS I}}$ only from $\theta = U_{1:n} / c$ on), we can use Corollary~\ref{corollary:Corollary 2 Lindqvist} and Theorem~\ref{theorem:lindqvist_monte_carlo} \ref{theorem_monte_carlo_c} to obtain CIs.
+In Figure~\ref{fig:DGF for hybrid}, we can see DGF $\tau_{\text{HCS I}}$ and $\tau^\ast_{\text{HCS II}}$ for a fixed $\mathbf U$ as a function of $\theta$. The sample size is set to $n=6$ and the parameters used for censoring are $r = 3$ and $c= 1$. One can see that the DGFs are piecewise linear functions just as the DGF derived for the Type-I and Type-II case (see Section~\ref{section:Type I Censored Exponentially Distributed Lifetimes}). Just for hybrid Type-I censoring, the case $R_{\text{I}} = 0$ is pathologic because then the DGF equals zero in the interval $(0, U_{1:n} / c)$ and is not strictly monotone. 
+Note that in Figures~\ref{fig:DGF for hybrid I} and~\ref{fig:DGF for hybrid II}, the realisations of $U_1 / c , \ldots , U_n / c$ are marked by a vertical line. These are exactly the points where the DGF makes jumps. Since $\tau_{\text{HCS I}}$ and $\tau^\ast_{\text{HCS II}}$ are strictly increasing (for $\tau^\ast_{\text{HCS I}}$ only from $\theta = U_{1:n} / c$ on), we can use Corollary~\ref{corollary:Corollary 2 Lindqvist} and Theorem~\ref{theorem:lindqvist_monte_carlo} \ref{theorem_monte_carlo_c} to obtain CIs.
 
 \begin{figure}[H] 
 	\centering
 	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[page=3, width=\textwidth]{figures/lindqvist/hybrid_DGF_of_MLE/hybrid1_n6_theta1_r3_c1}
-		\caption{$\tau^\ast_{\text{HCS I}}(\mathbf u, \cdot)$}
+		\caption{$\tau_{\text{HCS I}}(\mathbf u, \cdot)$}
 		\label{fig:DGF for hybrid I}
 	\end{subfigure}
 	\hfill
 	\begin{subfigure}{0.49\textwidth}
 		\centering
 		\includegraphics[page=2, width=\textwidth]{figures/lindqvist/hybrid_DGF_of_MLE/hybrid2_n6_theta1_r3_c1}
-		\caption{$\tau^\ast_{\text{HCS II}}(\mathbf u, \cdot)$}
+		\caption{$\tau_{\text{HCS II}}(\mathbf u, \cdot)$}
 		\label{fig:DGF for hybrid II}
 	\end{subfigure}
 	\caption{DGF of hybrid censored $X_1, \ldots , X_6 \overset{\text{iid}}{\sim} \mathrm{Exp}(\theta)$ with $r = 3$ and $c = 1$ (used \texttt{Lindqvist/plot\_dgf\_mle.py} with \texttt{scheme="hybrid1"} and \texttt{scheme="hybrid2"} to generate plots)}
@@ -1809,11 +1827,11 @@ Note that in Figures~\ref{fig:DGF for hybrid I} and~\ref{fig:DGF for hybrid II},
 
 
 
-Since we have the DGFs $\tau^\ast_{\text{HCS I}}$ and $\tau^\ast_{\text{HCS II}}$ explicitly, we can calculate $\bar \theta_{\text{HCS I}}$ and $\bar \theta_{\text{HCS II}}$, which can be found in the Appendix~\ref{appendix:theta}. Indeed, the DGFs of the hybrid censoring schemes are a mixture of the DGFs of Type-I and Type-II censoring, where the DGF in effect changes at the point $\theta = U_{r:n} / c$.
+Since we have the DGFs $\tau_{\text{HCS I}}$ and $\tau_{\text{HCS II}}$ explicitly, we can calculate $\bar \theta_{\text{HCS I}}$ and $\bar \theta_{\text{HCS II}}$, which can be found in the Appendix~\ref{appendix:theta}. Indeed, the DGFs of the hybrid censoring schemes are a mixture of the DGFs of Type-I and Type-II censoring, where the DGF in effect changes at the point $\theta = U_{r:n} / c$.
 
-$\tau^\ast_{\text{HCS II}}$ is always strictly monotone increasing and $\tau^\ast_{\text{HCS I}}$ if we condition on the event $R_{\text{I}} > 0$. Therefore, we can derive a both-sided CI with Theorem~\ref{theorem:lindqvist_monte_carlo}~\ref{theorem_monte_carlo_c}, whereas for hybrid Type-I censoring, it is only a CI conditional on the event $R_{\text{I}}>0$.
+$\tau_{\text{HCS II}}$ is always strictly monotone increasing and $\tau^\ast_{\text{HCS I}}$ if we condition on the event $R_{\text{I}} > 0$. Therefore, we can derive a both-sided CI with Theorem~\ref{theorem:lindqvist_monte_carlo}~\ref{theorem_monte_carlo_c}, whereas for hybrid Type-I censoring, it is only a CI conditional on the event $R_{\text{I}}>0$.
 
-In the file \texttt{Lindqvist/lindqvist\_monte\_carlo.py}, the function
+In Listing~\ref{lst:lindqvist_monte_carlo}, the function
  
 \texttt{dgf\_mc\_CI(T, n, scheme, k, m, c, r, seed)} 
 
@@ -1830,7 +1848,7 @@ computes a CI based on Theorem~\ref{theorem:lindqvist_monte_carlo}~\ref{theorem_
 \end{itemize}
 
 Table~\ref{tab:hybrid-results} shows the empirical coverage, the mean width of the CIs and the mean time needed to compute one CI for two different confidence levels.
-The code in the file \texttt{Lindqvist/coverage\_study\_hybrid.py} was used to create these values. We use $m = 99$, $k = 5$ and $r = n/2$, and the true parameter is $\theta = 1$.
+Listing~\ref{lst:coverage_study_hybrid} was used to create these values. We use $m = 99$, $k = 5$ and $r = n/2$, and the true parameter is $\theta = 1$.
 
 Table~\ref{tab:hybrid-results} shows that the nominal confidence levels of $90\%$ (Table~\ref{tab:hybrid-alpha01}) and $99\%$ (Table~\ref{tab:hybrid-alpha001}) are approximately attained in all cases. The empirical coverages lie between $0.8981$ and $0.9061$, and between $0.9867$ and $0.9943$, respectively.
 This is what we expect, since the CI has exact coverage by Theorem~\ref{theorem:lindqvist_monte_carlo}~\ref{theorem_monte_carlo_c}.
@@ -1862,11 +1880,11 @@ Hybrid Type-II is faster than Hybrid Type-I in almost all settings (the only exc
 				\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
 				Scheme & $\nu$ & $n=20$ & $n=50$ & $n=100$ & $n=20$ & $n=50$ & $n=100$ & $n=20$ & $n=50$ & $n=100$ \\
 				\midrule
-				\multirow{3}{*}{Type-I}  & $0.5$ & $0.9043$ & $0.9039$ & $0.9005$ & $1.270$ & $0.770$ & $0.540$ & $1.58$ & $3.11$ & $5.64$  \\
+				\multirow{3}{*}{Hybrid Type-I}  & $0.5$ & $0.9043$ & $0.9039$ & $0.9005$ & $1.270$ & $0.770$ & $0.540$ & $1.58$ & $3.11$ & $5.64$  \\
 				& $1$   & $0.9055$ & $0.9004$ & $0.9006$ & $1.177$ & $0.700$ & $0.486$ & $2.26$ & $5.30$ & $11.70$ \\
 				& $2$   & $0.9061$ & $0.9001$ & $0.9006$ & $1.176$ & $0.700$ & $0.486$ & $2.38$ & $5.38$ & $14.58$ \\
 				\midrule
-				\multirow{3}{*}{Type-II} & $0.5$ & $0.9038$ & $0.8999$ & $0.9007$ & $1.137$ & $0.696$ & $0.485$ & $1.00$ & $0.93$ & $0.72$ \\
+				\multirow{3}{*}{Hybrid Type-II} & $0.5$ & $0.9038$ & $0.8999$ & $0.9007$ & $1.137$ & $0.696$ & $0.485$ & $1.00$ & $0.93$ & $0.72$ \\
 				& $1$   & $0.9052$ & $0.9016$ & $0.8981$ & $0.974$ & $0.605$ & $0.426$ & $1.79$ & $2.87$ & $4.40$ \\
 				& $2$   & $0.9001$ & $0.9032$ & $0.9012$ & $0.839$ & $0.519$ & $0.364$ & $2.98$ & $4.16$ & $9.77$ \\
 				\bottomrule
@@ -1887,11 +1905,11 @@ Hybrid Type-II is faster than Hybrid Type-I in almost all settings (the only exc
 				\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
 				Scheme & $\nu$ & $n=20$ & $n=50$ & $n=100$ & $n=20$ & $n=50$ & $n=100$ & $n=20$ & $n=50$ & $n=100$ \\
 				\midrule
-				\multirow{3}{*}{Type-I}  & $0.5$ & $0.9930$ & $0.9933$ & $0.9897$ & $1.975$ & $1.203$ & $0.840$ & $27.98$ & $52.11$ & $80.89$  \\
+				\multirow{3}{*}{Hybrid Type-I}  & $0.5$ & $0.9930$ & $0.9933$ & $0.9897$ & $1.975$ & $1.203$ & $0.840$ & $27.98$ & $52.11$ & $80.89$  \\
 				& $1$   & $0.9937$ & $0.9940$ & $0.9873$ & $1.828$ & $1.094$ & $0.756$ & $43.66$ & $94.35$ & $124.13$ \\
 				& $2$   & $0.9923$ & $0.9943$ & $0.9870$ & $1.826$ & $1.094$ & $0.756$ & $44.60$ & $65.90$ & $106.59$ \\
 				\midrule
-				\multirow{3}{*}{Type-II} & $0.5$ & $0.9903$ & $0.9943$ & $0.9867$ & $1.775$ & $1.088$ & $0.755$ & $6.96$  & $6.83$  & $7.19$   \\
+				\multirow{3}{*}{Hybrid Type-II} & $0.5$ & $0.9903$ & $0.9943$ & $0.9867$ & $1.775$ & $1.088$ & $0.755$ & $6.96$  & $6.83$  & $7.19$   \\
 				& $1$   & $0.9917$ & $0.9933$ & $0.9870$ & $1.524$ & $0.947$ & $0.663$ & $12.56$ & $20.63$ & $35.21$  \\
 				& $2$   & $0.9917$ & $0.9923$ & $0.9897$ & $1.307$ & $0.808$ & $0.567$ & $20.53$ & $40.57$ & $74.68$  \\
 				\bottomrule

@@ -60,10 +60,11 @@ so the exact distribution is known which makes it easy to derive a $\chi^2$-base
 
 % Pivoting und Verteilung der MLEs unter verschiedenen Zensierungsschematas
 For the other censoring schemes, no such simple pivot is available. A general
-alternative is \emph{pivoting the CDF} of the MLE, proposed in SectionSection 9.2.3 in~\cite{casella2002statistical}. 
+alternative is \emph{pivoting the CDF} of the MLE, proposed in Section 9.2.3 in~\cite{casella2002statistical}. 
 If $F^{\hat\theta}_\theta$
 denotes the CDF of $\hat\theta$ under $\theta$, then
 $F^{\hat\theta}_\theta(\hat\theta) \sim \mathcal U(0,1)$.
+Let $\hat\theta_{\text{obs}}$ be the observed value of $\hat\theta$.
 Solving
 \[
 F^{\hat\theta}_\theta(\hat\theta_{\text{obs}}) = 1 - \alpha/2
@@ -138,11 +139,11 @@ T \overset{d}{=} \tau(\mathbf U, \theta).
 % konkretes Beispiel einer DGF
 For example if $T \sim \mathrm{Exp}(1 / \theta)$, then we can set $U \sim \mathrm{Exp}(1)$ which does not depend on $\theta$ and it holds 
 \[
-	T \overset{d}{=} \theta U
+	T \overset{d}{=} \theta \, U
 \]
 and we can define
 \[
-	\tau(u, \theta) = \theta u
+	\tau(u, \theta) = \theta \, u
 \]
 which is a DGF for $T$.
 
@@ -199,7 +200,7 @@ which are in general not available in closed form, even though the distribution
 of $\mathbf U$ itself is known and can be simulated.
 
 To address this difficulty, we use a Monte Carlo approach, in which the
-quantile $a(t)$ is replaced by an order statistic of $\theta(\mathbf U_1, t), \ldots, \theta(\mathbf U_m, t)$, where
+quantile $a(t)$ is replaced by an order statistic of $\bar \theta(\mathbf U_1, t), \ldots, \bar \theta(\mathbf U_m, t)$, where
 $\mathbf U_1, \ldots, \mathbf U_m$ are independent and distributed like $\mathbf U$,
 simulated independently of the data.
 

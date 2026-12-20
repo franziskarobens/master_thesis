@@ -254,7 +254,7 @@
 
 \begin{longtable}{cccccccc}
 %	\caption{Conditional non-coverage probabilities and their contributions by sample size $n$ and rank $j$. Here, $\mathbb{P} (R_{\text{I}}=j)$ is the proportion of valid simulations with rank $j$, $g_I(j)$ and $g_{II}(j)$ are the non-coverage probabilities for using $C1_{1-\alpha}^{\text{Type-I}}$ and $C1_{\text{II}}$ respectively, and $\mathrm{contr}_I$ and $\mathrm{contr}_{II}$ are their contributions, computed as $\mathbb{P}(R_{\text{I}}=j)g_I(j)$ and $\mathbb{P}(R_{\text{I}}=j)g_{II}(j)$. The number of valid simulations $n_{\mathrm{valid}}$, i. e. the number of observations with $R_{\text{I}} > 0$ is given once for each $n$. Values generated with the function \texttt{examine\_non\_cov()} in the file \texttt{Sundberg/compare.py} using the parameters \texttt{method\_nr=1, alpha=0.1, theta=1, nu=0.5, n\_sim=100\, 000, seed=2026}}}
-	\caption{Conditional non-coverage probabilities and their contributions by sample size $n$ and rank $j$. Here, $\mathbb{P}(R_{\text{I}}=j)$ is the proportion of valid simulations with rank $j$, $g_I(j)$ and $g_{II}(j)$ are the non-coverage probabilities of the confidence intervals $C1_{\text{I}}$ and $C1_{\text{II}}$, respectively, and $\mathrm{contr}_I$ and $\mathrm{contr}_{II}$ are their contributions, computed as $\mathbb{P}(R_{\text{I}}=j)\,g_I(j)$ and $\mathbb{P}(R_{\text{I}}=j)\,g_{II}(j)$. The number of valid simulations $n_{\mathrm{valid}}$, i.\,e.\ the number of simulations with $R_{\text{I}} > 0$, is given once for each $n$. The values were generated with the function \texttt{examine\_non\_cov()} in the file \texttt{Sundberg/compare.py} using the parameters \texttt{method\_nr=1}, \texttt{alpha=0.1}, \texttt{theta=1}, \texttt{nu=0.5}, \texttt{n\_sim=100000} and \texttt{seed=2026}.}
+	\caption{Conditional non-coverage probabilities and their contributions by sample size $n$ and rank $j$. Here, $\mathbb{P}(R_{\text{I}}=j)$ is the proportion of valid simulations with rank $j$, $g_I(j)$ and $g_{II}(j)$ are the non-coverage probabilities of the confidence intervals $C1_{\text{I}}$ and $C1_{\text{II}}$, respectively, and $\mathrm{contr}_I$ and $\mathrm{contr}_{II}$ are their contributions, computed as $\mathbb{P}(R_{\text{I}}=j)\,g_I(j)$ and $\mathbb{P}(R_{\text{I}}=j)\,g_{II}(j)$. The number of valid simulations $n_{\mathrm{valid}}$, i.\,e.\ the number of simulations with $R_{\text{I}} > 0$, is given once for each $n$. The values were generated with the function \texttt{examine\_non\_cov()} in Listing~\ref{lst:compare} using the parameters \texttt{method\_nr=1}, \texttt{alpha=0.1}, \texttt{theta=1}, \texttt{nu=0.5}, \texttt{n\_sim=100000} and \texttt{seed=2026}.}
 	\label{tab:simulation-details} \\
 	\toprule
 	$n$ & $n_{\mathrm{valid}}$ & $j$ & $P(R=j)$ & $g_I(j)$ & $g_{II}(j)$
@@ -395,7 +395,7 @@ Next, note that
 \iff 2M \leq M + E
 \iff M \leq E.
 \]
-So we can use this notation to describe the fiducial distribution as
+So we can use this notation to see that
 \[
 \hat{\theta}_{\text{fid}}(\mathbf{U}, 2/3) \sim 2M \;\big|\; M \leq E,
 \]
@@ -448,7 +448,7 @@ Putting both parts together, we get for $x \geq 0$
 For $x < 0$ the probability is $0$.
 This is the CDF of an exponential distribution with rate $3/2$, so
 \[
-\hat{\theta}_{\text{fid}}(\mathbf{U}, 2/3) \sim \mathrm{Exp}\!\left( \tfrac{3}{2} \right).
+\hat{\theta}_{\text{fid}}(\mathbf{U}, 2/3) \sim \mathrm{Exp}\!\left( 3/2 \right).
 \]
 
 
@@ -668,6 +668,72 @@ For hybrid Type-II censoring:
 \chapter{Code} \label{section:code}
 
 
-\textcolor{red}{($\star$) TODO: Code einfügen}
+\lstinputlisting[
+caption={Helper functions and classes used throughout the project (\texttt{utils.py})},
+label={lst:utils}
+]{code/utils.py}
+
+
+\lstinputlisting[
+caption={Get the constants $c_l$ and $c_u$ from the CIs $C1_{\text{II}}$, $C2_{\text{II}}$, $C3_{\text{II}}$, $C4_{\text{II}}$, $C5$, $C6$ and $C7$  (\texttt{Sundberg/sundberg\_type\_II.py})},
+label={lst:sundberg_type_II}
+]{code/Sundberg/sundberg_type_II.py}
+
+\lstinputlisting[
+caption={Get $C1_{\text{I}}$, $C2_{\text{I}}$, $C3_{\text{I}}$ and $C4_{\text{I}}$ (\texttt{Sundberg/sundberg\_type\_I.py})},
+label={lst:sundberg_type_I}
+]{code/Sundberg/sundberg_type_I.py}
+
+
+
+\lstinputlisting[
+caption={Comparing Type-I and Type-II versions of the CIs proposed by~\cite{Sundberg2001}},
+label={lst:compare}
+]{code/Sundberg/compare.py}
+
+
+
+\lstinputlisting[
+caption={Pivoting method using the library \texttt{CensoPy}
+	(\texttt{pivoting\_with\_censopy.py})},
+label={lst:pivoting_with_censopy}
+]{code/pivoting_with_censopy.py}
+
+\lstinputlisting[
+caption={
+Calculate theoretical non-coverage probabilities using \texttt{CensoPy}, used to generate Figure~
+\ref{fig:theta_comparison}, 
+\ref{fig:Digits_comparison}, 
+\ref{fig:two_sided_comparison_alpha0.01}, 
+\ref{fig:two_sided_comparison_alpha0.1}, 
+\ref{fig:one_sided_comparison_lower_alpha0.05} and
+\ref{fig:one_sided_comparison_upper_alpha0.05}
+(\texttt{Sundberg/non\_coverage\_prob/ncp\_with\_censopy.py})},
+label={lst:ncp_with_censopy}
+]{code/Sundberg/ncp_with_censopy.py}
+
+
+
+
+
+
+\lstinputlisting[
+caption={Monte Carlo approach from Theorem~\ref{theorem:lindqvist_monte_carlo}},
+label={lst:lindqvist_monte_carlo}
+]{code/Lindqvist/lindqvist_monte_carlo.py}
+
+
+
+
+\lstinputlisting[
+caption={Coverage study, used for generating the values in Table~\ref{tab:hybrid-results}},
+label={lst:coverage_study_hybrid}
+]{code/Lindqvist/coverage_study_hybrid.py}
+
+
+\lstinputlisting[
+caption={Compare all CI methods; code used to calculate values shown in Figures~\ref{fig:comparison nu1},~\ref{fig:comparison nu0.5} and~\ref{fig:comparison nu2}},
+label={lst:comparison}
+]{code/comparison.py}
 
 

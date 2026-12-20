@@ -9,7 +9,7 @@ The seven methods from \cite{Sundberg2001} can be divided into three categories.
 \begin{itemize}
 	\item CIs which use the \textbf{asymptotic normality of the MLE} $\sqrt{\mathcal I(\lambda)} \left( \hat \lambda - \lambda \right) \overset{d}{\longrightarrow} \mathcal N (0, 1)$ and optionally the delta method ($C1$, $C2$, $C3$, $C4$) in Section~\ref{section:asymptotic MLE CI}
 	\item The \textbf{Likelihood based CI} ($C5$) inverts Wilks' statistic
-	$2r \left( \ell (\hat \lambda) - \ell ( \lambda) \right)\overset{d}{\longrightarrow}\chi^2_1$ in Section~\ref{section:likelihood based CI}
+	$2\left( \ell (\hat \lambda) - \ell ( \lambda) \right)\overset{d}{\longrightarrow}\chi^2_1$ in Section~\ref{section:likelihood based CI}
 	\item \textbf{$\chi^2$-based intervals} ($C6$, $C7$) use
 	$2\lambda\, TTT\sim\chi^2_{2r}$ in Section~\ref{section:chi based CI}
 \end{itemize}
@@ -274,7 +274,7 @@ All in all, the MLE for the rate parameter $\lambda$ is given by
 	\begin{cases}
 		\dfrac{n}{TTT_0} = \dfrac{n}{\sum_{i = 1}^n x_i} &\text{ for no censoring} \\[10pt]
 		\dfrac{r}{TTT_{\text{II}}} = \dfrac{r}{\sum_{i = 1}^r x_{i:n} + (n-r) x_{r:n}} &\text{ for Type-II censoring} \\[10pt]
-		\dfrac{R_{\text{I}}}{TTT_{\text{I}}} = \dfrac{\sum_{i = 1}^n \mathds{1}(x_i \leq c)}{\sum_{i = 1}^{R_{\text{I}}} x_{i:n} + (n-r)c } &\text{ for Type-I censoring}
+		\dfrac{R_{\text{I}}}{TTT_{\text{I}}} = \dfrac{\sum_{i = 1}^n \mathds{1}(x_i \leq c)}{\sum_{i = 1}^{R_{\text{I}}} x_{i:n} + (n-R_{\text{I}})c } &\text{ for Type-I censoring}
 	\end{cases}
 \end{equation*}
 and the Fisher information in the sample by
@@ -388,7 +388,7 @@ Note that the MLE always exists, also in the case $R_{\text{I}} = 0$.
 
 We can write $\max(R_{\text{I}}, r) = R_{\text{I}} + r - \min (R_{\text{I}}, r)$ as shown in Theorem 3.2 in \cite{park2009simple} and therefore the expectation needed for calculating the Fisher information is given by 
 \begin{align*}
-	\mathbb E [R_{\text{HCS II}}] = \mathbb [\max(R_{\text{I}}, r)] 
+	\mathbb E [R_{\text{HCS II}}] = \mathbb E [\max(R_{\text{I}}, r)] 
 	&=
 	\mathbb E [R_{\text{I}}] + \mathbb E [r] - \mathbb E [\min (R_{\text{I}}, r)] \\
 	&=
@@ -567,7 +567,7 @@ Note that, in contrast to $C1_{\text{II}}$, only $r$ is replaced by the expected
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/compare_type_I_type_II/C1.png}
 	\caption{
 		Non-coverage probability (left) and CI width (right) of $C1_{\text{I}}$ (red) and $C1_{\text{II}}$ (blue, with the observed number of failures $R_{\text{I}}$ plugged in for $r$), plotted against sample sizes $n \in \{4, \ldots, 50\}$.
-		Both intervals are applied to Type-I censored data conditional on $R_{\text{I}} > 0$. Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100\,000$, $\alpha = 0.1$, $\lambda = 1$, $c = 0.5$ with the code in \texttt{Sundberg/compare.py} with \texttt{method\_nr = 1}.
+		Both intervals are applied to Type-I censored data conditional on $R_{\text{I}} > 0$. Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100\,000$, $\alpha = 0.1$, $\lambda = 1$, $c = 0.5$ with the code in Listing~\ref{lst:compare} with the function \texttt{compare\_CI()} and \texttt{method\_nr = 1}.
 	}
 	\label{fig:C1 comparison Type-I II}
 \end{figure}
@@ -638,7 +638,7 @@ We use both intervals on Type-I censored data. For $C1_{\text{II}}$, we plug in 
 		Use $C1_{\text{II}}$ & $0.007$ & $0.008$ & $0.145$ & $0.152$ & $0.111$ & $0.087$ & $0.150$ & $0.141$ & $0.106$ \\
 		\hline
 	\end{tabular}
-	\caption{Non-coverage probabilities for $n \in \{4, \ldots , 12\}$ using $C1_{\text{I}}$ and $C1_{\text{II}}$ on Type-I censored data with parameters $\alpha = 0.1, \lambda = 1, c = 0.5$. Values generated with a Monte Carlo simulation with $n_{\text{sim}} = 100\, 000$ using the function \texttt{examine\_non\_cov()}  from the file \texttt{Sundberg/compare.py} with \texttt{seed = 2026}. Values can also be seen in the left plot of Figure~\ref{fig:C1 comparison Type-I II}}
+	\caption{Non-coverage probabilities for $n \in \{4, \ldots , 12\}$ using $C1_{\text{I}}$ and $C1_{\text{II}}$ on Type-I censored data with parameters $\alpha = 0.1, \lambda = 1, c = 0.5$. Values generated with a Monte Carlo simulation with $n_{\text{sim}} = 100\, 000$ using the function \texttt{examine\_non\_cov()}  from the code in Listing~\ref{lst:compare} with \texttt{seed = 2026}. Values can also be seen in the left plot of Figure~\ref{fig:C1 comparison Type-I II}}
 	\label{tab:oszilattion C1}
 \end{table}
 
@@ -687,7 +687,7 @@ We use both intervals on Type-I censored data. For $C1_{\text{II}}$, we plug in 
 		\caption{$C1_{\text{II}}$}
 	\end{subtable}
 	
-	\caption{Non-coverage proportions given $R_{\text{I}}=j\in\{1,2,3\}$ in the Monte Carlo simulation in \texttt{Sundberg/compare.py}. See more detailed results in the Appendix~\ref{tab:simulation-details}.}
+	\caption{Non-coverage proportions given $R_{\text{I}}=j\in\{1,2,3\}$ in the Monte Carlo simulation in Listing~\ref{lst:compare} with the function \texttt{examine\_non\_cov()}. See more detailed results in the Appendix~\ref{tab:simulation-details}.}
 	\label{tab:non-coverage}
 \end{table}
 
@@ -712,11 +712,11 @@ We can also directly use the resulting distribution from the asymptotic normalit
 \intertext{and rearranging gives} 
 	&=
 	\mathbb{P} \left( 
-	\frac{\hat \lambda_{\text{II}}}{1 - \frac{z_{1 + \alpha / 2}}{\sqrt{r}}}
+	\frac{\hat \lambda_{\text{II}}}{1 + \frac{z_{1 - \alpha / 2}}{\sqrt{r}}}
 	\leq 
 	\lambda
 	\leq 
-	\frac{\hat \lambda_{\text{II}}}{1 + \frac{z_{1 - \alpha / 2}}{\sqrt{r}}}
+	\frac{\hat \lambda_{\text{II}}}{1 - \frac{z_{1 - \alpha / 2}}{\sqrt{r}}}
 	\right).
 \end{align*}
 So an approximate $(1-\alpha)$-CI  is given by
@@ -787,7 +787,7 @@ This is an important observation that should be kept in mind. However, this issu
 \subsubsection{Type-I censored data}
 We again use the approach from \eqref{fisher info exp}
 \[
-	\sqrt{\mathcal I_{\text{I}} (\lambda)} (\lambda - \hat \lambda_{\text{I}}) = \sqrt{n (1 - \exp(-c \lambda))} \, \frac{\hat \lambda_{\text{I}} - \lambda}{\lambda}
+	\sqrt{\mathcal I_{\text{I}} (\lambda)} (\hat\lambda - \lambda_{\text{I}}) = \sqrt{n (1 - \exp(-c \lambda))} \, \frac{\hat \lambda_{\text{I}} - \lambda}{\lambda}
 	\overset{d}{\longrightarrow}
 	\mathcal N (0, 1)
 \]
@@ -803,14 +803,14 @@ For this we set
 \]
 and notice that $Q$ is strictly decreasing in $t$. We want to find all $t$ for which $z_{\alpha / 2} \leq Q(t) \leq z_{1 - \alpha / 2}$ and since $Q$ is strictly decreasing, we just have to solve $Q(t_{\text{lower}}) = z_{1 - \alpha / 2}$ and $Q(t_{\text{upper}}) = z_{\alpha / 2}$ for $t_{\text{lower}}$ and $t_{\text{upper}}$ and set $C2_{\text{I}} = [t_{\text{lower}}, t_{\text{upper}}]$.
 
-These equations are solved numerically in \texttt{Sundberg/sundberg\_type\_I.py} in the function \texttt{C2()}. Furthermore, we do not get the problem of an invalid CI for small numbers of observations $R_{\text{I}}$ like we did with $C2_{\text{II}}$.
+These equations are solved numerically in Listing~\ref{lst:sundberg_type_I} in the function \texttt{C2()}. Furthermore, we do not get the problem of an invalid CI for small numbers of observations $R_{\text{I}}$ like we did with $C2_{\text{II}}$.
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/compare_type_I_type_II/C2.png}
 	\caption{
 		Non-coverage probability (left) and CI width (right) of $C2_{\text{I}}$ (red) and $C2_{\text{II}}$ (blue) plotted against sample sizes $n \in \{4, \ldots , 50\}$.
-		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1,\lambda = 1, c = 0.5$ with the code in \texttt{Sundberg/compare.py} with \texttt{method\_nr = 2}.
+		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1,\lambda = 1, c = 0.5$ with the code in Listing~\ref{lst:compare} with the function \texttt{compare\_CI()} and  with \texttt{method\_nr = 2}.
 	}
 	\label{fig:C2 comparison Type-I II}
 \end{figure}
@@ -923,7 +923,7 @@ Thus, for sufficiently large $n$, an approximate $(1-\alpha)$-CI can be obtained
 
 As for method $C2$, the resulting inequality of the Type-II censoring case cannot be rearranged explicitly to obtain the lower and upper bounds, since the factor $\sqrt{n(1-\exp(-c\lambda))}$ also depends on the unknown parameter $\lambda$. Therefore, the confidence bounds must be determined numerically.
 
-The function \texttt{C3()} implemented in \texttt{Sundberg/sundberg\_type\_I.py} numerically determines the solutions of the corresponding boundary equations and returns $C3_{\text{I}}$.
+The function \texttt{C3()} implemented in Listing~\ref{lst:sundberg_type_I}, numerically determines the solutions of the corresponding boundary equations and returns $C3_{\text{I}}$.
 
 
 
@@ -932,7 +932,7 @@ The function \texttt{C3()} implemented in \texttt{Sundberg/sundberg\_type\_I.py}
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/compare_type_I_type_II/C3.png}
 	\caption{
 		Non-coverage probability (left) and CI width (right) of $C3_{\text{I}}$ (red) and $C3_{\text{II}}$ (blue) plotted against sample sizes $n \in \{4, \ldots , 50\}$.
-		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1,\lambda = 1, c = 0.5$ with the code in \texttt{Sundberg/compare.py} with \texttt{method\_nr = 3}.
+		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1,\lambda = 1, c = 0.5$ with the  code in Listing~\ref{lst:compare} with the function \texttt{compare\_CI()} and \texttt{method\_nr = 3}.
 	}
 	\label{fig:C3 comparison Type-I II}
 \end{figure}
@@ -1013,7 +1013,7 @@ We can solve the inequality
 	\leq 
 	z_{1 - \alpha / 2}
 \]
-numerically. Find an implementation in \texttt{Sundberg/sundberg\_type\_I.py} in the function \texttt{C4()}.
+numerically. Find an implementation in Listing~\ref{lst:sundberg_type_I} in the function \texttt{C4()}.
 
 
 \begin{figure}[H]
@@ -1021,7 +1021,7 @@ numerically. Find an implementation in \texttt{Sundberg/sundberg\_type\_I.py} in
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/compare_type_I_type_II/C4.png}
 	\caption{
 		Non-coverage probability (left) and CI width (right) of $C4_{\text{I}}$ (red) and $C4_{\text{II}}$ (blue) plotted against sample sizes $n \in \{4, \ldots , 50\}$.
-		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1, \lambda = 1, c = 0.5$ with the code in \texttt{Sundberg/compare.py} with the function \texttt{compare\_CI()}.
+		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1, \lambda = 1, c = 0.5$ with the  code in Listing~\ref{lst:compare} with the function \texttt{compare\_CI()} and \texttt{method\_nr = 4}.
 	}
 	\label{fig:C4 comparison Type-I II}
 \end{figure}
@@ -1171,8 +1171,6 @@ Hence, Wilks' theorem yields, as $n \to \infty$ with $c$ fixed
 \end{equation}
 
 The random variable $R_{\text{I}}$ and the MLE $\hat \lambda_{\text{I}}$ are both functions of the data and we can just plug in the observed values. We get the same CI as in the Type-II case but now $r$ depends on the data, i.e. use $R_{\text{I}} = \sum_{i = 1}^n \mathds{1}(X_i < c)$ instead of the fixed value $r$.
-Note that this is exactly what \cite{Sundberg2001} proposed, so the results of 
-\texttt{sundberg\_type\_II.C5()} and \texttt{sundberg\_type\_I.C5()} will yield the same results.
 
 
 
@@ -1181,7 +1179,7 @@ Note that this is exactly what \cite{Sundberg2001} proposed, so the results of
 	\includegraphics[width=\textwidth]{figures/Sundberg_figures/compare_type_I_type_II/C5.png}
 	\caption{
 		Non-coverage probability (left) and CI width (right) of $C5$ plotted against sample sizes $n \in \{4, \ldots , 50\}$.
-		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1,\lambda = 1, c = 0.5$ with the code in \texttt{Sundberg/compare.py} with the function \texttt{compare\_CI()}.
+		Values generated with Monte Carlo simulation with $n_{\text{sim}} = 100 \, 000, \alpha = 0.1,\lambda = 1, c = 0.5$ with the code in Listing~\ref{lst:compare} with the function \texttt{compare\_CI()}.
 	}
 	\label{fig:C5 comparison Type-I II}
 \end{figure}
@@ -1354,7 +1352,7 @@ For example, to construct a one-sided $95\%$-CI, the corresponding bound from a 
 
 
 
-\section{Pivoting Using \texttt{CensoPy}} \label{sec:pivoting using censopy}
+\section{Pivoting the CDF Using \texttt{CensoPy}} \label{sec:pivoting using censopy}
 
 In this section, we use the scale parametrization of the exponential distribution. Recall that the corresponding MLEs are given by
 \[
@@ -1408,7 +1406,7 @@ In \cite{Cramer2026a}, a Python package named \texttt{CensoPy} is introduced whi
 Concretely, \texttt{CensoPy} approximates the CDF $F^{\hat \theta}_\theta$ using a B-Spline representation (see~\cite{Cramer2026a}).
 
 
-In \texttt{Sundberg/pivoting\_with\_censopy.py}, we can see the implementation of a function named \texttt{find\_CI\_pivoting\_with\_censopy()} which allows us to obtain the solution of \eqref{eq for pivoting 1} and \eqref{eq for pivoting 2} for (hybrid) Type-I and (hybrid) Type-II censoring.
+In Listing~\ref{lst:pivoting_with_censopy}, we can see the implementation of a function named \texttt{find\_CI\_pivoting\_with\_censopy()} which allows us to obtain the solution of \eqref{eq for pivoting 1} and \eqref{eq for pivoting 2} for (hybrid) Type-I and (hybrid) Type-II censoring.
 
 
 Figure~\ref{fig:pivoting_example} shows an example of the pivoting approach with
@@ -1560,7 +1558,7 @@ The function
 	CI(method_nr, r, alpha, theta_is_rate)
 \end{lstlisting}
 
-in \texttt{Sundberg\slash sundberg\_type\_II.py} combines all seven CI methods proposed by \cite{Sundberg2001} into a single function. 
+in Listing~\ref{lst:sundberg_type_II} combines all seven CI methods proposed by \cite{Sundberg2001} into a single function. 
 The argument \texttt{method\_nr} determines which method is used, so we need to choose \texttt{method\_nr $\in \{1, \ldots , 7\}$}.
 Also, one can set \texttt{theta\_is\_rate = True} to use $\theta$ as the rate, or set \texttt{theta\_is\_rate = False} to use $\theta$ as the scale parameter of the exponential distribution. To stay consistent with the parametrisation used in~\cite{Sundberg2001} and \cite{Cramer2026a}, we will set \texttt{theta\_is\_rate = False}.
 
@@ -1747,14 +1745,13 @@ The simulations in \texttt{CensoPy} confirm that the non-coverage probability do
 	\end{subfigure}
 	
 	\caption{
-		Comparison of the non-coverage probability for different values of $\theta$. Values generated by \texttt{compute\_non\_coverage()} in the file \texttt{Sundberg/non\_coverage\_prob/ncp\_with\_censopy.py} using fix parameters $\nu = 1, \alpha = 0.1$ and \texttt{Digits = 100}.
+		Comparison of the non-coverage probability for different values of $\theta$. Values generated by \texttt{compute\_non\_coverage()} in Listing~\ref{lst:ncp_with_censopy} using fix parameters $\nu = 1, \alpha = 0.1$ and \texttt{Digits = 100}.
 	}
 	\label{fig:theta_comparison}
 \end{figure}
 
 
-The function \texttt{compute\_non\_coverage()} in \texttt{Sundberg/non\_coverage\_prob/ncp\_with\_censopy.py}
-computes non-coverage probabilities of the CIs from~\cite{Sundberg2001}. 
+The function \texttt{compute\_non\_coverage()} in Listing~\ref{lst:ncp_with_censopy} computes non-coverage probabilities of the CIs from~\cite{Sundberg2001}. 
 The parameter \texttt{Digits} specifies the numerical precision, i.e., the number of decimals used in the computation. A higher value of \texttt{Digits} 
 results in greater numerical precision.
 In Figure~\ref{fig:Digits_comparison} a comparison of \texttt{Digits} $\in \{50, 100, 200\}$ shows no visible differences. Throughout this work, \texttt{Digits = 100} is used, as this value provides sufficient precision.
@@ -1794,7 +1791,7 @@ In Figure~\ref{fig:Digits_comparison} a comparison of \texttt{Digits} $\in \{50,
 	\end{subfigure}
 	
 	\caption{
-		Comparison of the non-coverage probability for different values of \texttt{Digits}. Values generated by \texttt{compute\_non\_coverage()} in the file \texttt{Sundberg/non\_coverage\_prob/ncp\_with\_censopy.py} using fix parameters $\nu = 1, \alpha = 0.01$ and $\theta = 1$.
+		Comparison of the non-coverage probability for different values of \texttt{Digits}. Values generated by \texttt{compute\_non\_coverage()} in Listing~\ref{lst:ncp_with_censopy} using fix parameters $\nu = 1, \alpha = 0.01$ and $\theta = 1$.
 	}
 	\label{fig:Digits_comparison}
 \end{figure}
@@ -1879,7 +1876,7 @@ Figures~2--5 from \cite{Sundberg2001} also show oscillations in the non-coverage
 	\end{subfigure}
 	
 	\caption{
-		Comparison of the non-coverage probability for two sided CI and different values of $\nu$ meaning different levels of censoring. Values generated by \texttt{compute\_non\_coverage()} in the file \texttt{Sundberg/non\_coverage\_prob/ncp\_with\_censopy.py} using fix parameters $\alpha = 0.01, \theta = 1$ and \texttt{Digits = 100}.
+		Comparison of the non-coverage probability for two sided CI and different values of $\nu$ meaning different levels of censoring. Values generated by \texttt{compute\_non\_coverage()} in Listing~\ref{lst:ncp_with_censopy} using fix parameters $\alpha = 0.01, \theta = 1$ and \texttt{Digits = 100}.
 	}
 	\label{fig:two_sided_comparison_alpha0.01}
 \end{figure}
@@ -1923,7 +1920,7 @@ Figures~2--5 from \cite{Sundberg2001} also show oscillations in the non-coverage
 	\end{subfigure}
 	
 	\caption{
-		Comparison of the non-coverage probability for two sided CI and different values of $\nu$ meaning different levels of censoring. Values generated by \texttt{compute\_non\_coverage()} in the file \texttt{Sundberg/non\_coverage\_prob/ncp\_with\_censopy.py} using fix parameters $\alpha = 0.1, \theta = 1$ and \texttt{Digits = 100}.
+		Comparison of the non-coverage probability for two sided CI and different values of $\nu$ meaning different levels of censoring. Values generated by \texttt{compute\_non\_coverage()} in Listing~\ref{lst:ncp_with_censopy} using fix parameters $\alpha = 0.1, \theta = 1$ and \texttt{Digits = 100}.
 	}
 	\label{fig:two_sided_comparison_alpha0.1}
 \end{figure}
@@ -1970,7 +1967,7 @@ Figures~2--5 from \cite{Sundberg2001} also show oscillations in the non-coverage
 	\end{subfigure}
 	
 	\caption{
-		Comparison of the non-coverage probability for one-sided lower CI and different values of $\nu$ meaning different levels of censoring. Values generated by \texttt{compute\_non\_coverage()} in the file \texttt{Sundberg/non\_coverage\_prob/ncp\_with\_censopy.py} using fix parameters $\alpha = 0.05, \theta = 1$ and \texttt{Digits = 100}.
+		Comparison of the non-coverage probability for one-sided lower CI and different values of $\nu$ meaning different levels of censoring. Values generated by \texttt{compute\_non\_coverage()} in Listing~\ref{lst:ncp_with_censopy} using fix parameters $\alpha = 0.05, \theta = 1$ and \texttt{Digits = 100}.
 	}
 	\label{fig:one_sided_comparison_lower_alpha0.05}
 \end{figure}
@@ -2015,7 +2012,7 @@ Figures~2--5 from \cite{Sundberg2001} also show oscillations in the non-coverage
 	\end{subfigure}
 	
 	\caption{
-		Comparison of the non-coverage probability for one-sided upper CI and different values of $\nu$ meaning different levels of censoring. Values generated by \texttt{compute\_non\_coverage()} in the file \texttt{Sundberg/non\_coverage\_prob/ncp\_with\_censopy.py} using fix parameters $\alpha = 0.05, \theta = 1$ and \texttt{Digits = 100}.
+		Comparison of the non-coverage probability for one-sided upper CI and different values of $\nu$ meaning different levels of censoring. Values generated by \texttt{compute\_non\_coverage()} in Listing~\ref{lst:ncp_with_censopy} using fix parameters $\alpha = 0.05, \theta = 1$ and \texttt{Digits = 100}.
 	}
 	\label{fig:one_sided_comparison_upper_alpha0.05}
 \end{figure}

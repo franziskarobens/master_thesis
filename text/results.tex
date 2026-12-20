@@ -11,21 +11,19 @@ this thesis with respect to three criteria:
 Also we will see a small example based on the data from Table~\ref{tab:censoring-example}.
 We consider the following methods:
 \begin{itemize}
-	\item Pivoting the CDF using \texttt{CensoPy}
-	\item $C1_{\text{I}}$ and $C1_{\text{II}}$
-	\item $C2_{\text{I}}$ and $C2_{\text{II}}$
-	\item $C3_{\text{I}}$ and $C3_{\text{II}}$
-	\item $C4_{\text{I}}$ and $C4_{\text{II}}$
-	\item $C5$
-	\item $C6$ 
-	\item $C7$
-	\item the Monte Carlo method of Lindqvist (Theorem~\ref{theorem:lindqvist_monte_carlo})
+	\item $C1_{\text{I}}$ and $C1_{\text{II}}$,
+	\item $C2_{\text{I}}$ and $C2_{\text{II}}$,
+	\item $C3_{\text{I}}$ and $C3_{\text{II}}$,
+	\item $C4_{\text{I}}$ and $C4_{\text{II}}$,
+	\item $C5$, $C6$ and $C7$,
+	\item Pivoting the CDF using \texttt{CensoPy},
+	\item the Monte Carlo method of Lindqvist, (Theorem~\ref{theorem:lindqvist_monte_carlo})
 	with a small simulation size (for $\alpha = 0.1$: $k = 5$, $m = 99$),
 	\item the Monte Carlo method of Lindqvist (Theorem~\ref{theorem:lindqvist_monte_carlo})
-	with a larger simulation size (for $\alpha = 0.1$: $k = 50$, $m = 999$)
+	with a larger simulation size (for $\alpha = 0.1$: $k = 50$, $m = 999$).
 \end{itemize}
 
-\subsubsection{Application of all methods based on data from Table~\ref{tab:censoring-example}}
+\section{Application of All Methods}
 
 In Table~\ref{tab:censoring-example}, we generated a dataset $X_1, \ldots , X_{10} \overset{\text{iid}}{\sim} \mathrm{Exp}(1)$ with R and got 
 \begin{equation} \label{dataset}
@@ -58,7 +56,11 @@ The hybrid Type-I censored data stops at $x_{5:10}$, because $x_{5:10} = 0.39 < 
 
 The pivoting interval for hybrid Type-I data ($[0.32, \, 1.47]$) is wider than the CI for hybrid Type-II data ($[0.40, \, 1.31]$) because in the hybrid Type-I case we only have $5$ failures, whereas in the hybrid Type-II case we have $8$ failures and thus more information.
  
-  
+Table~\ref{tab:kalbfleisch} shows $95\%$-CIs based on the data
+of~\cite{kalbfleisch2002statistical} with $c \in \{50, 75\}$,
+where the censoring times are chosen as in~\cite{Sundberg2001}.
+Notice, that the values for $C1_{\text{II}}$, $C2_{\text{II}}$, $C3_{\text{II}}$, $C4_{\text{II}}$, $C5$, $C6$ and $C7$ correspond to the results from~\cite{Sundberg2001} in Table~1. The intervals using the DGF are shorter than the remaining intervals.
+
  \begin{table}[H]
  	\centering
  	\small
@@ -150,10 +152,50 @@ The pivoting interval for hybrid Type-I data ($[0.32, \, 1.47]$) is wider than t
  	\label{tab:ci_all}
  \end{table}
  
- \subsubsection{Comparison of all construction methods}
+ 
+% ============================================================
+% CIs for the data of Kalbfleisch & Prentice (2002), r = 5, alpha = 0.05, c \in {50, 75}
+% Requires: \usepackage{booktabs, subcaption, amsmath}
+% ============================================================
+\begin{table}[htbp]
+	\centering
+	\small
+	\begin{tabular}{@{}lcccc@{}}
+		\toprule
+		& \multicolumn{2}{c}{$c = 50$ ($R_{\text{I}} = 8$)}
+		& \multicolumn{2}{c}{$c = 75$ ($R_{\text{I}} = 10$)} \\
+		\cmidrule(lr){2-3} \cmidrule(l){4-5}
+		Method & CI & Width & CI & Width \\
+		\midrule
+		$C1_{\text{I}}$  & $[18.59,\ 103.24]$ & $84.66$ & $[17.52,\ 80.92]$ & $63.40$ \\
+		$C2_{\text{I}}$  & $[11.83,\ 57.05]$  & $45.22$ & $[10.94,\ 48.96]$ & $38.02$ \\
+		$C3_{\text{I}}$  & $[16.68,\ 77.34]$  & $60.66$ & $[15.46,\ 59.98]$ & $44.53$ \\
+		$C4_{\text{I}}$  & $[15.48,\ 66.77]$  & $51.29$ & $[14.35,\ 54.82]$ & $40.46$ \\
+		\midrule
+		$C1_{\text{II}}$ & $[18.61,\ 102.59]$ & $83.98$ & $[17.78,\ 75.75]$ & $57.97$ \\
+		$C2_{\text{II}}$ & $[9.67,\ 53.33]$   & $43.66$ & $[10.95,\ 46.65]$ & $35.70$ \\
+		$C3_{\text{II}}$ & $[15.75,\ 62.99]$  & $47.23$ & $[15.50,\ 53.53]$ & $38.03$ \\
+		$C4_{\text{II}}$ & $[16.89,\ 69.26]$  & $52.38$ & $[16.39,\ 57.67]$ & $41.27$ \\
+		$C5$             & $[16.92,\ 68.93]$  & $52.01$ & $[16.42,\ 57.48]$ & $41.06$ \\
+		$C6$             & $[17.47,\ 72.96]$  & $55.49$ & $[16.86,\ 60.06]$ & $43.20$ \\
+		$C7$             & $[16.69,\ 66.63]$  & $49.94$ & $[16.24,\ 56.02]$ & $39.78$ \\
+		\midrule
+		Pivoting CDF                & $[17.16,\ 70.23]$ & $53.07$ & $[16.47,\ 60.92]$ & $44.45$ \\
+		DGF MC ($k=5$, $m=199$)     & $[16.11,\ 55.36]$ & $39.25$ & $[14.72,\ 50.61]$ & $35.89$ \\
+		DGF MC ($k=50$, $m=1999$)   & $[14.91,\ 53.56]$ & $38.65$ & $[13.63,\ 48.97]$ & $35.33$ \\
+		\bottomrule
+	\end{tabular}
+	\caption{$95\%$-CIs for the scale $\theta$ based on the data of
+		\cite{kalbfleisch2002statistical} under Type-I censoring with
+		$c \in \{50, 75\}$, as in Table~1 of \cite{Sundberg2001}.}
+	\label{tab:kalbfleisch}
+\end{table}
+
+ 
+ \section{Comparison of All Construction Methods}
  
  We perform a simulation study, which is implemented in
- \texttt{comparison.py}. For each method, we simulate $n_{\text{sim}} = 3000$
+Listing~\ref{lst:comparison}. For each method, we simulate $n_{\text{sim}} = 3000$
  CIs and record their coverage, width, and computation time. For the following discussion, we use the parameters $\theta = 1$, $\alpha = 0.1$, $\nu = 1$. There are also the same kind of plots for $\nu \in \{0.5, 2\}$ which can be seen in Appendix~\ref{appendix:simulation results}.
  
  

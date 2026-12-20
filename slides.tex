@@ -1,8 +1,12 @@
+% !TeX document-id = {39cc9957-1690-4cc8-84ea-0e67f14156f2}
+% !BIB TS-program = biber
 % KYUSHU UNIVERSITY beamer template
 % Created by Yu in 2024
 
 \documentclass[11pt]{beamer}
 
+
+% for the slides:
 
 \usepackage{caption}
 % You can use \documentclass[11pt,aspectratio=169]{beamer} 
@@ -11,20 +15,16 @@
 
 \usepackage{cancel}
 \usepackage{dsfont}
-\usepackage{amsmath}
-\usepackage{amssymb} % This package provides \mathbb and other math fonts
-\usepackage{graphicx}
-\usepackage{listings}
+\usepackage{subcaption}
+\usepackage{dsfont}      % fuer \mathds{1}
+\usepackage{booktabs}    % fuer Tabellen
+\usepackage[ngerman]{babel} 
 \usepackage[
 backend=biber,
 style=verbose,
 sorting=none
 ]{biblatex}
-\usepackage{enumitem}
 \usepackage{tikz}
-
-
-
 
 \addbibresource{references.bib}
 
@@ -35,7 +35,8 @@ sorting=none
 \date{18.12.2026}
 
 \setbeamertemplate{navigation symbols}{}
-
+\setbeamercolor{block title example}{fg=black, bg=gray!35!white}
+\setbeamercolor{block body example}{fg=black, bg=gray!10!white}
 
 \usepackage{Kyushu}
 
@@ -50,142 +51,1057 @@ sorting=none
 	
 	\end{frame}
 	
-	% data generating functions
-	\begin{frame}
-		\begin{definition}[Data Generating Function]
-			Sei $T$ eine Zufallsvariable mit $T \sim \mathbb{P}_{\theta}, \theta \in \Theta$. Eine \textbf{Data Generating Function} von $T$ ist eine Funktion $\tau$, welche einen Zufallsvektor $\mathbf U$ (bekannte Verteilung und unabhängig von $\theta$) und ein $\theta \in \Theta$ als Argument nimmt und 
+\begin{frame}{Motivation}
+	\begin{itemize}
+		\item $n$ Einheiten werden getestet, beobachtet werden
+		die Lebensdauern $X_1, \ldots, X_n \overset{iid}{\sim} F_\theta$.
+		\item Oft zu teuer oder zu langwierig, auf alle Ausfälle zu warten \\
+		$\Rightarrow$ Experiment wird vorzeitig abgebrochen,
+		manche Lebensdauern sind nur teilweise bekannt (\textbf{zensiert}).
+		\pause
+		\item Ziel: Konfidenzintervalle für den Parameter $\theta$ aus zensierten Daten
+	\end{itemize}
+	
+\end{frame}
+
+
+% vollständige Gliederung
+\begin{frame}{Gliederung}
+	\tableofcontents
+\end{frame}
+	
+\AtBeginSection[]{
+	\begin{frame}{Gliederung}
+		\tableofcontents[currentsection]
+	\end{frame}
+}
+	
+	% Zeitachsen fuer die hybride Zensierung (aus der Ausarbeitung)
+	\newcommand{\censline}[6]{%
+		% #1 y-Position, #2 beobachtete Ausfaelle, #3 zensierte Ausfaelle,
+		% #4 Position von c, #5 Position von X_{r:n}, #6 Abbruchzeitpunkt
+		\draw[->] (0,#1) -- (8.5,#1) node[right] {$t$};
+		\draw[very thick, blue!70!black] (0,#1) -- (#6,#1);
+		\foreach \x in {#2} \node[blue!70!black] at (\x,#1) {$\times$};
+		\foreach \x in {#3} \node[gray] at (\x,#1) {$\times$};
+		\draw[dashed] (#4,#1-0.35) -- (#4,#1+0.35) node[above] {\small $c$};
+		\node[below] at (#5,#1-0.15) {\small $X_{r:n}$};
+		\draw[red, very thick] (#6,#1-0.3) -- (#6,#1+0.3);
+	}
+	
+	\section{Zensierte Daten}
+	
+	% ------------------------------------------------------------
+	\begin{frame}{Zensierte Daten}
+		\textbf{Notationen:}
+		\begin{itemize}
+			\item Ordnungsstatistiken:
 			\[
-				T \overset{d}{=} \tau (\mathbf U, \theta)
+			X_{1:n} \le X_{2:n} \le \ldots \le X_{n:n}
 			\]
-			für alle $\theta \in \Theta$.
+			\item 
+			Versuchsdauer $W$
+			\item 
+			Anzahl der beobachteten Ausfälle $R$
+		\end{itemize}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	\begin{frame}{Zensierte Daten: Typ-I Zensierung}
+		\begin{definition}[Typ-I zensierte Daten]
+			Seien $X_1, \ldots, X_n$ iid mit Verteilungsfunktion $F$ und
+			$c \in \mathbb R$ ein fester Zensierungszeitpunkt. Die Daten
+			\[
+			Y_i = \min(X_i, c), \quad i = 1, \ldots, n,
+			\]
+			heißen \textbf{Typ-I zensiert}. Eine Beobachtung heißt
+			\textbf{unzensiert}, falls $X_i \le c$, und \textbf{zensiert}, falls $X_i > c$.
 		\end{definition}
 		
-		\only<1>{
-			\begin{example}
-				Sei $T \sim \mathrm{Exp}(\theta)$ mit $\theta \in (0, \infty) = \Theta$ unbekannt.
-				Dann ist 
-				\[
-				\tau(U, \theta) =  \frac{ U}{\theta}
-				\]
-				mit $U \sim \mathrm{Exp}(1)$ eine DGF von $T$.
-			\end{example}
-		}	
+		\pause
+		\begin{itemize}
+			\item $W_{\text{I}} = c$
+			\item $R_{\text{I}} = \sum_{i=1}^{n} \mathds{1}(X_i \le c)$
+		\end{itemize}
 	\end{frame}
 	
-	% DGF für Type-I
-	\begin{frame} 
-		Seien $X_1, \ldots , X_n \overset{iid}{\sim} \mathrm{Exp}(\theta)$ Typ-I zensiert mit $c > 0$. Definiere
-		\[
-		T := \hat \theta_{\text{I}} = \frac{R_{\text{I}}}{TTT_{\text{I}}} = \frac{\sum_{i = 1}^n \mathds{1}(X_i < c)}{\sum_{i = 1}^n \min(X_i, c)}.
-		\]
-		Seien $U_1, \ldots , U_n \overset{iid}{\sim} \mathrm{Exp}(1)$ und benutze $U_i / \theta \sim \mathrm{Exp}(\theta), i \in \{1, \ldots , n\}$. Dann ist 
-		\[
-		\tau(\mathbf U, \theta) = \frac{\sum_{i = 1}^n \mathds{1}(U_i / \theta < c)}{\sum_{i = 1}^n \min(U_i / \theta , c)}
-		\]
-		eine DGF von $T$.
+	% ------------------------------------------------------------
+	\begin{frame}{Zensierte Daten: Typ-II Zensierung}
+		\begin{definition}[Typ-II zensierte Daten]
+			Seien $X_1, \ldots, X_n$ iid und $r \in \{1, \ldots, n\}$ fest. Die Daten
+			\[
+			X_{1:n}, \ldots, X_{r:n}
+			\]
+			heißen \textbf{Typ-II zensiert}. Von $X_{(r+1):n}, \ldots, X_{n:n}$ ist nur
+			bekannt, dass sie $\ge X_{r:n}$ sind.
+		\end{definition}
 		
+		\pause
+		\begin{itemize}
+			\item $R_{\text{II}} = r$
+			\item $W_{\text{II}} = X_{r:n}$
+		\end{itemize}
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	\begin{frame}{Zensierte Daten: Typ-I vs.\ Typ-II}
+	
+\begin{center}
+	\footnotesize
+	\renewcommand{\arraystretch}{1.2}
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{lcc}
+		\toprule
+		& Typ-I-Zensierung & Typ-II-Zensierung \\
+		\midrule
+		\# Beobachtungen $R$
+		& $R_{\text{I}} = \sum_{i=1}^n \mathds{1}(X_i \le c)$
+		& $r$ \\
+		& \textcolor{red}{zufällig}, $R_{\text{I}} = 0$ möglich
+		& \textcolor{blue!70!black}{fest} \\
+		\midrule
+		Versuchsdauer $W$
+		& $c$
+		& $X_{r:n}$ \\
+		& \textcolor{blue!70!black}{fest}
+		& \textcolor{red}{zufällig}, nicht beschränkt \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+	
+		\pause
+		\vspace{1em}
+		\centering
+		$\Rightarrow$ \textbf{Hybride Zensierung} kombiniert beide Ansätze.
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	\begin{frame}{Zensierte Daten: Hybride Zensierung}
+		Seien $r \in \{1, \ldots, n\}$ und $c \in \mathbb R $ fest.
 		
-		\begin{figure}[H]
-			\centering
-			\includegraphics[width=0.5\textwidth]{figures/lindqvist/figure1auslindqvist.pdf}
-			\caption{$\tau(\mathbf U, \cdot)$ für \(n=2\)}
-			\label{fig:Figure 1 from Lindqvist}
-		\end{figure}
+		\begin{definition}[Hybride Typ-I Zensierung]
+			Abbruch, sobald \textbf{eine} der Bedingungen erfüllt ist:
+			$X_{r:n}$ beobachtet \textbf{oder} $c$ erreicht.
+			\[
+			W_{\text{HCS I}} = \min(X_{r:n}, c), \qquad
+			R_{\text{HCS I}} = \min(r, R_{\text{I}})
+			\]
+		\end{definition}
+		\pause
+		Achtung: $R_{\text{HCS I}} = 0$ möglich
+		\pause
+		\begin{definition}[Hybride Typ-II Zensierung]
+			Abbruch, sobald \textbf{beide} Bedingungen erfüllt sind:
+			$X_{r:n}$ beobachtet \textbf{und} $c$ erreicht.
+			\[
+			W_{\text{HCS II}} = \max(X_{r:n}, c), \qquad
+			R_{\text{HCS II}} = \max(r, R_{\text{I}})
+			\]
+		\end{definition}
+	\end{frame}
+
+	
+	% ------------------------------------------------------------
+	\begin{frame}{Zensierte Daten: Total Time on Test}
+		\begin{definition}[Total Time on Test]
+			Sei $R$ die Anzahl beobachteter Ausfälle und $W$ der Abbruchzeitpunkt. Die \textbf{Total Time on Test} ist definiert als
+			\[
+			TTT = \sum_{i=1}^{R} X_{i:n} + (n - R)\, W.
+			\]
+		\end{definition}
 	\end{frame}
 	
-	% Type-II und hybrid censoring: DGF
-	\begin{frame}
-		Seien $X_1, \ldots , X_n \overset{iid}{\sim} \mathrm{Exp}(\theta)$ Typ-II zensiert mit $c > 0$. Definiere
+	% ------------------------------------------------------------
+\begin{frame}{Exponentialverteilung}
+	\begin{definition}[Exponentialverteilung]
+		Eine Zufallsvariable $X$ heißt \textbf{exponentialverteilt} mit
+		Parameter $\lambda > 0$, kurz $X \sim \mathrm{Exp}(\lambda)$, falls sie die Dichte
 		\[
-				T := \hat \theta_{\text{II}} = \frac{r}{TTT_{\text{II}}} = \frac{r}{\sum_{i = 1}^r X_{i:n} + (n-r) X_{r:n}}.
+		f(x) = \lambda \exp(-\lambda x), \quad x > 0,
 		\]
-	\end{frame}
+		besitzt.
+	\end{definition}
+	
+	\begin{itemize}
+		\item $\mathbb{E}[X] = 1/\lambda = \theta$ \quad ($\theta$ ist der Skalenparameter)
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{MLE und Fisher-Information}
+	\small
+	Seien $X_1, \ldots, X_n \overset{iid}{\sim} \mathrm{Exp}(\lambda)$ zensiert.
+	
+	\only<2-4>{%
+		\begin{block}{Likelihood}
+			Ausfälle tragen die Dichte bei, zensierte Einheiten $\mathbb P(X > W) = \exp(-\lambda \, W)$:
+			\[
+			L(\lambda)
+			\propto
+			\underbrace{\prod_{i=1}^{R} \lambda e^{-\lambda X_{i:n}}}_{\text{beobachtet}}
+			\cdot
+			\underbrace{\bigl(e^{-\lambda W}\bigr)^{n-R}}_{\text{zensiert}}
+			=
+			\lambda^{R} \exp\bigl(-\lambda\, TTT\bigr)
+			\]
+			\vspace{-0.5em}
+		\end{block}
+	}
+	
+	% ---------- MLE (Folien 3-4) ----------
+	\only<3-4>{%
+		\begin{block}{MLE}
+			\[
+			\hat\lambda = \frac{R}{TTT},
+			\qquad
+			\hat\theta = \frac{1}{\hat\lambda} = \frac{TTT}{R}
+			\]
+			\vspace{-0.8em}
+		\end{block}
+	}
+	\only<4>{%
+		\textbf{Achtung:} Für $R = 0$ ist $L(\lambda) = e^{-\lambda n c}$ streng fallend
+		$\Rightarrow$ kein Maximum, MLE existiert nicht.
+	}
+	
+\end{frame}
+
+
+\section{Pivotmethode}
+
+\subsection{Definition und Voraussetzungen}
+% ------------------------------------------------------------
+\begin{frame}{Pivotmethode}
+	\vspace{-0.2em}
+	\begin{definition}[Pivot]
+		Sei $\mathbf X = (X_1, \ldots, X_n)$ eine Stichprobe mit
+		$X_i \sim \mathbb{P}_\vartheta$, $\vartheta \in \Theta$.
+		Eine Zufallsvariable $Q(\mathbf X, \vartheta)$ heißt \textbf{Pivot}, falls
+		die Verteilung von $Q(\mathbf X, \vartheta)$ nicht von $\vartheta$ abhängt.
+	\end{definition}
+	
+	\pause
+	\textbf{Idee:} Verteilung von $Q$ bekannt $\Rightarrow$ Quantile $q_\beta$ bekannt
+	\[
+	\mathbb{P}_\vartheta\bigl( q_{\alpha/2} \le Q(\mathbf X, \vartheta) \le q_{1-\alpha/2} \bigr) = 1 - \alpha
+	\quad \text{für alle } \vartheta
+	\]
+	$\Rightarrow$ Ungleichung nach $\vartheta$ auflösen ergibt ein $(1-\alpha)$-Konfidenzintervall.
 	
 	
-	%
-	\begin{frame}
-		\begin{theorem}\label{theorem:dgf-upper bound}
+	\pause 
+	
+		\textcolor{gray}{\tiny nach Balakrishnan et al. 2014}
+	\vspace{-0.3em}
+	\small
+	\begin{block}{Bedingungen für eine untere bzw.\ obere $(1-\alpha)$-Konfidenzschranke}
+		\begin{enumerate}
+			\item \textbf{Monotonie:} $\vartheta \mapsto Q(\mathbf X, \vartheta)$ ist für jedes
+			$\mathbf X$ monoton.
+			\item \textbf{Lösbarkeit:} Die Gleichungen
+			\[
+			Q(\mathbf X, \vartheta) = q_{1-\alpha/ 2}
+			\quad \text{und} \quad
+			Q(\mathbf X, \vartheta) = q_{\alpha/ 2}
+			\]
+			sind für alle möglichen $\mathbf X$ in $\vartheta$ lösbar.
+		\end{enumerate}
+	\end{block}
+	
+\end{frame}
+
+% ------------------------------------------------------------
+
+\begin{frame}{Pivotmethode: Beispiel}
+	\vspace{-0.3cm}
+	\begin{columns}[T]
+		\begin{column}{0.58\textwidth}
 			\small
-			Sei $\alpha \in (0, 1)$ fest und sei $T$ eine Zufallsvariable mit Verteilung $\mathbb{P}_\theta, \theta \in \Theta$. Sei $\tau$ eine DGF von $T$.
-			Definiere 
+			\begin{example}[Typ-II-Zensierung, Rate $\lambda$]
+				Seien $X_1, \ldots , X_n \overset{\text{iid}}{\sim} \mathrm{Exp}(\lambda)$ Typ-II-zensiert mit $r\in \{1, \ldots , n\}$.
+				\[
+				Q(\mathbf X, \lambda) = 2\lambda\, TTT_{\text{II}} \sim \chi^2_{2r}
+				\]
+				ist ein Pivot, monoton wachsend in $\lambda$.
+				\pause
+				\begin{align*}
+					Q(\mathbf x, \lambda) = q_{\alpha / 2}
+					&\iff 2\lambda\, TTT_{\text{II}} = \chi^2_{2r;\, \alpha / 2} \\
+					&\iff \lambda = \frac{\chi^2_{2r;\, \alpha / 2}}{2 \, TTT_{\text{II}}}
+				\end{align*}
+				\pause
+				Andere Gleichung analog $\Rightarrow$ exaktes $(1-\alpha)$-Konfidenzintervall für $\lambda$:
+				\[
+				\left[ \frac{\chi^2_{2r;\,\alpha/2}}{2\, TTT_{\text{II}}},\
+				\frac{\chi^2_{2r;\,1-\alpha/2}}{2\, TTT_{\text{II}}} \right]
+				\]
+			\end{example}
+		\end{column}
+		\begin{column}{0.4\textwidth}
+			\centering
+			\includegraphics[page=1, width=\textwidth]{figures/Q_vs_vartheta.pdf}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\subsection{Pivotieren der CDF}
+% ------------------------------------------------------------
+\begin{frame}{Pivotmethode:Pivotieren der CDF}
+	Sei $\hat\theta \in \{\hat\theta_{\text{I}}, \hat\theta_{\text{II}},
+	\hat\theta_{\text{HCS I}}, \hat\theta_{\text{HCS II}}\}$ der MLE der Skala $\theta$
+	und $F^{\hat\theta}_\theta$ seine Verteilungsfunktion.
+	
+	\begin{block}{Pivotieren der CDF}
+		\[
+		Q(\mathbf X, \theta) := F^{\hat\theta}_\theta\bigl(\hat\theta(\mathbf X)\bigr)
+		\sim \mathcal U(0,1),
+		\]
+		(Typ-I und hybrid Typ-I: bedingt auf $R_{\text{I}} > 0$).
+	\end{block}
+	
+	\pause
+	\begin{itemize}
+		\item Verteilung von $\hat\theta$ explizit bekannt
+		\begin{itemize}
+			\item Typ-I: \textcolor{gray}{(Bartholomew (1963))}, \ Typ-II: $\tfrac{2r\hat\theta_{\text{II}}}{\theta} \sim \chi^2_{2r}$
+			\item hybrid: \textcolor{gray}{(Childs et al.\ (2003))}
+		\end{itemize}
+		\item aber kompliziert $\Rightarrow$ numerisch mit CensoPy \textcolor{gray}{(Cramer\&Cramer (2026))}
+		\item Pivot ist monoton fallend in $\theta$ \textcolor{gray}{(Balakrishnan et al. (2009))} \\
+		\quad $\Rightarrow$ \quad löse
+		$F^{\hat\theta}_\theta(\hat\theta(\mathbf X)) = 1 - \tfrac{\alpha}{2}$ (untere) und \\
+		\quad \quad \quad \quad \quad  $F^{\hat\theta}_\theta(\hat\theta(\mathbf X)) = \tfrac{\alpha}{2}$ (obere Grenze)
+	\end{itemize}
+\end{frame}
+
+
+\subsection{Sundbergs Methoden}
+
+\begin{frame}{Sundberg-Methoden für Typ-II Zensierung}
+	\begin{itemize}
+		\item Sundberg definiert C1, \ldots, C7, basierend auf
+		\vspace{0.5cm}
+		\begin{itemize}
+			\pause
+			\item asymptotischer Normalität des MLE (C1 - C4):
+			$$\sqrt{\mathcal I(\lambda)} \bigl( \hat\lambda - \lambda \bigr) \overset{d}{\rightarrow} \mathcal N(0, 1)$$
+			\pause
+			\item Likelihood-Quotient (Wilks) (C5):
+			$$2 \bigl( \ell(\hat\lambda) - \ell(\lambda) \bigr) \overset{d}{\rightarrow} \chi^2_1$$
+			\pause
+			\item exakter Verteilung (C6, C7):
+			$$2\lambda \, TTT_{\text{II}} \sim \chi^2_{2r}$$
+		\end{itemize}
+	\end{itemize}
+\end{frame}
+
+
+\begin{frame}[t]{Sundberg C1 herleiten}
+	\small
+	Asymptotische Normalität des MLE, mit Slutsky $\mathcal I(\hat\lambda)$ statt $\mathcal I(\lambda)$:
+	\[
+	\sqrt{\mathcal I(\hat\lambda)}\,\bigl(\hat\lambda - \lambda\bigr)
+	\overset{d}{\longrightarrow} \mathcal N(0,1)
+	\]
+	\vspace{-1em}
+	\[
+	\Rightarrow\quad
+	1-\alpha \approx \mathbb P\Bigl( -z_{1-\alpha/2} \le \sqrt{\mathcal I(\hat\lambda)}\,\bigl(\hat\lambda - \lambda\bigr) \le z_{1-\alpha/2} \Bigr)
+	\]
+	
+	% ---------- Typ II (Folien 2-3) ----------
+	\only<2-3>{%
+		\begin{block}{Typ II: \ $\mathcal I_{\text{II}}(\lambda) = r/\lambda^2$}
+			\vspace{-0.6em}
 			\[
-			\bar \theta ( \mathbf u, t) = \sup \{ \theta: \tau (\mathbf u, \theta) \leq t \}, \quad t \in \mathbb R
+			\sqrt{\mathcal I_{\text{II}}(\hat\lambda_{\text{II}})}\,\bigl(\hat\lambda_{\text{II}} - \lambda\bigr)
+			= \sqrt{r}\,\frac{\hat\lambda_{\text{II}} - \lambda}{\hat\lambda_{\text{II}}}
 			\]
-			und sei $a: \mathbb R \to \mathbb R$ eine linksseitig stetige Funktion sodass
+			\uncover<3>{%
+				\vspace{-0.4em}
+				\[
+				\Rightarrow\quad
+				C1_{\text{II}} =
+				\left[\hat\lambda_{\text{II}}\Bigl(1 - \frac{z_{1-\alpha/2}}{\sqrt r}\Bigr),\
+				\hat\lambda_{\text{II}}\Bigl(1 + \frac{z_{1-\alpha/2}}{\sqrt r}\Bigr)\right]
+				\]}
+			\vspace{-0.8em}
+		\end{block}
+	}
+	
+	% ---------- Typ I (Folien 4-5) ----------
+	\only<4-5>{%
+		\begin{block}{Typ I: \ $\mathcal I_{\text{I}}(\lambda) = n\bigl(1-e^{-c\lambda}\bigr)/\lambda^2$}
+			\vspace{-0.6em}
+			\[
+			\sqrt{\mathcal I_{\text{I}}(\hat\lambda_{\text{I}})}\,\bigl(\hat\lambda_{\text{I}} - \lambda\bigr)
+			= \sqrt{n\bigl(1-e^{-c\hat\lambda_{\text{I}}}\bigr)}\,\frac{\hat\lambda_{\text{I}} - \lambda}{\hat\lambda_{\text{I}}}
+			\]
+			\uncover<5>{%
+				\vspace{-0.4em}
+				\[
+				\Rightarrow\quad
+				C1_{\text{I}} =
+				\left[\hat\lambda_{\text{I}}\Bigl(1 - \frac{z_{1-\alpha/2}}{\sqrt{n(1-e^{-c\hat\lambda_{\text{I}}})}}\Bigr),\
+				\hat\lambda_{\text{I}}\Bigl(1 + \frac{z_{1-\alpha/2}}{\sqrt{n(1-e^{-c\hat\lambda_{\text{I}}})}}\Bigr)\right]
+				\]}
+			\vspace{-0.8em}
+		\end{block}
+	}
+	
+	% ---------- Vergleich (Folie 6) ----------
+	\only<6>{%
+		\begin{block}{Vergleich}
+			\vspace{-0.6em}
 			\begin{align*}
-				\mathbb{P} \left( \bar \theta (\mathbf U, t)  \geq a(t)\right) \leq \alpha
+				C1_{\text{II}} &=
+				\left[\hat\lambda_{\text{II}}\Bigl(1 - \frac{z_{1-\alpha/2}}{\sqrt{r}}\Bigr),\
+				\hat\lambda_{\text{II}}\Bigl(1 + \frac{z_{1-\alpha/2}}{\sqrt{r}}\Bigr)\right] \\[4pt]
+				C1_{\text{I}} &=
+				\left[\hat\lambda_{\text{I}}\Bigl(1 - \frac{z_{1-\alpha/2}}{\sqrt{n(1-e^{-c\hat\lambda_{\text{I}}})}}\Bigr),\
+				\hat\lambda_{\text{I}}\Bigl(1 + \frac{z_{1-\alpha/2}}{\sqrt{n(1-e^{-c\hat\lambda_{\text{I}}})}}\Bigr)\right]
 			\end{align*}
-			für alle $t$. 
-			Dann ist $a(T)$ eine obere $(1-\alpha)$-Konfidenzschranke für $\theta$, also
+			\vspace{-0.8em}
+		\end{block}
+		$r$ wird durch die geschätzte erwartete Anzahl Ausfälle $n(1-e^{-c\hat\lambda_{\text{I}}})$ ersetzt.\\
+		Sundberg (2001) setzt dagegen die beobachtete Anzahl $R_{\text{I}}$ für $r$ in $C1_{\text{II}}$ ein.
+	}
+\end{frame}
+
+\begin{frame}{$C1_{\text{I}}$ vs.\ $C1_{\text{II}}$ bei Typ-I-Zensierung}
+	\centering
+	\includegraphics[width=\textwidth, height=0.68\textheight, keepaspectratio]{figures/Sundberg_figures/compare_type_I_type_II/C1.png}
+	
+	\vspace{0.3em}
+	\footnotesize
+	{\color{red}$C1_{\text{I}}$} und {\color{blue}$C1_{\text{II}}$} (mit $R_{\text{I}}$ statt $r$),
+	Typ-I-zensierte Daten bedingt auf $R_{\text{I}} > 0$. \\
+	Monte-Carlo-Simulation: $n_{\text{sim}} = 100\,000$, $\alpha = 0.1$, $\lambda = 1$, $c = 0.5$.
+	
+	\pause
+	
+	\begin{itemize}
+		\item Oszillationen kommen von $R_{\text{I}} \sim \mathrm{Bin}(n, 1 - e^{-c \, \lambda})$
+	\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Sundberg-Methoden für Typ-II-Zensierung}
+	\footnotesize
+	\begin{itemize}
+		\item
+		Sundbergs Konfidenzintervalle für Typ-II Zensierung haben die Form $[c_l \, \hat\lambda_{\text{II}},\ c_u \, \hat\lambda_{\text{II}}]$
+	\end{itemize}
+
+	
+	
+	
+	\uncover<2->{
+	$z := z_{1-\alpha/2}$, \quad $\hat\lambda_{\text{II}} = r / TTT_{\text{II}}$.
+	\vspace{0.5em}
+	\centering
+	\renewcommand{\arraystretch}{1.55}
+	\begin{tabular}{@{}lccl@{}}
+		\toprule
+		& $c_l$ & $c_u$ & Konstruktion \\
+		\midrule
+		$C1_{\text{II}}$ & $1 - \dfrac{z}{\sqrt r}$ & $1 + \dfrac{z}{\sqrt r}$
+		& asympt.\ Normalität, $\mathcal I(\hat\lambda)$ eingesetzt (Slutsky) \\
+		$C2_{\text{II}}$ & $\Bigl(1 + \dfrac{z}{\sqrt r}\Bigr)^{-1}$ & $\Bigl(1 - \dfrac{z}{\sqrt r}\Bigr)^{-1}$
+		& asympt.\ Normalität mit $\mathcal I(\lambda)$ \\
+		$C3_{\text{II}}$ & $\exp\Bigl(-\dfrac{z}{\sqrt r}\Bigr)$ & $\exp\Bigl(\dfrac{z}{\sqrt r}\Bigr)$
+		& Delta-Methode, $g(x) = \log x$ \\
+		$C4_{\text{II}}$ & $\Bigl(1 - \dfrac{z}{3\sqrt r}\Bigr)^3$ & $\Bigl(1 + \dfrac{z}{3\sqrt r}\Bigr)^3$
+		& Delta-Methode, $g(x) = x^{-1/3}$ \\
+		$C5$ & $h^{-1}_{|(0,1)}\Bigl(\dfrac{z^2}{2r}\Bigr)$ & $h^{-1}_{|(1,\infty)}\Bigl(\dfrac{z^2}{2r}\Bigr)$
+		& Wilks, $h(x) = x - 1 - \log x$ \\
+		$C6$ & $\dfrac{\chi^2_{2r,\,\alpha/2}}{2r}$ & $\dfrac{\chi^2_{2r,\,1-\alpha/2}}{2r}$
+		& exakt: $2\lambda\, TTT_{\text{II}} \sim \chi^2_{2r}$ \\
+		$C7$ & $\dfrac{\chi^2_{2r+1,\,\alpha/2}}{2r}$ & $\dfrac{\chi^2_{2r+1,\,1-\alpha/2}}{2r}$
+		& heuristisch: $\chi^2_{2r+1}$ statt $\chi^2_{2r}$ \\
+		\bottomrule
+	\end{tabular}
+	}
+\end{frame}
+
+
+
+\begin{frame}{Resultate Sundberg}
+	\centering
+	\scriptsize
+	\begin{tabular}{@{}cc@{}}
+		\includegraphics[height=0.33\textheight]{figures/Sundberg_figures/replicate_figure_2_5/non_coverage_two_sided_nu0.5_alpha0.1_theta1_Digits100} &
+		\includegraphics[height=0.33\textheight]{figures/Sundberg_figures/replicate_figure_2_5/non_coverage_two_sided_nu1_alpha0.1_theta1_Digits100} \\
+		(a) $\nu = 0.5$ & (b) $\nu = 1$ \\[2pt]
+		\includegraphics[height=0.33\textheight]{figures/Sundberg_figures/replicate_figure_2_5/non_coverage_two_sided_nu2_alpha0.1_theta1_Digits100} &
+		\includegraphics[height=0.33\textheight]{figures/Sundberg_figures/replicate_figure_2_5/non_coverage_two_sided_nuinf_alpha0.1_theta1_Digits100} \\
+		(c) $\nu = 2$ & (d) $\nu = \infty$
+	\end{tabular}
+	
+	\vspace{0.3em}
+	Theoretische non-coverage probability für Typ-I zensierte Daten mit $c = \nu \theta$, berechnet mit CensoPy
+	($\alpha = 0.1$, $\theta = 1$, \texttt{Digits = 100}).
+\end{frame}
+
+	
+\section{Data Generating Function}
+% data generating functions
+
+\subsection{Definition und Beispiele}
+\begin{frame}{Data Generating Function}
+	\begin{definition}[Data Generating Function]
+		Sei $T$ eine Zufallsvariable mit $T \sim \mathbb{P}_{\theta}, \theta \in \Theta$. Eine \textbf{Data Generating Function} von $T$ ist eine Funktion $\tau$, welche einen Zufallsvektor $\mathbf U$ (bekannte Verteilung und unabhängig von $\theta$) und ein $\theta \in \Theta$ als Argument nimmt und 
+		\[
+			T \overset{d}{=} \tau (\mathbf U, \theta)
+		\]
+		für alle $\theta \in \Theta$.
+	\end{definition}
+	
+	\only<1>{
+		\begin{example}
+			Sei $T \sim \mathrm{Exp}(\theta)$ mit $\theta \in (0, \infty) = \Theta$ unbekannt.
+			Dann ist 
 			\[
-			\mathbb{P} \left( \theta \geq a(T) \right) \leq \alpha.
+			\tau(U, \theta) =  \frac{ U}{\theta}
 			\]
-		\end{theorem}
-		
-		\small{
+			mit $U \sim \mathrm{Exp}(1)$ eine DGF von $T$.
+		\end{example}
+	}	
+\end{frame}
+
+% DGF für Type-I
+% DGF für Typ-I
+\begin{frame}{DGF für MLE von Typ-I-zensierten Daten}
+	Seien $X_1, \ldots , X_n \overset{iid}{\sim} \mathrm{Exp}(\theta)$ Typ-I-zensiert mit $c > 0$. Definiere
+	\[
+	T := \hat \theta_{\mathrm{I}} = \frac{R_{\mathrm{I}}}{TTT_{\mathrm{I}}}
+	= \frac{\sum_{i = 1}^n \mathds{1}(X_i < c)}{\sum_{i = 1}^n \min(X_i, c)}.
+	\]
+	
+	\pause
+	
+	Seien $U_1, \ldots , U_n \overset{iid}{\sim} \mathrm{Exp}(1)$. Wegen $U_i / \theta \sim \mathrm{Exp}(\theta)$ ist
+	\[
+	\tau(\mathbf U, \theta) = \frac{\sum_{i = 1}^n \mathds{1}(U_i / \theta < c)}{\sum_{i = 1}^n \min(U_i / \theta , c)}
+	\]
+	eine DGF von $T$.
+	
+	\pause
+	
+	\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\centering
+			\includegraphics[height=0.32\textheight]{figures/lindqvist/figure1auslindqvist.pdf}
+			
+			{\footnotesize $\tau(\mathbf u, \cdot)$ für $n = 2$}
+		\end{column}
+		\pause
+		\begin{column}{0.48\textwidth}
+			\textbf{Idee DGF:}\\[0.5ex]
+			Gegeben $\mathbf U = \mathbf u$ und $T = t$:\\
+			Löse
+			\[
+			\tau(\mathbf u, \theta) = t
+			\]
+			nach $\theta$.
+		\end{column}
+	\end{columns}
+\end{frame}
+
+
+
+
+\subsection{Konfidenzintervalle mit Data Generating Function finden}
+%
+
+
+\begin{frame}[t]{Konfidenzschranken mit DGF}
+	\vspace{-0.45cm}
+	\begin{theorem}[Obere Konfidenzschranke]
+		\footnotesize
+		Sei $\alpha \in (0, 1)$ fest und sei $T$ eine Zufallsvariable mit Verteilung $\mathbb{P}_\theta, \theta \in \Theta$. Sei $\tau$ eine DGF von $T$.
+		Definiere 
+		\[
+		\bar \theta ( \mathbf u, t) = \sup \{ \theta: \tau (\mathbf u, \theta) \leq t \}, \quad t \in \mathbb R
+		\]
+		und sei $a: \mathbb R \to \mathbb R$ eine linksseitig stetige Funktion, sodass
+		\begin{align*}
+			\mathbb{P} \left( \bar \theta (\mathbf U, t)  \geq a(t)\right) \leq \alpha
+		\end{align*}
+		für alle $t$. 
+		Dann ist $a(T)$ eine obere $(1-\alpha)$-Konfidenzschranke für $\theta$, also
+		\[
+		\mathbb{P} \left( \theta \geq a(T) \right) \leq \alpha.
+		\]
+	\end{theorem}
+	
+	\pause
+	{\footnotesize
 		Beispiel:
 		
-		Seien $T\sim \mathrm{Exp}(1 / \theta)$ und $U \sim \mathrm{Exp}(1)$ (DGF: $\tau(U, \theta) = U \cdot \theta$).
+		Seien $T\sim \mathrm{Exp}(1 / \theta)$ und $U \sim \mathrm{Exp}(1)$ (dann ist DGF: $\tau(U, \theta) = U \cdot \theta$).
+		\pause
 		\[
-			\bar \theta ( u, t)
-			=
-			\sup \{ \theta: u \, \theta \leq t \}
-			=
-			\frac{t}{u}
+		\bar \theta ( u, t)
+		=
+		\sup \{ \theta: u \, \theta \leq t \}
+		=
+		\frac{t}{u}
 		\]
+		\pause
 		Finde Funktion $a$:
+		\pause
 		\[
-			\alpha 
-			\overset{!}{=}
-			\mathbb{P} \left( \frac{t}{U}  \geq a(t)\right)
-			=
-			\mathbb{P} \left(  \frac{t}{a(t)} \geq U \right)
-			=
-			1 - \exp \left( - \frac{t}{a(t)} \right)
-			\implies 
-			a(t) = \frac{-t}{\log(1-\alpha)}
+		\alpha 
+		\overset{!}{=}
+		\mathbb{P} \left( \frac{t}{U}  \geq a(t)\right)
+		=
+		\mathbb{P} \left(  \frac{t}{a(t)} \geq U \right)
+		=
+		1 - \exp \left( - \frac{t}{a(t)} \right)
+		\pause
+		\implies 
+		a(t) = \frac{-t}{\log(1-\alpha)}
 		\]
-		}
-	\end{frame}
+	}
+\end{frame}
+
+% lower Confidence Bound
+\begin{frame}[t]{Konfidenzschranken mit DGF}
+	\vspace{-0.45cm}
+	\begin{corollary}[Untere Konfidenzschranke]
+		\footnotesize
+		Sei $\alpha \in (0, 1)$ fest und sei $T$ eine Zufallsvariable mit Verteilung $\mathbb{P}_\theta, \theta \in \Theta$. Sei $\tau$ eine DGF von $T$.
+		Definiere 
+		\[
+		\textcolor{red}{\underline \theta} ( \mathbf u, t) = \textcolor{red}{\inf} \{ \theta: \tau (\mathbf u, \theta) \textcolor{red}{\geq} t \}, \quad t \in \mathbb R
+		\]
+		und sei $\textcolor{red}{b}: \mathbb R \to \mathbb R$ eine \textcolor{red}{rechtsseitig} stetige Funktion, sodass
+		\begin{align*}
+			\mathbb{P} \left( \underline \theta (\mathbf U, t)  \textcolor{red}{\leq b(t)} \right) \leq \alpha
+		\end{align*}
+		für alle $t$. 
+		Dann ist $b(T)$ eine \textcolor{red}{untere} $(1-\alpha)$-Konfidenzschranke für $\theta$, also
+		\[
+		\mathbb{P} \left( \theta \textcolor{red}{\leq b(T)} \right) \leq \alpha.
+		\]
+	\end{corollary}
 	
-	% lower Confidence Bound
-	\begin{frame}
-		\small
-		\begin{corollary}
-			Sei $\alpha \in (0, 1)$ fest und sei $T$ eine Zufallsvariable mit Verteilung $\mathbb{P}_\theta, \theta \in \Theta$. Sei $\tau$ eine DGF von $T$.
-			Definiere 
-			\[
-			\textcolor{red}{\underline \theta} ( \mathbf u, t) = \textcolor{red}{\inf} \{ \theta: \tau (\mathbf u, \theta) \textcolor{red}{\geq} t \}, \quad t \in \mathbb R
-			\]
-			und sei $\textcolor{red}{b}: \mathbb R \to \mathbb R$ eine \textcolor{red}{rechtsseitig} stetige Funktion sodass
-			\begin{align*}
-				\mathbb{P} \left( \underline \theta (\mathbf U, t)  \textcolor{red}{\leq b(t)} \right) \leq \alpha
-			\end{align*}
-			für alle $t$. 
-			Dann ist $b(T)$ eine \textcolor{red}{untere} $(1-\alpha)$-Konfidenzschranke für $\theta$, also
-			\[
-			\mathbb{P} \left( \theta \textcolor{red}{\leq b(T)} \right) \leq \alpha.
-			\]
-		\end{corollary}
-		
-		\begin{corollary}
-			Let $\tau(\mathbf u, \theta)$ be strictly increasing as a function of $\theta$. 
-			Then 
-			\[
-			\underline \theta (\mathbf u, t) = \bar \theta (\mathbf u, t)
-			\]
-			for all $\mathbf u, t$. Also if $ \bar \theta (\mathbf U, t)$ has a continuous distribution and $a(t)$ and $b(t)$ are chosen with equality in Theorem~\ref{theorem:dgf-upper bound} and Corollary~\ref{corollary:dgf-lower bound}, then 
-			\[
-			\mathbb{P} \left( \theta \geq a(T) \right)
-			=
-			\mathbb{P} \left( \theta \leq b(T) \right)
-			=
-			\alpha.
-			\]
-		\end{corollary}
-		
-	\end{frame}
+\end{frame}
+
+% Neu
+
+
+
+\begin{frame}{Konfidenzintervall mit DGF}
 	
+	\footnotesize	
+	\begin{corollary}[Konfidenzintervall]
+		Sei $\tau(\mathbf u, \theta)$ als Funktion von $\theta$ streng monoton wachsend. 
+		Dann gilt 
+		\[
+		\underline \theta (\mathbf u, t) = \bar \theta (\mathbf u, t)
+		\]
+		für alle $\mathbf u, t$. Wenn $\bar \theta (\mathbf U, t)$ eine stetige Verteilung hat und $a(t)$ und $b(t)$ mit Gleichheit gewählt worden, dann
+		\[
+		\mathbb{P} \left( \theta \geq a(T) \right)
+		=
+		\mathbb{P} \left( \theta \leq b(T) \right)
+		=
+		\alpha.
+		\]
+	\end{corollary}
+	\pause
+	Beispiel:
+	
+	$T \sim \mathrm{Exp}(1  / \theta)$ und $U \sim \mathrm{Exp}(1)$. \\
+	DGF $\tau(U, \theta) = U \cdot \theta$ ist streng monoton wachsend. \\
+	Es gilt $\underline \theta (\mathbf u, t) = \inf \{\theta : u \theta \geq t\} 
+	\pause
+	 = t / u 
+	 \pause 
+	 =
+	\bar \theta (\mathbf u, t)$ 
+	\pause
+	\begin{align*}
+		\text{Von zuvor:}& \left( 0, \frac{-T}{\log(1-\alpha)} \right] \text{ und } \left[ \frac{-T}{\log(\alpha)} , \infty \right) \text{ sind einseitige Konfidenzintervalle}  \\
+		&\implies  \left[  \frac{-T}{\log(\alpha / 2)},  \frac{-T}{\log(1 - \alpha/ 2)}   \right] \text{ ist beidseitiges Konfidenzintervall}
+	\end{align*}
+	\pause
+	$\rightarrow$ Standard Konfidenzintervalle, wenn man $Q(T, \theta) = 2 T / \theta \sim \chi^2_{2}$ als Pivot benutzt
+\end{frame}
+
+
+\subsection{Anwendung auf exponentiell verteilte (zensierte) Daten}
+
+\begin{frame}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.45\textwidth]{figures/lindqvist/figure1auslindqvist.pdf}
+		\caption{$\tau_{\text{I}}(\mathbf U, \cdot)$ für \(n=2\)}
+	\end{figure}
+	
+	
+	\begin{figure}[h] 
+		\centering
+		\begin{subfigure}[b]{0.49\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{figures/lindqvist/theorem\_1\_theta.pdf}
+			\label{fig:theorem_1_example}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.49\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{figures/lindqvist/corollary\_1\_theta.pdf}
+			\label{fig:corollary_1_example}
+		\end{subfigure}
+		\caption{$\bar \theta_{\text{I}}(\mathbf u, \cdot)$ und $\underline \theta_{\text{I}}(\mathbf u, \cdot)$}
+		\label{fig:comparison_theorem_corollary}
+	\end{figure}
+	
+\end{frame}
+
+% für hybrid zensierte exp daten
+\begin{frame}
+	
+	\begin{figure}[H] 
+		\centering
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[page=3, width=\textwidth]{figures/lindqvist/hybrid_DGF_of_MLE/hybrid1_n6_theta1_r3_c1}
+			\caption{$\tau_{\text{HCS I}}(\mathbf u, \cdot)$}
+			\label{fig:DGF for hybrid I}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.49\textwidth}
+			\centering
+			\includegraphics[page=2, width=\textwidth]{figures/lindqvist/hybrid_DGF_of_MLE/hybrid2_n6_theta1_r3_c1}
+			\caption{$\tau_{\text{HCS II}}(\mathbf u, \cdot)$}
+			\label{fig:DGF for hybrid II}
+		\end{subfigure}
+		\caption{DGF von hybrid zensierten Daten $X_1, \ldots , X_6 \overset{\text{iid}}{\sim} \mathrm{Exp}(\theta)$ mit Zensierungsparametern $r = 3$ und $c = 1$}
+		\label{fig:DGF for hybrid}
+	\end{figure}
+	
+	$\rightarrow$ auch streng monoton wachsend (bedingt unter $R_{\text{HCS I}}>0$) also Korollar anwendbar
+\end{frame}
+
+\subsection{Monte Carlo Ansatz}
+% Monte-Carlo-Ansatz: Problem und Idee
+\begin{frame}{Monte-Carlo-Ansatz}
+\small
+\textbf{Problem}:
+
+	Die Verteilungen von $\bar\theta(\mathbf U, t)$ und $\underline\theta(\mathbf U, t)$
+	sind oft nicht explizit bekannt \\
+	$\Rightarrow$ $a$ und $b$ lassen sich schwer bestimmen.
+\pause
+
+
+\textbf{Idee}:
+
+	Ersetze die Quantile $a(t)$ und $b(t)$ durch Ordnungsstatistiken
+	simulierter Werte.
+
+\pause
+
+\begin{block}{Vorgehen \textcolor{gray}{(Lindqvist und Taraldsen (2025))}}
+	\begin{itemize}
+		\item Simuliere $\mathbf U_1, \ldots, \mathbf U_m \overset{iid}{\sim} \mathbf U$,
+		unabhängig von den Daten.
+		\item Berechne für den beobachteten Wert $t$ von $T$ die Werte
+		$\bar\theta(\mathbf U_j, t)$ und $\underline\theta(\mathbf U_j, t)$,
+		$j = 1, \ldots, m$.
+		\item Ordne sie:
+		$\bar\theta_{1:m} \le \ldots \le \bar\theta_{m:m}$ und
+		$\underline\theta_{1:m} \le \ldots \le \underline\theta_{m:m}$.
+		\item 
+		Ist $\tau(\mathbf u, \theta)$ streng monoton wachsend in $\theta$, so ist
+		\[
+		\bigl[\bar\theta_{k:m},\ \bar\theta_{(m-k+1):m}\bigr]
+		\]
+		ein $\bigl(1 - \tfrac{2k}{m+1}\bigr)$-Konfidenzintervall für $\theta$.
+	\end{itemize}
+\end{block}
+\end{frame}
+
+
+
+
+
+
+\section{Resultate}
+
+
+\begin{frame}{Konfidenzintervalle für die Daten}
+	\centering
+	\scriptsize
+	\setlength{\tabcolsep}{3.5pt}
+	\renewcommand{\arraystretch}{1.05}
+	\resizebox{\textwidth}{!}{%
+		\begin{tabular}{l cc cc cc cc}
+			\toprule
+			& \multicolumn{2}{c}{Type-I ($c=1$)}
+			& \multicolumn{2}{c}{Type-II ($r=5$)}
+			& \multicolumn{2}{c}{Hybrid Type-I}
+			& \multicolumn{2}{c}{Hybrid Type-II} \\
+			\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+			Method & CI & Width & CI & Width & CI & Width & CI & Width \\
+			\midrule
+			$C1_{\mathrm{I}}$  & $[0.61, 2.37]$ & $1.76$ & -- & -- & -- & -- & -- & -- \\
+			$C2_{\mathrm{I}}$  & $[0.89, 3.18]$ & $2.29$ & -- & -- & -- & -- & -- & -- \\
+			$C3_{\mathrm{I}}$  & $[0.72, 2.56]$ & $1.84$ & -- & -- & -- & -- & -- & -- \\
+			$C4_{\mathrm{I}}$  & $[0.79, 2.70]$ & $1.91$ & -- & -- & -- & -- & -- & -- \\
+			\midrule
+			$C1_{\mathrm{II}}$ & $[0.28, 1.06]$ & $0.78$ & $[0.15, 1.00]$ & $0.85$ & -- & -- & -- & -- \\
+			$C2_{\mathrm{II}}$ & $[0.42, 1.60]$ & $1.18$ & $[0.33, 2.19]$ & $1.85$ & -- & -- & -- & -- \\
+			$C3_{\mathrm{II}}$ & $[0.37, 1.20]$ & $0.82$ & $[0.28, 1.21]$ & $0.93$ & -- & -- & -- & -- \\
+			$C4_{\mathrm{II}}$ & $[0.35, 1.14]$ & $0.79$ & $[0.25, 1.12]$ & $0.87$ & -- & -- & -- & -- \\
+			$C5$               & $[0.35, 1.14]$ & $0.79$ & $[0.25, 1.11]$ & $0.86$ & -- & -- & -- & -- \\
+			$C6$               & $[0.33, 1.10]$ & $0.77$ & $[0.23, 1.06]$ & $0.83$ & -- & -- & -- & -- \\
+			$C7$               & $[0.36, 1.16]$ & $0.79$ & $[0.26, 1.14]$ & $0.87$ & -- & -- & -- & -- \\
+			\midrule
+			Pivoting CDF             & $[0.40, 1.31]$ & $0.91$ & $[0.32, 1.47]$ & $1.15$ & $[0.32, 1.47]$ & $1.15$ & $[0.40, 1.31]$ & $0.91$ \\
+			DGF MC ($k=5$, $m=99$)   & $[0.39, 1.29]$ & $0.90$ & $[0.29, 1.04]$ & $0.75$ & $[0.32, 1.19]$ & $0.88$ & $[0.35, 1.20]$ & $0.85$ \\
+			DGF MC ($k=50$, $m=999$) & $[0.28, 1.30]$ & $1.02$ & $[0.23, 1.08]$ & $0.85$ & $[0.25, 1.24]$ & $0.98$ & $[0.34, 1.11]$ & $0.78$ \\
+			\bottomrule
+	\end{tabular}}
+	
+	\vspace{1ex}
+	{\footnotesize $90\%$-CIs for $\theta$ ($n = 10$); hybrid censoring with $c = 1$, $r = 5$.}
+\end{frame}
+
+
+% Results
+\begin{frame}{Resultate: Typ-I-Zensierung, $95\,\%$-KI für $\theta$}
+	\scriptsize
+	Daten aus Kalbfleisch \& Prentice (2002):
+	$\mathbf x = (4, 5, 8, 11, 20, 29, 35, 40, 66, 70)$,
+	vgl.\ Table~1 in Sundberg (2001)
+	
+	\vspace{0.3em}
+	\centering
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{0.95}
+	\begin{tabular}{@{}lcccc@{}}
+		\toprule
+		& \multicolumn{2}{c}{$c = 50$ ($R_{\text{I}} = 8$)}
+		& \multicolumn{2}{c}{$c = 75$ ($R_{\text{I}} = 10$)} \\
+		\cmidrule(lr){2-3} \cmidrule(l){4-5}
+		Methode & KI & Weite & KI & Weite \\
+		\midrule
+		$C1_{\text{I}}$  & $[18.59,\ 103.24]$ & $84.66$ & $[17.52,\ 80.92]$ & $63.40$ \\
+		$C2_{\text{I}}$  & $[11.83,\ 57.05]$  & $45.22$ & $[10.94,\ 48.96]$ & $38.02$ \\
+		$C3_{\text{I}}$  & $[16.68,\ 77.34]$  & $60.66$ & $[15.46,\ 59.98]$ & $44.53$ \\
+		$C4_{\text{I}}$  & $[15.48,\ 66.77]$  & $51.29$ & $[14.35,\ 54.82]$ & $40.46$ \\
+		\midrule
+		$C1_{\text{II}}$ & $[18.61,\ 102.59]$ & $83.98$ & $[17.78,\ 75.75]$ & $57.97$ \\
+		$C2_{\text{II}}$ & $[9.67,\ 53.33]$   & $43.66$ & $[10.95,\ 46.65]$ & $35.70$ \\
+		$C3_{\text{II}}$ & $[15.75,\ 62.99]$  & $47.23$ & $[15.50,\ 53.53]$ & $38.03$ \\
+		$C4_{\text{II}}$ & $[16.89,\ 69.26]$  & $52.38$ & $[16.39,\ 57.67]$ & $41.27$ \\
+		$C5$             & $[16.92,\ 68.93]$  & $52.01$ & $[16.42,\ 57.48]$ & $41.06$ \\
+		$C6$             & $[17.47,\ 72.96]$  & $55.49$ & $[16.86,\ 60.06]$ & $43.20$ \\
+		$C7$             & $[16.69,\ 66.63]$  & $49.94$ & $[16.24,\ 56.02]$ & $39.78$ \\
+		\midrule
+		Pivotieren der CDF          & $[17.16,\ 70.23]$ & $53.07$ & $[16.47,\ 60.92]$ & $44.45$ \\
+		DGF MC ($k=5$, $m=199$)    & $[16.11,\ 55.36]$ & $39.25$ & $[14.72,\ 50.61]$ & $35.89$ \\
+		DGF MC ($k=50$, $m=1999$)  & $[14.91,\ 53.56]$ & $38.65$ & $[13.63,\ 48.97]$ & $35.33$ \\
+		\bottomrule
+	\end{tabular}
+\end{frame}
+
+
+\begin{frame}{Resultate: Laufzeiten der Methoden}
+	\centering
+	\only<1>{%
+		\includegraphics[width=0.9\textwidth]{figures/comparison/n_vs_ms_per_ci_nonlogy.png_theta1p0_nu0p5_alpha0p1_nsim3000.png}
+		
+		\small Mittlere Rechenzeit pro KI (ms), lineare Skala
+	}%
+	\only<2>{%
+		\includegraphics[width=0.9\textwidth]{figures/comparison/n_vs_ms_per_ci_logy.png_theta1p0_nu0p5_alpha0p1_nsim3000.png}
+		
+		\small Mittlere Rechenzeit pro KI (ms), logarithmische Skala
+	}
+	
+	\vfill
+	\footnotesize $\alpha = 0.1$, $\theta = 1$, $c = 0.5$, $n_{\text{sim}} = 3\,000$
+\end{frame}
+
+
+
+
+
+
+\begin{frame}[allowframebreaks]{Literatur}
+	\scriptsize
+	\begin{refsection}
+		\nocite{
+			Sundberg2001,
+			Lindqvist2025simulated,
+			Cramer2026a,
+			balakrishnan2014method,
+			cramer2025structure,
+			Balakrishnan2023,
+			balakrishnan2009stochastic,
+			kalbfleisch2002statistical,
+			park2009simple,
+			childs2003exact,
+			lawless2011statistical,
+			casella2002statistical
+			}
+		\printbibliography[heading=none]
+	\end{refsection}
+\end{frame}
+
+
+\begin{frame}{Ende}
+	\centering
+	\Large
+	$\star$ Vielen Dank fürs Zuhören! Fragen? :) $\star$
+\end{frame}
+
+
+	
+\begin{frame}{Backup: $C2_{\text{I}}$ vs.\ $C2_{\text{II}}$ bei Typ-I-Zensierung}
+		\centering
+		\includegraphics[width=\textwidth, height=0.68\textheight, keepaspectratio]{figures/Sundberg_figures/compare_type_I_type_II/C2.png}
+		
+		\vspace{0.3em}
+		\footnotesize
+		{\color{red}$C2_{\text{I}}$} und {\color{blue}$C2_{\text{II}}$} (mit $R_{\text{I}}$ statt $r$),
+		Typ-I-zensierte Daten bedingt auf $R_{\text{I}} > 0$. \\
+		Monte-Carlo-Simulation: $n_{\text{sim}} = 100\,000$, $\alpha = 0.1$, $\lambda = 1$, $c = 0.5$.
+\end{frame}
+
+
+\begin{frame}{Backup: $C3_{\text{I}}$ vs.\ $C3_{\text{II}}$ bei Typ-I-Zensierung}
+	\centering
+	\includegraphics[width=\textwidth, height=0.68\textheight, keepaspectratio]{figures/Sundberg_figures/compare_type_I_type_II/C3.png}
+	
+	\vspace{0.3em}
+	\footnotesize
+	{\color{red}$C3_{\text{I}}$} und {\color{blue}$C3_{\text{II}}$} (mit $R_{\text{I}}$ statt $r$),
+	Typ-I-zensierte Daten bedingt auf $R_{\text{I}} > 0$. \\
+	Monte-Carlo-Simulation: $n_{\text{sim}} = 100\,000$, $\alpha = 0.1$, $\lambda = 1$, $c = 0.5$.
+\end{frame}
+
+
+
+\begin{frame}{Backup: $C6$ bei Typ-I-Zensierung und Typ-II-Zensierung}
+	\centering
+	\includegraphics[width=\textwidth, height=0.68\textheight, keepaspectratio]{figures/Sundberg_figures/C6_C7_exact_vs_asymptotic/C6_theta1_nu0.5_n_sim100000.png}
+	
+	\vspace{0.3em}
+	\footnotesize
+	$C6$ für \textcolor{red}{Typ-I zensierte Daten ($c = 0.5$)} und \textcolor{blue}{Typ-II zensierte Daten ($r = \lfloor n / 2 \rfloor$)}
+\end{frame}
+
+
+\begin{frame}{Backup: $C7$ bei Typ-I-Zensierung und Typ-II-Zensierung}
+	\centering
+	\includegraphics[width=\textwidth, height=0.68\textheight, keepaspectratio]{figures/Sundberg_figures/C6_C7_exact_vs_asymptotic/C7_theta1_nu0.5_n_sim100000.png}
+	
+	\vspace{0.3em}
+	\footnotesize
+	$C7$ für \textcolor{red}{Typ-I zensierte Daten ($c = 0.5$)} und \textcolor{blue}{Typ-II zensierte Daten $r = \lfloor n / 2 \rfloor$}
+\end{frame}
+
+
+
+
+\begin{frame}{Backup: Oszillationen}
+	\small
+	\vspace{-0.5em}
+	\[
+	\mathbb{P}(\text{non-coverage})
+	=
+	\sum_{j=1}^n \mathbb{P} (R_{\text{I}} = j)\, g_n(j)
+	\]
+	\vspace{-0.8em}
+	\begin{center}
+		where $g_n(j)$ is the non-coverage probability given $R_{\text{I}} = j$.
+	\end{center}
+	
+	\scriptsize
+	\setlength{\tabcolsep}{3pt}
+	\renewcommand{\arraystretch}{0.95}
+	\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\centering
+			$C1_{\text{I}}$\\[2pt]
+			\begin{tabular}{ccccc}
+				\toprule
+				$n$ & non-coverage & $g_n(1)$ & $g_n(2)$ & $g_n(3)$ \\
+				\midrule
+				$4$  & $0.005$ & $0$     & $0$     & $0$ \\
+				$5$  & $0.007$ & $0$     & $0$     & $0$ \\
+				$6$  & $0.161$ & $0.739$ & $0$     & $0$ \\
+				$7$  & $0.150$ & $1$     & $0$     & $0$ \\
+				$8$  & $0.111$ & $1$     & $0$     & $0$ \\
+				$9$  & $0.080$ & $1$     & $0.005$ & $0$ \\
+				$10$ & $0.160$ & $1$     & $0.794$ & $0$ \\
+				$11$ & $0.141$ & $1$     & $1$     & $0$ \\
+				$12$ & $0.107$ & $1$     & $1$     & $0$ \\
+				\bottomrule
+			\end{tabular}
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\centering
+			$C1_{\text{II}}$\\[2pt]
+			\begin{tabular}{ccccc}
+				\toprule
+				$n$ & non-coverage & $g_n(1)$ & $g_n(2)$ & $g_n(3)$ \\
+				\midrule
+				$4$  & $0.007$ & $0$     & $0$     & $0$ \\
+				$5$  & $0.008$ & $0$     & $0$     & $0$ \\
+				$6$  & $0.145$ & $0.659$ & $0$     & $0$ \\
+				$7$  & $0.152$ & $1$     & $0$     & $0$ \\
+				$8$  & $0.111$ & $1$     & $0$     & $0$ \\
+				$9$  & $0.087$ & $1$     & $0.041$ & $0$ \\
+				$10$ & $0.150$ & $1$     & $0.724$ & $0$ \\
+				$11$ & $0.141$ & $1$     & $1$     & $0$ \\
+				$12$ & $0.106$ & $1$     & $1$     & $0.002$ \\
+				\bottomrule
+			\end{tabular}
+		\end{column}
+	\end{columns}
+	
+	\vspace{0.6em}
+	\centering
+	Monte Carlo simulation, $n_{\text{sim}} = 100\,000$, $\alpha = 0.1$, $\lambda = 1$, $c = 0.5$, conditional on $R_{\text{I}} > 0$.
+\end{frame}
+	
+% Monte-Carlo-Ansatz: Satz
+\begin{frame}{Backup: Theorem zu Monte-Carlo-Ansatz}
+	\begin{theorem}
+		\label{theorem:lindqvist_monte_carlo}
+		Sei $k \in \{1, \ldots, \lfloor \tfrac{m+1}{2} \rfloor\}$. Dann gilt:
+		\begin{enumerate}[(a)]
+			\item $\bar\theta_{(m-k+1):m}$ ist eine obere
+			$\bigl(1 - \tfrac{k}{m+1}\bigr)$-Konfidenzschranke für $\theta$.
+			\item $\underline\theta_{k:m}$ ist eine untere
+			$\bigl(1 - \tfrac{k}{m+1}\bigr)$-Konfidenzschranke für $\theta$.
+			\item Ist $\tau(\mathbf u, \theta)$ streng monoton wachsend in $\theta$, so ist
+			\[
+			\bigl[\bar\theta_{k:m},\ \bar\theta_{(m-k+1):m}\bigr]
+			\]
+			ein $\bigl(1 - \tfrac{2k}{m+1}\bigr)$-Konfidenzintervall für $\theta$.
+		\end{enumerate}
+		Die Schranken sind exakt.
+	\end{theorem}
+	
+	\vspace{1em}
+	Beispiel:
+	\begin{itemize}
+		\item 
+		$m = 999$, $k = 50$
+		$\Rightarrow$ $\alpha = \tfrac{2 \cdot 50}{1000} = 0.1$
+		\item 
+		$m = 199$, $k = 1$
+		$\Rightarrow$ $\alpha = \tfrac{2 \cdot 1}{200} = 0.01$
+	\end{itemize}
+\end{frame}	
 	
 	
 \end{document}

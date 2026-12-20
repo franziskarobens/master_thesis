@@ -134,6 +134,8 @@ Table~\ref{tab:pivot bounds} summarizes which inequality yields which bound.
 \end{table}
 
 
+
+
 The following example shows how to get a CB using a pivot.
 
 
@@ -220,7 +222,7 @@ The following example shows how to get a CB using a pivot.
 	\[
 	U(\mathbf x)
 	=
-	\frac{\chi^2_{2\cdot100,\,0.05}}
+	\frac{\chi^2_{2\cdot100,\,1-0.05}}
 	{2\cdot56.55463}
 	=
 	\frac{233.9943}{113.1093}
@@ -289,7 +291,7 @@ Q(\mathbf{X}, \vartheta) = q_{\alpha/2}
 \]
 to be solvable for $\vartheta$, as described in Section~1~II in \cite{balakrishnan2014method}.
 
-\begin{example}
+\begin{example}\label{example: chi sq}
 For the scenario from Example~\ref{example:one sided CI}, we can also construct a two-sided CI.
 Again, we use the fact that the pivot $Q(\mathbf X, \lambda) = 2\lambda\sum_{i=1}^n X_i$ is chi squared distributed as we saw in \eqref{chi squared distributed}
 Therefore,
@@ -366,6 +368,32 @@ Consequently, a $(1-\alpha)$-CI for $\lambda$ is given by
 	{2\sum_{i=1}^n X_i}
 	\right].
 \]
+
+Figure~\ref{fig:Q_vs_vartheta} illustrates schematically how the pivot $Q$
+behaves as a function of the parameter. In Figure~\ref{fig:Q_vs_vartheta_increasing},
+$Q$ is increasing in the parameter, so the equation $Q(\mathbf x, \vartheta) = q_{1-\alpha / 2}$
+yields the upper and $Q(\mathbf x, \vartheta) = q_{\alpha / 2}$ the lower bound of the CI.
+If the pivot is decreasing in the parameter, the roles of the two quantiles are
+interchanged, as illustrated in Figure~\ref{fig:Q_vs_vartheta_decreasing}.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}[b]{0.49\textwidth}
+		\centering
+		\includegraphics[page=1, width=\textwidth]{figures/Q_vs_vartheta.pdf}
+		\caption{$Q$ increasing in $\vartheta$}
+		\label{fig:Q_vs_vartheta_increasing}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.49\textwidth}
+		\centering
+		\includegraphics[page=2, width=\textwidth]{figures/Q_vs_vartheta.pdf}
+		\caption{$Q$ decreasing in $\vartheta$}
+		\label{fig:Q_vs_vartheta_decreasing}
+	\end{subfigure}
+	\caption{The pivot $Q(\mathbf x, \vartheta)$ as a function of $\vartheta$ for fixed data $\mathbf x$. The intersections with the quantiles $q_{\alpha / 2}$ and $q_{1-\alpha / 2}$ yield the CI $[c_{\text{lower}}, c_{\text{upper}}]$. In Example~\ref{example: chi sq} it holds $\vartheta = \lambda$ and the pivot is increasing in $\vartheta$ (see Figure~\ref{fig:Q_vs_vartheta_increasing}).}
+	\label{fig:Q_vs_vartheta}
+\end{figure}
 
 For the data considered in Example~\ref{example:one sided CI}, we have $\alpha=0.05$, $n=100$, $\lambda=2$
 and the observed value is

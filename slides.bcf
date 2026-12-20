@@ -168,7 +168,7 @@
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>sortlocale</bcf:key>
-      <bcf:value>english</bcf:value>
+      <bcf:value>ngerman</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>sortingtemplatename</bcf:key>
@@ -2373,6 +2373,27 @@
   </bcf:bibdata>
   <bcf:section number="0">
   </bcf:section>
+  <!-- SECTION 1 -->
+  <bcf:bibdata section="1">
+    <bcf:datasource type="file" datatype="bibtex" glob="false">references.bib</bcf:datasource>
+  </bcf:bibdata>
+  <bcf:section number="1">
+    <bcf:citekey order="1" intorder="1" nocite="1">Sundberg2001</bcf:citekey>
+    <bcf:citekey order="2" intorder="2" nocite="1">Lindqvist2025simulated</bcf:citekey>
+    <bcf:citekey order="3" intorder="3" nocite="1">Cramer2026a</bcf:citekey>
+    <bcf:citekey order="4" intorder="4" nocite="1">balakrishnan2014method</bcf:citekey>
+    <bcf:citekey order="5" intorder="5" nocite="1">cramer2025structure</bcf:citekey>
+    <bcf:citekey order="6" intorder="6" nocite="1">Balakrishnan2023</bcf:citekey>
+    <bcf:citekey order="7" intorder="7" nocite="1">balakrishnan2009stochastic</bcf:citekey>
+    <bcf:citekey order="8" intorder="8" nocite="1">kalbfleisch2002statistical</bcf:citekey>
+    <bcf:citekey order="9" intorder="9" nocite="1">park2009simple</bcf:citekey>
+    <bcf:citekey order="10" intorder="10" nocite="1">childs2003exact</bcf:citekey>
+    <bcf:citekey order="11" intorder="11" nocite="1">lawless2011statistical</bcf:citekey>
+    <bcf:citekey order="12" intorder="12" nocite="1">casella2002statistical</bcf:citekey>
+  </bcf:section>
+  <!-- SECTION 0 (cont.) -->
+  <bcf:section number="0">
+  </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
     <bcf:sort order="1">
@@ -2383,4 +2404,14 @@
     </bcf:sort>
   </bcf:sortingtemplate>
   <!-- DATALISTS -->
+  <bcf:datalist section="1"
+                name="none/global//global/global/global"
+                type="entry"
+                sortingtemplatename="none"
+                sortingnamekeytemplatename="global"
+                labelprefix=""
+                uniquenametemplatename="global"
+                labelalphanametemplatename="global"
+                namehashtemplatename="global">
+  </bcf:datalist>
 </bcf:controlfile>

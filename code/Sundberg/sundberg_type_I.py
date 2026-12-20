@@ -1,0 +1,195 @@
+"""For type I censored data the fisher info is given by
+I(theta) = n * (1 - exp(- theta * c)) / theta^2
+which delivers that 
+1 - alpha = Pr(-z <= sqrt(n * (1 - exp(- theta * c))) * (1 - theta / hat theta)^2 <= z) 
+Solve this inequality numerically and construct a CI.
+"""
+
+import numpy as np
+from scipy.stats import norm
+from scipy.optimize import brentq, minimize_scalar
+from utils import Limits, get_MLE
+
+
+# Since these intervals don't have a form [lower * MLE, upper * MLE],
+# we return the bounds itself, not the constants (as we did in sundberg_type_II.py)
+
+
+def C1(n, c, X, alpha):
+    _, R, MLE = get_MLE(X, c)
+    if R == 0:
+        raise ValueError("Need to condition on R > 0")
+
+    z = norm.ppf(1 - alpha / 2)
+
+    term = z / np.sqrt(n * (1 - np.exp(- c * MLE)))
+    
+    return Limits(MLE * (1 - term), MLE * (1 + term))
+
+
+# Helper function for C2()
+def Q2(theta, MLE, n, c):
+    """Pivot Q(theta) = sqrt(n (1 - exp(-c theta))) * (MLE/theta - 1)."""
+    return np.sqrt(n * (-np.expm1(-c * theta))) * (MLE / theta - 1.0)
+
+
+def C2(n, c, X, alpha):
+    _, R, MLE = get_MLE(X, c)
+    if R == 0:
+        raise ValueError("Need to condition on R > 0")
+
+    z = norm.ppf(1 - alpha / 2)   # z_{1 - alpha/2}
+
+    f = lambda th, z: Q2(th, MLE, n, c) - z
+
+    # lower bound: Q(lower) = z, lower in (0, MLE)
+    eps = MLE * 1e-12
+    lower = brentq(f, eps, MLE, args=(z,), xtol=1e-14, rtol=1e-12)
+
+    # upper bound: Q(upper) = -z, upper in (MLE, inf)
+    if -z <= -np.sqrt(n):
+        upper = np.inf  # Q is alway greater than -sqrt(n) -> no root
+    else:
+        hi = 2 * MLE
+        while Q2(hi, MLE, n, c) > -z:
+            hi *= 2
+            if hi > 1e300:
+                hi = np.inf
+                break
+        upper = (np.inf if np.isinf(hi)
+                   else brentq(f, MLE, hi, args=(-z,), xtol=1e-14, rtol=1e-12))
+
+    return Limits(lower, upper)
+
+
+# Helper function for C3()
+def Q3(theta, MLE, n, c):
+    """Pivot Q3(theta) = sqrt(n (1 - exp(-c theta))) * log(MLE/theta)"""
+    return np.sqrt(n * (-np.expm1(-c * theta))) * np.log(MLE / theta)
+
+
+def C3(n, c, X, alpha):
+    _, R, MLE = get_MLE(X, c)
+    if R == 0:
+        raise ValueError("Need to condition on R > 0")
+
+    z = norm.ppf(1 - alpha / 2)
+
+    f = lambda th, z: Q3(th, MLE, n, c) - z
+
+    # Find maximum of Q3 on (0, MLE)
+    maximum = minimize_scalar(
+        lambda th: -Q3(th, MLE, n, c),
+        bounds=(MLE * 1e-10, MLE),
+        method="bounded"
+    )
+
+    theta_max = maximum.x
+    q_max = Q3(theta_max, MLE, n, c)
+
+    # Lower bound: Q3(lower) = z
+    if q_max <= z:
+        lower = 0.0
+    else:
+        lower = brentq(
+            f,
+            theta_max,
+            MLE,
+            args=(z,),
+            xtol=1e-14,
+            rtol=1e-12
+        )
+
+    # Upper bound: Q3(upper) = -z
+    hi = 2 * MLE
+
+    while Q3(hi, MLE, n, c) > -z:
+        hi *= 2
+        if hi > 1e300:
+            hi = np.inf
+            break
+
+    upper = (
+        np.inf if np.isinf(hi)
+        else brentq(
+            f,
+            MLE,
+            hi,
+            args=(-z,),
+            xtol=1e-14,
+            rtol=1e-12
+        )
+    )
+
+    return Limits(lower, upper)
+
+
+
+# Helper function for C4()
+def Q4(theta, MLE, n, c):
+    return (
+        3 * np.sqrt(n * (-np.expm1(-c * theta)))
+        * (1 - (MLE / theta)**(1/3))
+    )
+
+
+def C4(n, c, X, alpha):
+    _, R, MLE = get_MLE(X, c)
+    if R == 0:
+        raise ValueError("Need to condition on R > 0")
+
+    z = norm.ppf(1 - alpha / 2)
+
+    # Find minimum of Q4 below MLE
+    minimum = minimize_scalar(
+        lambda th: Q4(th, MLE, n, c),
+        bounds=(MLE * 1e-10, MLE),
+        method="bounded"
+    )
+
+    theta_min = minimum.x
+    q_min = Q4(theta_min, MLE, n, c)
+
+    # Lower bound: Q4(lower) = -z
+    if q_min >= -z:
+        lower = 0.0
+    else:
+        lower = brentq(
+            lambda th: Q4(th, MLE, n, c) + z,
+            theta_min,
+            MLE,
+            xtol=1e-14,
+            rtol=1e-12
+        )
+
+    # Upper bound: Q4(upper) = z
+    if z >= 3 * np.sqrt(n):
+        upper = np.inf
+    else:
+        hi = 2 * MLE
+
+        while Q4(hi, MLE, n, c) < z:
+            hi *= 2
+
+        upper = brentq(
+            lambda th: Q4(th, MLE, n, c) - z,
+            MLE,
+            hi,
+            xtol=1e-14,
+            rtol=1e-12
+        )
+
+    return Limits(lower, upper)
+
+
+def CI(method_nr, n, c, X, alpha, theta_is_rate=True):
+    match method_nr:
+        case 1: b1, b2 = C1(n, c, X, alpha)
+        case 2: b1, b2 = C2(n, c, X, alpha)
+        case 3: b1, b2 = C3(n, c, X, alpha)
+        case 4: b1, b2 = C4(n, c, X, alpha)
+        case _: raise ValueError(f"Unknown Method: {method_nr}")
+
+    if theta_is_rate:
+        return b1, b2
+    return 1 / b2, 1 / b1
